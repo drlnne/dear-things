@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { addUse, isTreasured, removeLastUse } from './calculations.js'
 import { t } from './i18n/index.js'
 import { loadItems, saveItems } from './storage.js'
-import AddItem from './AddItem.jsx'
 import Celebration from './Celebration.jsx'
+import DeleteQuestion from './DeleteQuestion.jsx'
 import ItemDetails from './ItemDetails.jsx'
+import ItemForm from './ItemForm.jsx'
 import ItemList from './ItemList.jsx'
 import UndoMessage from './UndoMessage.jsx'
 import './App.css'
@@ -16,8 +17,10 @@ const HOME = { screen: 'items' }
 
 export default function App() {
   const [items, setItems] = useState(loadItems)
-  // What is showing: { screen, from, itemId }
-  // screen is 'items', 'finished', 'add' or 'details', and from is the screen underneath.
+  // What is showing: { screen, itemId, askDelete, from }
+  // screen is 'items', 'finished', 'add', 'details' or 'edit'.
+  // askDelete is true while the delete question is open on top of 'edit'.
+  // from is the view underneath, the one Back returns to.
   // The browser remembers it too (history.state), so a reload stays on the same screen.
   const [view, setView] = useState(window.history.state?.screen ? window.history.state : HOME)
   // The last +1, while it can still be undone: { itemId }, or null
@@ -60,7 +63,7 @@ export default function App() {
 
   // Our own back links do the same as the phone's back button
   function goBack() {
-    showView(view.from === 'finished' ? { screen: 'finished', from: 'items' } : HOME)
+    showView(view.from ?? HOME)
     window.history.back()
   }
 
@@ -71,11 +74,11 @@ export default function App() {
       goBack()
     } else if (view.screen === 'finished') {
       // The form replaces Finished, so saving or canceling returns to Items
-      const newView = { screen, from: 'items' }
+      const newView = { screen, from: HOME }
       window.history.replaceState(newView, '')
       showView(newView)
     } else {
-      open({ screen, from: 'items' })
+      open({ screen, from: HOME })
     }
   }
 
@@ -85,10 +88,25 @@ export default function App() {
     setItems(newItems)
   }
 
-  function addItem(item) {
+  function addItem(values) {
+    const item = { id: String(Date.now()), ...values, loggedUses: [], status: 'active' }
     // The new item goes first, so it appears at the top of the list
     changeItems([item, ...items])
     goBack()
+  }
+
+  // The new values replace the old ones. Everything else, like the logged uses, stays.
+  function editItem(values) {
+    changeItems(items.map((item) => (item.id === view.itemId ? { ...item, ...values } : item)))
+    goBack()
+  }
+
+  // The uses are stored inside the item, so they are removed with it
+  function deleteItem() {
+    changeItems(items.filter((item) => item.id !== view.itemId))
+    // Three steps back: from the question to the form, the details, then the list
+    showView(view.from.from.from)
+    window.history.go(-3)
   }
 
   function logUse(itemId) {
@@ -117,26 +135,45 @@ export default function App() {
   }
 
   if (view.screen === 'add') {
-    return <AddItem onSave={addItem} onCancel={goBack} />
+    return <ItemForm onSave={addItem} onCancel={goBack} />
   }
 
+  // Not found when the browser's Forward button returns to a deleted item: then the list shows
   const openItem = items.find((item) => item.id === view.itemId)
+
+  if (view.screen === 'edit' && openItem) {
+    return (
+      <>
+        <ItemForm
+          item={openItem}
+          onSave={editItem}
+          onCancel={goBack}
+          onDelete={() => open({ ...view, askDelete: true, from: view })}
+        />
+        {view.askDelete && (
+          <DeleteQuestion item={openItem} onKeep={goBack} onDelete={deleteItem} />
+        )}
+      </>
+    )
+  }
+
   const celebratedItem = items.find((item) => item.id === celebratedId)
   return (
     <>
       {openItem ? (
         <ItemDetails
           item={openItem}
-          backLabel={t(view.from === 'finished' ? 'finished.title' : 'list.title')}
+          backLabel={t(view.from?.screen === 'finished' ? 'finished.title' : 'list.title')}
           onBack={goBack}
+          onEdit={() => open({ screen: 'edit', itemId: openItem.id, from: view })}
           onLog={logUse}
         />
       ) : (
         <ItemList
           items={items}
-          screen={view.screen}
+          screen={view.screen === 'finished' ? 'finished' : 'items'}
           onNavigate={navigate}
-          onOpen={(itemId) => open({ screen: 'details', from: view.screen, itemId })}
+          onOpen={(itemId) => open({ screen: 'details', itemId, from: view })}
           onLog={logUse}
         />
       )}

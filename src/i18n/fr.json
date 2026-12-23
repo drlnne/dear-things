@@ -47,6 +47,7 @@
 
   "details.bought": "{category} · acheté le {date}",
   "details.finished": "Terminé",
+  "details.edit": "Modifier",
   "details.toGoal.use.one": "encore {count} pour devenir Trésor",
   "details.toGoal.use.other": "encore {count} pour devenir Trésor",
   "details.toGoal.wear.one": "encore {count} pour devenir Trésor",
@@ -90,6 +91,7 @@
   "category.tech": "Tech",
 
   "form.title": "Nouvel objet",
+  "form.titleEdit": "Modifier l’objet",
   "form.cancel": "Annuler",
   "form.save": "Enregistrer",
   "form.name": "Nom",
@@ -102,9 +104,20 @@
   "goal.hint.clothes": "Suggéré pour les vêtements. Modifiez l’un ou l’autre.",
   "goal.hint.beauty": "Suggéré pour la beauté. Modifiez l’un ou l’autre.",
   "goal.hint.tech": "Suggéré pour la tech. Modifiez l’un ou l’autre.",
+  "goal.hint.own": "Votre propre objectif. Modifiez l’un ou l’autre.",
   "goal.needsPrice": "Ajoutez un prix pour voir le nombre d’utilisations.",
   "goal.cost": "Coût par usage",
   "goal.uses": "Utilisations visées",
+
+  "delete.open": "Supprimer cet objet",
+  "delete.title": "Supprimer {name} ?",
+  "delete.text": "Cet objet sera supprimé définitivement.",
+  "delete.text.use.one": "Cet objet sera supprimé définitivement, avec son utilisation.",
+  "delete.text.use.other": "Cet objet sera supprimé définitivement, avec ses {count} utilisations.",
+  "delete.text.wear.one": "Cet objet sera supprimé définitivement, avec son utilisation.",
+  "delete.text.wear.other": "Cet objet sera supprimé définitivement, avec ses {count} utilisations.",
+  "delete.keep": "Garder",
+  "delete.confirm": "Supprimer",
 
   "error.name": "Donnez-lui un nom, 60 caractères maximum.",
   "error.category": "Choisissez une catégorie.",

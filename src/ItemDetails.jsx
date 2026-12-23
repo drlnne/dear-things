@@ -32,17 +32,22 @@ function Fact({ label, value }) {
   )
 }
 
-export default function ItemDetails({ item, backLabel, onBack, onLog }) {
+export default function ItemDetails({ item, backLabel, onBack, onEdit, onLog }) {
   const unit = getUnit(item)
   const history = getUseHistory(item)
   const isActive = item.status === 'active'
 
   return (
     <main className={isActive ? 'screen details with-button' : 'screen details'}>
-      <button type="button" className="back-link" onClick={onBack}>
-        <Icon name="back" size={20} />
-        {backLabel}
-      </button>
+      <header className="details-header">
+        <button type="button" className="header-link" onClick={onBack}>
+          <Icon name="back" size={20} />
+          {backLabel}
+        </button>
+        <button type="button" className="header-link" onClick={onEdit}>
+          {t('details.edit')}
+        </button>
+      </header>
 
       <h1>{item.name}</h1>
       <p className="details-bought">

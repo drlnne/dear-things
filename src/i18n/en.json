@@ -47,6 +47,7 @@
 
   "details.bought": "{category} · bought {date}",
   "details.finished": "Finished",
+  "details.edit": "Edit",
   "details.toGoal.use.one": "{count} use to Treasured",
   "details.toGoal.use.other": "{count} uses to Treasured",
   "details.toGoal.wear.one": "{count} wear to Treasured",
@@ -90,6 +91,7 @@
   "category.tech": "Tech",
 
   "form.title": "New thing",
+  "form.titleEdit": "Edit thing",
   "form.cancel": "Cancel",
   "form.save": "Save it",
   "form.name": "Name",
@@ -102,9 +104,20 @@
   "goal.hint.clothes": "Suggested for clothes. Edit either one.",
   "goal.hint.beauty": "Suggested for beauty. Edit either one.",
   "goal.hint.tech": "Suggested for tech. Edit either one.",
+  "goal.hint.own": "Your own goal. Edit either one.",
   "goal.needsPrice": "Add a price to see your target uses.",
   "goal.cost": "Cost per use",
   "goal.uses": "Target uses",
+
+  "delete.open": "Delete this thing",
+  "delete.title": "Delete {name}?",
+  "delete.text": "It will be removed for good.",
+  "delete.text.use.one": "It will be removed for good, along with its {count} use.",
+  "delete.text.use.other": "It will be removed for good, along with its {count} uses.",
+  "delete.text.wear.one": "It will be removed for good, along with its {count} wear.",
+  "delete.text.wear.other": "It will be removed for good, along with its {count} wears.",
+  "delete.keep": "Keep it",
+  "delete.confirm": "Delete it",
 
   "error.name": "Give it a name, up to 60 characters.",
   "error.category": "Pick a category.",

@@ -11,24 +11,44 @@ import { formatAmount, formatPrice, t } from './i18n/index.js'
 import { validateItem } from './validateItem.js'
 import Field from './Field.jsx'
 import Icon from './Icon.jsx'
-import './AddItem.css'
+import './ItemForm.css'
 
 const CATEGORIES = ['clothes', 'beauty', 'tech']
 
-export default function AddItem({ onSave, onCancel }) {
-  // What is in the form right now. Fields hold text, exactly as typed.
-  // targetCost is the exact number behind targetCostText: €33.33 is really 33.3333...
-  const [form, setForm] = useState({
-    name: '',
-    category: null,
-    price: '',
-    purchaseDate: getToday(),
-    startingUses: '',
-    targetCost: null,
-    targetCostText: '',
-    targetUses: '',
-    goalEdited: false,
-  })
+// What the form starts with. Fields hold text, exactly as typed.
+// targetCost is the exact number behind targetCostText: €33.33 is really 33.3333...
+const EMPTY_FORM = {
+  name: '',
+  category: null,
+  price: '',
+  startingUses: '',
+  targetCost: null,
+  targetCostText: '',
+  targetUses: '',
+  goalEdited: false,
+}
+
+// Turns a saved item back into text for the fields
+function fillForm(item) {
+  return {
+    name: item.name,
+    category: item.category,
+    price: formatAmount(item.price),
+    purchaseDate: item.purchaseDate,
+    startingUses: String(item.startingUses),
+    targetCost: item.targetCost,
+    targetCostText: formatPrice(item.targetCost),
+    targetUses: String(item.targetUses),
+    // A goal that isn't the category's suggestion was chosen by hand
+    goalEdited: item.targetCost !== SUGGESTED_COST[item.category],
+  }
+}
+
+// The form for adding an item, or for editing one when it receives an item
+export default function ItemForm({ item, onSave, onCancel, onDelete }) {
+  const [form, setForm] = useState(() =>
+    item ? fillForm(item) : { ...EMPTY_FORM, purchaseDate: getToday() },
+  )
   const [triedToSave, setTriedToSave] = useState(false)
   const formElement = useRef(null)
 
@@ -104,27 +124,25 @@ export default function AddItem({ onSave, onCancel }) {
       return
     }
 
+    // Only what is in the form. The logged uses and the status are not touched here.
     onSave({
-      id: String(Date.now()),
       name: form.name.trim(),
       category: form.category,
       price,
       purchaseDate: form.purchaseDate,
       startingUses: parseWholeNumber(form.startingUses) ?? 0,
-      loggedUses: [],
       targetCost: form.targetCost,
       targetUses: parseWholeNumber(form.targetUses),
-      status: 'active',
     })
   }
 
   return (
-    <form className="screen add-item" ref={formElement} onSubmit={handleSubmit} noValidate>
-      <header className="add-header">
+    <form className="screen item-form" ref={formElement} onSubmit={handleSubmit} noValidate>
+      <header className="form-header">
         <button type="button" className="text-button" onClick={onCancel}>
           {t('form.cancel')}
         </button>
-        <h1>{t('form.title')}</h1>
+        <h1>{t(item ? 'form.titleEdit' : 'form.title')}</h1>
       </header>
 
       <div data-field="name">
@@ -199,7 +217,7 @@ export default function AddItem({ onSave, onCancel }) {
         <section className="goal">
           <h2>{t('goal.title')}</h2>
           <p className="goal-hint">
-            {t(price ? `goal.hint.${form.category}` : 'goal.needsPrice')}
+            {t(price ? `goal.hint.${form.goalEdited ? 'own' : form.category}` : 'goal.needsPrice')}
           </p>
           <div className="goal-fields">
             <div data-field="targetCost">
@@ -236,6 +254,12 @@ export default function AddItem({ onSave, onCancel }) {
       <button type="submit" className="main-button">
         {t('form.save')}
       </button>
+
+      {item && (
+        <button type="button" className="text-button delete-link" onClick={onDelete}>
+          {t('delete.open')}
+        </button>
+      )}
     </form>
   )
 }

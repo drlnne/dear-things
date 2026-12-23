@@ -9,12 +9,19 @@
   padding-bottom: 170px;
 }
 
-.back-link {
+/* Back on the left, Edit on the right */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.header-link {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 44px;
   min-height: 44px;
-  margin-bottom: 8px;
   padding: 0 8px 0 0;
   border: 0;
   background: none;
