@@ -1,42 +1,5 @@
-.delete-question {
-  width: calc(100% - 40px);
-  max-width: 400px;
-  padding: 28px 22px 22px;
-  border: 0;
-  border-radius: 40px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-align: center;
-}
-
-/* Dims the form behind the question */
-.delete-question::backdrop {
-  background: rgb(31 20 32 / 60%);
-}
-
-.delete-question h2 {
-  font-size: 1.4rem;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.delete-question p {
-  margin: 8px 0 22px;
-  color: var(--color-text-muted);
-  line-height: 1.45;
-}
-
-.delete-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.delete-buttons .main-button {
-  padding: 0 10px;
-}
-
-.delete-buttons .delete-confirm {
+/* The calmer of the two buttons, so "Keep it" stands out */
+.question-buttons .delete-confirm {
   background: var(--color-surface-2);
   color: var(--color-text);
 }

@@ -49,7 +49,8 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [lastLog])
 
-  function showView(newView) {
+  function showView(newView, swiped = false) {
+    document.body.classList.toggle('swiped', swiped)
     setLastLog(null)
     setCelebratedId(null)
     setView(newView)
@@ -58,7 +59,7 @@ export default function App() {
   // The phone's back button: the browser hands us the view to go back to
   useEffect(() => {
     function handleBack(event) {
-      showView(event.state ?? HOME)
+      showView(event.state ?? HOME, event.hasUAVisualTransition === true)
     }
     window.addEventListener('popstate', handleBack)
     return () => window.removeEventListener('popstate', handleBack)
@@ -174,10 +175,12 @@ export default function App() {
   if (view.screen === 'settings') {
     return (
       <Settings
+        items={items}
         language={language}
         backLabel={backLabel}
         onBack={goBack}
         onChangeLanguage={switchLanguage}
+        onRestore={changeItems}
       />
     )
   }

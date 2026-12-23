@@ -20,7 +20,8 @@ export default function ItemList({
 
   return (
     <>
-      <main className="screen item-list">
+      {/* The key makes Items and Finished two separate screens, so switching fades too */}
+      <main key={screen} className="screen item-list">
         <header className="list-header">
           <h1>{t(showFinished ? 'finished.title' : 'list.title')}</h1>
           <button

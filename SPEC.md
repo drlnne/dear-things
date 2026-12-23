@@ -20,6 +20,7 @@ The MVP has to prove one thing: logging uses in one tap and watching each item�
 - **Logging:** every +1 saves the date of the use.
 - **Owned items:** can start with an estimated number of past uses.
 - Lenses: Mind, Money, People and Planet. Cost per use is one lens, not the headline.
+- Motion: a new screen fades in softly. If the phone is set to reduce motion, it appears at once.
 - Tone: celebrate, never scold. No shaming words anywhere in the app.
 - Claims: research is described as “linked to”, never “causes”. The app makes no promise of mental-health outcomes.
 - Words: no money language in the big moments. The celebration says “Treasured!”; cost per use appears only as one lens among others.
@@ -153,6 +154,8 @@ Sixteen stories, built in this order, except US16, which is built right after US
 - Given I tap Export, then a backup file with all my items and uses downloads.
 - Given I import a valid backup file, when I confirm, then my current data is replaced by the backup.
 - Given I import an invalid file, then I see an error and my current data is unchanged.
+- Given I export, then I can lock the file with a password, or skip it.
+- Given a locked backup file, when I enter the wrong password, then I see an error and my current data is unchanged.
 
 ### US10. Earn points
 

@@ -1,8 +1,16 @@
 import { LANGUAGES, t } from './i18n/index.js'
+import Backup from './Backup.jsx'
 import Icon from './Icon.jsx'
 import './Settings.css'
 
-export default function Settings({ language, backLabel, onBack, onChangeLanguage }) {
+export default function Settings({
+  items,
+  language,
+  backLabel,
+  onBack,
+  onChangeLanguage,
+  onRestore,
+}) {
   return (
     <main className="screen settings">
       <button type="button" className="header-link" onClick={onBack}>
@@ -30,6 +38,8 @@ export default function Settings({ language, backLabel, onBack, onChangeLanguage
           ))}
         </div>
       </fieldset>
+
+      <Backup items={items} onRestore={onRestore} />
     </main>
   )
 }
