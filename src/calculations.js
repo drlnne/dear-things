@@ -56,6 +56,17 @@ export function getProgress(item) {
   return Math.min(1, getTotalUses(item) / item.targetUses)
 }
 
+// Treasured = total uses have reached the target uses
+export function isTreasured(item) {
+  return getTotalUses(item) >= item.targetUses
+}
+
+// Whole days from the purchase date to today: bought yesterday gives 1
+export function getDaysInUse(item) {
+  const oneDay = 24 * 60 * 60 * 1000 // in milliseconds
+  return Math.round((Date.parse(getToday()) - Date.parse(item.purchaseDate)) / oneDay)
+}
+
 // Gives a copy of the item with one more use, dated today
 export function addUse(item) {
   return { ...item, loggedUses: [...item.loggedUses, getToday()] }

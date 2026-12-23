@@ -18,6 +18,7 @@
   --color-moss: #4F8A5B; /* treasured progress */
   --color-honey: #E0A63A; /* points */
   --color-honey-soft: #FBE6BC;
+  --color-on-honey-soft: #7E520D; /* text on honey-soft */
   --color-tag-clothes: #F5C9D7;
   --color-tag-beauty: #D9CCF2;
   --color-tag-tech: #CDE6CF;
@@ -40,6 +41,7 @@
     --color-moss: #8FD19E;
     --color-honey: #F2B84B;
     --color-honey-soft: #3E301A;
+    --color-on-honey-soft: #F2B84B;
     --color-tag-clothes: #55293D;
     --color-tag-beauty: #3B3060;
     --color-tag-tech: #27412F;

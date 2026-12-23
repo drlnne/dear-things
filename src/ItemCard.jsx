@@ -1,4 +1,4 @@
-import { getCostPerUse, getProgress, getTotalUses, getUnit } from './calculations.js'
+import { getCostPerUse, getProgress, getTotalUses, getUnit, isTreasured } from './calculations.js'
 import { formatPrice, t, tCount } from './i18n/index.js'
 import Icon from './Icon.jsx'
 import LogButton from './LogButton.jsx'
@@ -9,10 +9,10 @@ export default function ItemCard({ item, onLog }) {
   const totalUses = getTotalUses(item)
   const costPerUse = getCostPerUse(item)
   const progress = getProgress(item)
-  const reachedGoal = progress === 1
+  const treasured = isTreasured(item)
   const unit = getUnit(item)
 
-  const progressText = reachedGoal
+  const progressText = treasured
     ? tCount(`card.reached.${unit}`, totalUses, { target: item.targetUses })
     : tCount(`card.progress.${unit}`, item.targetUses, { uses: totalUses })
 
@@ -23,7 +23,10 @@ export default function ItemCard({ item, onLog }) {
       </span>
 
       <div className="card-text">
-        <p className="card-name">{item.name}</p>
+        <div className="card-title">
+          <p className="card-name">{item.name}</p>
+          {treasured && <span className="card-badge">{t('card.treasured')}</span>}
+        </div>
         {costPerUse === null ? (
           <p className="card-not-used">{t('card.notUsed')}</p>
         ) : (
@@ -34,7 +37,7 @@ export default function ItemCard({ item, onLog }) {
         {/* The line below says the same in words, so screen readers skip the bar */}
         <div className="card-bar" aria-hidden="true">
           <div
-            className={reachedGoal ? 'card-bar-fill reached' : 'card-bar-fill'}
+            className={treasured ? 'card-bar-fill treasured' : 'card-bar-fill'}
             style={{ width: `${progress * 100}%` }}
           />
         </div>

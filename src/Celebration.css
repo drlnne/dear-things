@@ -1,0 +1,231 @@
+/* The celebration looks the same in light and dark mode, so it sets
+   its own fixed colors here. All of them come from the table in CLAUDE.md. */
+.celebration {
+  --color-moss: #8FD19E;
+  --color-honey: #F2B84B;
+  --color-tag-beauty: #D9CCF2;
+  --color-tag-tech: #CDE6CF;
+  --color-pink: #F29BBF;
+  --color-ink: #2B1E27;
+
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  border: 0;
+  background: var(--color-velvet);
+  color: var(--color-on-night);
+}
+
+.celebration-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 480px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 36px 20px 28px;
+  text-align: center;
+}
+
+.celebration-content p {
+  margin: 0;
+}
+
+.celebration-eyebrow {
+  max-width: 100%;
+  color: var(--color-honey);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.celebration h1 {
+  margin-top: 4px;
+  font-size: 3.1rem;
+  line-height: 1.15;
+}
+
+.celebration-line {
+  width: 196px;
+  fill: none;
+  stroke: var(--color-honey);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.celebration-text {
+  max-width: 100%;
+  padding: 12px 0 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* The three lenses: Money on top, Mind and Planet side by side */
+.lenses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.lens {
+  min-width: 0;
+  padding: 14px;
+  border-radius: 34px;
+  background: color-mix(in srgb, var(--color-on-night) 14%, var(--color-velvet));
+}
+
+.lens-money {
+  grid-column: 1 / -1;
+}
+
+.lens h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--color-pink-accent);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lens-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+  color: var(--color-ink);
+}
+
+.lens-money .lens-icon {
+  background: var(--color-honey);
+}
+
+.lens-mind .lens-icon {
+  background: var(--color-tag-beauty);
+}
+
+.lens-planet .lens-icon {
+  background: var(--color-tag-tech);
+}
+
+.lens-headline {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.lens-money .lens-headline {
+  font-size: 1.3rem;
+}
+
+.lens-detail {
+  color: var(--color-pink-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.celebration .main-button {
+  width: 100%;
+  flex: none;
+  margin-top: auto;
+  background: var(--color-on-night);
+  color: var(--color-velvet);
+}
+
+.celebration :focus-visible {
+  outline-color: var(--color-honey);
+}
+
+/* The drawing. It is as wide as the screen, so confetti reaches the edges. */
+.rosette {
+  flex: none;
+  width: calc(100% + 40px);
+  margin: 10px -20px 0;
+  overflow: visible;
+  color: var(--color-on-night);
+}
+
+.rosette .honey {
+  fill: var(--color-honey);
+}
+
+.rosette .moss {
+  fill: var(--color-moss);
+}
+
+.rosette .pink {
+  fill: var(--color-pink);
+}
+
+.rosette .lavender {
+  fill: var(--color-tag-beauty);
+}
+
+.rosette .white {
+  fill: var(--color-on-night);
+}
+
+.rosette .middle {
+  fill: var(--color-velvet);
+}
+
+.rosette .stitches {
+  fill: none;
+  stroke: var(--color-honey);
+  stroke-dasharray: 0 5;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+/* Squiggles are lines, so they need a stroke in the piece's color, not a fill */
+.confetti .line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.confetti.honey .line {
+  stroke: var(--color-honey);
+}
+
+.confetti.lavender .line {
+  stroke: var(--color-tag-beauty);
+}
+
+/* The confetti pops in once, only if the phone is NOT set to reduce motion.
+   Otherwise the pieces are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .confetti {
+    animation: confetti-pop 500ms ease-out backwards;
+  }
+}
+
+@keyframes confetti-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}

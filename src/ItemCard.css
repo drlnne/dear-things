@@ -31,8 +31,26 @@
   margin: 0;
 }
 
+/* The badge sits next to the name, or below it when there isn't enough room */
+.card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
 .card-name {
+  min-width: 0;
   font-weight: 600;
+}
+
+.card-badge {
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: var(--color-honey-soft);
+  color: var(--color-on-honey-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
 }
 
 .card-cost,
@@ -60,7 +78,7 @@
   background: var(--color-primary);
 }
 
-.card-bar-fill.reached {
+.card-bar-fill.treasured {
   background: var(--color-moss);
 }
 
