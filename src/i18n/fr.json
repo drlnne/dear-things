@@ -1,3 +1,38 @@
 {
-  "app.name": "Dear Things"
+  "app.name": "Dear Things",
+
+  "list.title": "Mes objets",
+  "list.add": "Ajouter un objet",
+  "list.uses.one": "{count} utilisation",
+  "list.uses.other": "{count} utilisations",
+
+  "category.clothes": "Vêtements",
+  "category.beauty": "Beauté",
+  "category.tech": "Tech",
+
+  "form.title": "Nouvel objet",
+  "form.cancel": "Annuler",
+  "form.save": "Enregistrer",
+  "form.name": "Nom",
+  "form.category": "Catégorie",
+  "form.price": "Prix (€)",
+  "form.purchaseDate": "Acheté le",
+  "form.startingUses": "Déjà utilisé environ… (facultatif)",
+
+  "goal.title": "Objectif trésor",
+  "goal.hint.clothes": "Suggéré pour les vêtements. Modifiez l’un ou l’autre.",
+  "goal.hint.beauty": "Suggéré pour la beauté. Modifiez l’un ou l’autre.",
+  "goal.hint.tech": "Suggéré pour la tech. Modifiez l’un ou l’autre.",
+  "goal.needsPrice": "Ajoutez un prix pour voir le nombre d’utilisations.",
+  "goal.cost": "Coût par usage",
+  "goal.uses": "Utilisations visées",
+
+  "error.name": "Donnez-lui un nom, 60 caractères maximum.",
+  "error.category": "Choisissez une catégorie.",
+  "error.price": "Entrez un prix supérieur à 0, comme 12,50.",
+  "error.dateMissing": "Choisissez une date. Une estimation suffit.",
+  "error.dateFuture": "Cette date est dans le futur. Choisissez aujourd’hui ou avant.",
+  "error.startingUses": "Entrez un nombre entier, comme 40.",
+  "error.targetCost": "Entrez un montant supérieur à 0, comme 2,00.",
+  "error.targetUses": "Entrez un nombre entier supérieur à 0, comme 60."
 }

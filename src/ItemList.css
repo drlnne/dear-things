@@ -1,0 +1,68 @@
+/* Room at the bottom, so the + button never covers the last item */
+.item-list {
+  padding-bottom: 110px;
+}
+
+.item-list h1 {
+  font-size: 2.1rem;
+}
+
+.item-list ul {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 80px;
+  padding: 12px 20px 12px 12px;
+  border-radius: 40px;
+  background: var(--color-surface);
+}
+
+.item-tag {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+}
+
+/* min-width: 0 lets a very long name wrap instead of pushing the row wider */
+.item-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-name {
+  font-weight: 600;
+}
+
+.item-uses {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.add-button {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-pink-accent);
+  color: var(--color-night);
+  transform: translateX(-50%);
+  cursor: pointer;
+}

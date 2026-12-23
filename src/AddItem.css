@@ -1,0 +1,182 @@
+.add-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cancel on the left, the title in the middle of the screen */
+.add-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.add-header h1 {
+  font-size: 1.2rem;
+}
+
+.text-button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Fields */
+.field-label {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0 0 0 18px;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px 0 20px;
+  border: 2px solid transparent;
+  border-radius: 26px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 500;
+  appearance: none;
+}
+
+.field-input[aria-invalid='true'] {
+  border-color: var(--color-primary);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Lets the two columns stay equal, even with a wide date inside */
+.two-columns > *,
+.goal-fields > * {
+  min-width: 0;
+}
+
+/* Categories */
+.categories {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.category-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.category {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 86px;
+  border: 2px solid transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.category-clothes {
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+}
+
+.category-beauty {
+  border-radius: 46% 54% 40% 60% / 58% 44% 56% 42%;
+}
+
+.category-tech {
+  border-radius: 50% 50% 38% 62% / 42% 58% 42% 58%;
+}
+
+.category:has(input:checked) {
+  border-color: var(--color-primary);
+}
+
+.category:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Treasure goal */
+.goal {
+  padding: 20px 18px;
+  border-radius: 40px;
+  background: var(--color-surface);
+}
+
+.goal h2 {
+  padding-left: 4px;
+  font-size: 1.15rem;
+}
+
+.goal-hint {
+  margin: 2px 0 12px;
+  padding-left: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.goal-fields {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+}
+
+.goal .field-label {
+  padding-left: 14px;
+}
+
+.goal .field-input {
+  background: var(--color-background);
+}
+
+/* Lines the arrows up with the middle of the two inputs */
+.goal-swap {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  margin-top: 22px;
+  color: var(--color-primary);
+}
+
+.main-button {
+  min-height: 58px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 29px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+  cursor: pointer;
+}

@@ -1,0 +1,26 @@
+import { t } from './i18n/index.js'
+
+// One form field: its label, its input, and its error message if there is one.
+// Everything else it receives (value, onChange...) goes straight to the input.
+export default function Field({ id, label, error, ...inputProps }) {
+  return (
+    <div className="field">
+      <label className="field-label" htmlFor={id}>
+        {label}
+      </label>
+      <input
+        id={id}
+        className="field-input"
+        autoComplete="off"
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
+        {...inputProps}
+      />
+      {error && (
+        <p id={`${id}-error`} className="field-error">
+          {t(error)}
+        </p>
+      )}
+    </div>
+  )
+}
