@@ -1,0 +1,49 @@
+# Publishes the app to https://drlnne.github.io/dear-things/
+# GitHub runs these steps on its own computer after every push to main.
+name: Publish the app
+
+on:
+  push:
+    branches: [main]
+  # Adds a "Run workflow" button on GitHub, to publish again without a push
+  workflow_dispatch:
+
+# The only things this file is allowed to do: read the code and publish the page
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# If two pushes come close together, they are published one after the other
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Build the app
+        run: npm run build
+
+      - name: Pack the built app
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - name: Put it online
+        id: publish
+        uses: actions/deploy-pages@v5
