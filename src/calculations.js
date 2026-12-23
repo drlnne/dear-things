@@ -61,10 +61,37 @@ export function isTreasured(item) {
   return getTotalUses(item) >= item.targetUses
 }
 
-// Whole days from the purchase date to today: bought yesterday gives 1
-export function getDaysInUse(item) {
+// The level grows with progress: New under 10%, Familiar under 50%, Dear under 100%.
+// Multiplying instead of dividing keeps the limits exact.
+export function getLevel(item) {
+  const uses = getTotalUses(item)
+  if (uses * 10 < item.targetUses) return 'new'
+  if (uses * 2 < item.targetUses) return 'familiar'
+  if (uses < item.targetUses) return 'dear'
+  return 'treasured'
+}
+
+// Whole days from a date to today: yesterday gives 1
+function getDaysSince(date) {
   const oneDay = 24 * 60 * 60 * 1000 // in milliseconds
-  return Math.round((Date.parse(getToday()) - Date.parse(item.purchaseDate)) / oneDay)
+  return Math.round((Date.parse(getToday()) - Date.parse(date)) / oneDay)
+}
+
+export function getDaysInUse(item) {
+  return getDaysSince(item.purchaseDate)
+}
+
+// Days since the latest logged use, or null if nothing was logged
+export function getDaysSinceLastUse(item) {
+  return item.loggedUses.length === 0 ? null : getDaysSince(item.loggedUses.at(-1))
+}
+
+// The logged uses, newest first. Each one knows its number, counting starting uses:
+// with 40 starting uses, the first logged use is number 41.
+export function getUseHistory(item) {
+  return item.loggedUses
+    .map((date, index) => ({ date, number: item.startingUses + index + 1 }))
+    .reverse()
 }
 
 // Gives a copy of the item with one more use, dated today

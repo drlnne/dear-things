@@ -3,8 +3,9 @@ import fr from './fr.json'
 
 const texts = { en, fr }
 
-// The regions decide how numbers look: €12.50 in English, 12,50 € in French
-const regions = { en: 'en-IE', fr: 'fr-FR' }
+// The regions decide how numbers and dates look:
+// €12.50 and Oct 3, 2026 in English, 12,50 € and 3 oct. 2026 in French
+const regions = { en: 'en-US', fr: 'fr-FR' }
 
 // English for now. Detecting and switching the language comes with US8.
 const language = 'en'
@@ -35,6 +36,23 @@ export function formatAmount(amount) {
     maximumFractionDigits: 2,
     useGrouping: false,
   })
+}
+
+// "2026-10-03" gives "Oct 3, 2026"
+export function formatDate(date) {
+  return showDate(date, { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+// "2026-12-22" gives "Tue, Dec 22". The year is added only when it isn't this year.
+export function formatDay(date) {
+  const thisYear = String(new Date().getFullYear())
+  const year = date.startsWith(thisYear) ? undefined : 'numeric'
+  return showDate(date, { weekday: 'short', day: 'numeric', month: 'short', year })
+}
+
+// Our dates have no time, so UTC stops the time zone from moving them by a day
+function showDate(date, options) {
+  return new Date(date).toLocaleDateString(regions[language], { ...options, timeZone: 'UTC' })
 }
 
 // 12.5 gives "€12.50" in English and "12,50 €" in French

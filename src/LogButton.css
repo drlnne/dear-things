@@ -1,23 +1,38 @@
 /* The tappable area. The color is on .log-face, so only that part bounces. */
 .log-button {
+  /* How far the bounce and halo go. The wide button needs smaller moves. */
+  --bounce-in: 0.9;
+  --bounce-out: 1.07;
+  --halo-size: 1.6 1.6;
+
   position: relative;
   flex: none;
   width: 56px;
   height: 56px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 28px;
   background: none;
   cursor: pointer;
   /* Stops phones from zooming in on quick double taps */
   touch-action: manipulation;
 }
 
+.log-button.wide {
+  --bounce-in: 0.97;
+  --bounce-out: 1.02;
+  --halo-size: 1.05 1.35;
+
+  width: 100%;
+  height: 58px;
+  border-radius: 29px;
+}
+
 .log-face,
 .log-halo {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
+  border-radius: inherit;
   background: var(--color-primary);
 }
 
@@ -50,26 +65,26 @@
 
 @keyframes log-bounce {
   0% {
-    transform: scale(1);
+    scale: 1;
   }
   30% {
-    transform: scale(0.9);
+    scale: var(--bounce-in);
   }
   65% {
-    transform: scale(1.07);
+    scale: var(--bounce-out);
   }
   100% {
-    transform: scale(1);
+    scale: 1;
   }
 }
 
 @keyframes log-halo {
   from {
     opacity: 0.45;
-    transform: scale(1);
+    scale: 1;
   }
   to {
     opacity: 0;
-    transform: scale(1.6);
+    scale: var(--halo-size);
   }
 }

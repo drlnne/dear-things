@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { t } from './i18n/index.js'
 import './LogButton.css'
 
-// The round +1 button. "label" is what screen readers say, such as "+1 wear for Wool coat".
-export default function LogButton({ label, onLog }) {
+// The +1 button: round on a card, wide on the details screen.
+// "children" is the text inside it. "label" is what screen readers say instead, if given.
+export default function LogButton({ label, wide = false, onLog, children }) {
   const [taps, setTaps] = useState(0)
 
   function handleClick() {
@@ -16,10 +16,15 @@ export default function LogButton({ label, onLog }) {
   const animated = taps > 0 ? 'animated' : ''
 
   return (
-    <button type="button" className="log-button" aria-label={label} onClick={handleClick}>
+    <button
+      type="button"
+      className={wide ? 'log-button wide' : 'log-button'}
+      aria-label={label}
+      onClick={handleClick}
+    >
       <span key={`halo-${taps}`} className={`log-halo ${animated}`} />
       <span key={`face-${taps}`} className={`log-face ${animated}`}>
-        {t('log.plusOne')}
+        {children}
       </span>
     </button>
   )

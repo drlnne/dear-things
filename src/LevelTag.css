@@ -1,0 +1,40 @@
+/* --ring is the color of the stitches and of the mark in the corner */
+.level-tag {
+  position: relative;
+  width: 92px;
+  height: 92px;
+}
+
+.level-tag.familiar {
+  --ring: var(--color-familiar);
+}
+
+.level-tag.dear {
+  --ring: var(--color-primary);
+}
+
+.level-tag.treasured {
+  --ring: var(--color-honey);
+}
+
+/* New has no --ring, so its border stays see-through */
+.level-tag-blob {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 3px dashed var(--ring, transparent);
+}
+
+/* Same color as the panel behind it, so it looks cut out of the blob */
+.level-tag-mark {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--ring);
+}

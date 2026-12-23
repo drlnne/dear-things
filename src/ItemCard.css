@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -39,9 +40,39 @@
   gap: 2px 8px;
 }
 
-.card-name {
+.card-open {
   min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* An invisible layer that makes the whole card tappable */
+.card-open::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 46px;
+  content: '';
+}
+
+.card-open:focus-visible {
+  outline: none;
+}
+
+.card-open:focus-visible::after {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Above that layer, so +1 still gets its own taps */
+.card .log-button {
+  z-index: 1;
 }
 
 .card-badge {
@@ -53,33 +84,18 @@
   font-weight: 700;
 }
 
-.card-cost,
-.card-not-used {
+.card-cost {
   font-size: 0.875rem;
   font-weight: 500;
 }
 
-.card-not-used,
+.card-cost.not-used,
 .card-progress {
   color: var(--color-text-muted);
 }
 
-.card-bar {
-  height: 5px;
+.card .progress {
   margin: 6px 0 4px;
-  overflow: hidden;
-  border-radius: 3px;
-  background: var(--color-surface-2);
-}
-
-.card-bar-fill {
-  height: 100%;
-  border-radius: 3px;
-  background: var(--color-primary);
-}
-
-.card-bar-fill.treasured {
-  background: var(--color-moss);
 }
 
 .card-progress {

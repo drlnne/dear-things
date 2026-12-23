@@ -27,6 +27,17 @@ const shapes = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  back: <path d="m15 5-7 7 7 7" />,
+  // These two are filled in, not just outlined
+  heart: (
+    <path
+      fill="currentColor"
+      d="M12 19.5S4.5 15 4.5 9.7A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.9c0 5.3-7.5 9.8-7.5 9.8Z"
+    />
+  ),
+  star: (
+    <path fill="currentColor" d="M12 3.5q1.5 7 8.5 8.5-7 1.5-8.5 8.5-1.5-7-8.5-8.5 7-1.5 8.5-8.5Z" />
+  ),
   money: (
     <>
       <circle cx="12" cy="12" r="9" />

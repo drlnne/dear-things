@@ -1,11 +1,10 @@
 import { t } from './i18n/index.js'
 import BottomBar from './BottomBar.jsx'
 import ItemCard from './ItemCard.jsx'
-import UndoMessage from './UndoMessage.jsx'
 import './ItemList.css'
 
 // The Items and Finished screens. They look the same but show different items.
-export default function ItemList({ items, screen, lastLoggedItem, onNavigate, onLog, onUndo }) {
+export default function ItemList({ items, screen, onNavigate, onOpen, onLog }) {
   const showFinished = screen === 'finished'
   const status = showFinished ? 'finished' : 'active'
   const visibleItems = items.filter((item) => item.status === status)
@@ -18,7 +17,7 @@ export default function ItemList({ items, screen, lastLoggedItem, onNavigate, on
         {visibleItems.length > 0 && (
           <ul>
             {visibleItems.map((item) => (
-              <ItemCard key={item.id} item={item} onLog={onLog} />
+              <ItemCard key={item.id} item={item} onOpen={onOpen} onLog={onLog} />
             ))}
           </ul>
         )}
@@ -39,7 +38,6 @@ export default function ItemList({ items, screen, lastLoggedItem, onNavigate, on
         )}
       </main>
 
-      <UndoMessage item={lastLoggedItem} onUndo={onUndo} />
       <BottomBar screen={screen} onNavigate={onNavigate} />
     </>
   )
