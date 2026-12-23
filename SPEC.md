@@ -232,6 +232,7 @@ Coco is the app’s mascot, a white plush cat. The drawings are in `design/masco
 - Given I have items in a list, then Coco does not appear on that screen. Coco never appears in forms or next to +1.
 - Given light or dark mode, then Coco stands out from the background and never sits on a white card.
 - Given Coco’s eyes are open, then they blink every few seconds. If my phone is set to reduce motion, they stay open.
+- Given Coco naps, then Coco breathes slowly and gently. If my phone is set to reduce motion, Coco lies still.
 - Given I use a screen reader, then it skips Coco, because the drawing is only decoration.
 - Given a 360 px wide screen, then Coco does not cover or cut off any text or button.
 

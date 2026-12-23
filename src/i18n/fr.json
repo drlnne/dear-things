@@ -4,8 +4,8 @@
   "list.title": "Mes objets",
   "list.add": "Ajouter un objet",
 
-  "empty.title": "Votre liste est prête",
-  "empty.text": "Ajoutez un objet que vous avez et voyez combien il vous sert.",
+  "empty.title": "Ta liste est prête",
+  "empty.text": "Ajoute un objet que tu as et vois combien il te sert.",
   "empty.addFirst": "Ajouter mon premier objet",
 
   "finished.title": "Terminés",
@@ -15,6 +15,11 @@
   "nav.items": "Objets",
   "nav.finished": "Terminés",
 
+  "settings.title": "Réglages",
+  "settings.language": "Langue",
+  "language.en": "English",
+  "language.fr": "Français",
+
   "log.plusOne": "+1",
   "log.label.use": "+1 utilisation pour {name}",
   "log.label.wear": "+1 utilisation pour {name}",
@@ -23,8 +28,8 @@
   "log.undo": "Annuler",
 
   "celebration.eyebrow": "{name} · désormais un trésor",
-  "celebration.title": "Un trésor !",
-  "celebration.text": "{name} a gagné sa place dans votre vie.",
+  "celebration.title": "Un trésor !",
+  "celebration.text": "{name} a gagné sa place dans ta vie.",
   "celebration.close": "Continuer",
   "celebration.money": "Argent",
   "celebration.money.use": "{price} / usage",
@@ -94,10 +99,10 @@
   "card.progress.use.other": "{uses} sur {count} utilisations",
   "card.progress.wear.one": "{uses} sur {count} utilisation",
   "card.progress.wear.other": "{uses} sur {count} utilisations",
-  "card.reached.use.one": "{count} utilisation · objectif : {target}",
-  "card.reached.use.other": "{count} utilisations · objectif : {target}",
-  "card.reached.wear.one": "{count} utilisation · objectif : {target}",
-  "card.reached.wear.other": "{count} utilisations · objectif : {target}",
+  "card.reached.use.one": "{count} utilisation · objectif : {target}",
+  "card.reached.use.other": "{count} utilisations · objectif : {target}",
+  "card.reached.wear.one": "{count} utilisation · objectif : {target}",
+  "card.reached.wear.other": "{count} utilisations · objectif : {target}",
 
   "category.clothes": "Vêtements",
   "category.beauty": "Beauté",
@@ -114,16 +119,16 @@
   "form.startingUses": "Déjà utilisé environ… (facultatif)",
 
   "goal.title": "Objectif trésor",
-  "goal.hint.clothes": "Suggéré pour les vêtements. Modifiez l’un ou l’autre.",
-  "goal.hint.beauty": "Suggéré pour la beauté. Modifiez l’un ou l’autre.",
-  "goal.hint.tech": "Suggéré pour la tech. Modifiez l’un ou l’autre.",
-  "goal.hint.own": "Votre propre objectif. Modifiez l’un ou l’autre.",
-  "goal.needsPrice": "Ajoutez un prix pour voir le nombre d’utilisations.",
+  "goal.hint.clothes": "Suggéré pour les vêtements. Modifie l’un ou l’autre.",
+  "goal.hint.beauty": "Suggéré pour la beauté. Modifie l’un ou l’autre.",
+  "goal.hint.tech": "Suggéré pour la tech. Modifie l’un ou l’autre.",
+  "goal.hint.own": "Ton propre objectif. Modifie l’un ou l’autre.",
+  "goal.needsPrice": "Ajoute un prix pour voir le nombre d’utilisations.",
   "goal.cost": "Coût par usage",
   "goal.uses": "Utilisations visées",
 
   "delete.open": "Supprimer cet objet",
-  "delete.title": "Supprimer {name} ?",
+  "delete.title": "Supprimer {name} ?",
   "delete.text": "Cet objet sera supprimé définitivement.",
   "delete.text.use.one": "Cet objet sera supprimé définitivement, avec son utilisation.",
   "delete.text.use.other": "Cet objet sera supprimé définitivement, avec ses {count} utilisations.",
@@ -132,12 +137,12 @@
   "delete.keep": "Garder",
   "delete.confirm": "Supprimer",
 
-  "error.name": "Donnez-lui un nom, 60 caractères maximum.",
-  "error.category": "Choisissez une catégorie.",
-  "error.price": "Entrez un prix supérieur à 0, comme 12,50.",
-  "error.dateMissing": "Choisissez une date. Une estimation suffit.",
-  "error.dateFuture": "Cette date est dans le futur. Choisissez aujourd’hui ou avant.",
-  "error.startingUses": "Entrez un nombre entier, comme 40.",
-  "error.targetCost": "Entrez un montant supérieur à 0, comme 2,00.",
-  "error.targetUses": "Entrez un nombre entier supérieur à 0, comme 60."
+  "error.name": "Donne-lui un nom, 60 caractères maximum.",
+  "error.category": "Choisis une catégorie.",
+  "error.price": "Entre un prix supérieur à 0, comme 12,50.",
+  "error.dateMissing": "Choisis une date. Une estimation suffit.",
+  "error.dateFuture": "Cette date est dans le futur. Choisis aujourd’hui ou avant.",
+  "error.startingUses": "Entre un nombre entier, comme 40.",
+  "error.targetCost": "Entre un montant supérieur à 0, comme 2,00.",
+  "error.targetUses": "Entre un nombre entier supérieur à 0, comme 60."
 }

@@ -1,11 +1,19 @@
 import { t } from './i18n/index.js'
 import BottomBar from './BottomBar.jsx'
 import Coco from './Coco.jsx'
+import Icon from './Icon.jsx'
 import ItemCard from './ItemCard.jsx'
 import './ItemList.css'
 
 // The Items and Finished screens. They look the same but show different items.
-export default function ItemList({ items, screen, onNavigate, onOpen, onLog }) {
+export default function ItemList({
+  items,
+  screen,
+  onNavigate,
+  onOpen,
+  onOpenSettings,
+  onLog,
+}) {
   const showFinished = screen === 'finished'
   const status = showFinished ? 'finished' : 'active'
   const visibleItems = items.filter((item) => item.status === status)
@@ -13,7 +21,17 @@ export default function ItemList({ items, screen, onNavigate, onOpen, onLog }) {
   return (
     <>
       <main className="screen item-list">
-        <h1>{t(showFinished ? 'finished.title' : 'list.title')}</h1>
+        <header className="list-header">
+          <h1>{t(showFinished ? 'finished.title' : 'list.title')}</h1>
+          <button
+            type="button"
+            className="settings-button"
+            aria-label={t('settings.title')}
+            onClick={onOpenSettings}
+          >
+            <Icon name="settings" />
+          </button>
+        </header>
 
         {visibleItems.length > 0 && (
           <ul>

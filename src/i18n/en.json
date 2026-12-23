@@ -15,6 +15,11 @@
   "nav.items": "Items",
   "nav.finished": "Finished",
 
+  "settings.title": "Settings",
+  "settings.language": "Language",
+  "language.en": "English",
+  "language.fr": "Français",
+
   "log.plusOne": "+1",
   "log.label.use": "+1 use for {name}",
   "log.label.wear": "+1 wear for {name}",

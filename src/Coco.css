@@ -15,13 +15,37 @@
   height: 150px;
 }
 
-/* Blinks every 5 seconds, only if the phone is NOT set to reduce motion.
-   Otherwise the eyes stay open. */
+/* These play only if the phone is NOT set to reduce motion.
+   Otherwise the eyes stay open and napping Coco lies still. */
 @media (prefers-reduced-motion: no-preference) {
   .coco-eye {
     animation: coco-blink 5s infinite;
     transform-box: fill-box;
     transform-origin: center;
+  }
+
+  /* 2 seconds in and 2 seconds out. Coco grows from the bottom, so the paws stay put. */
+  .coco-breath {
+    animation: coco-breathe 2s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  .coco-zz {
+    animation: coco-zz 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes coco-breathe {
+  to {
+    transform: scale(1.012, 1.035);
+  }
+}
+
+@keyframes coco-zz {
+  from {
+    opacity: 0.55;
+    transform: translateY(4px);
   }
 }
 

@@ -2,6 +2,7 @@
 // To move to a database later, this is the only file to change.
 
 const ITEMS_KEY = 'dear-things:items'
+const LANGUAGE_KEY = 'dear-things:language'
 
 export function loadItems() {
   const saved = localStorage.getItem(ITEMS_KEY)
@@ -11,4 +12,13 @@ export function loadItems() {
 // localStorage only stores text, so the list is turned into JSON text first
 export function saveItems(items) {
   localStorage.setItem(ITEMS_KEY, JSON.stringify(items))
+}
+
+// The language chosen in Settings, or null if none was chosen yet
+export function loadLanguage() {
+  return localStorage.getItem(LANGUAGE_KEY)
+}
+
+export function saveLanguage(language) {
+  localStorage.setItem(LANGUAGE_KEY, language)
 }

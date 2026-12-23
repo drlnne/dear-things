@@ -1,0 +1,46 @@
+.settings h1 {
+  margin-top: 8px;
+  font-size: 2.1rem;
+}
+
+.languages {
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.languages legend {
+  padding: 0 0 10px 4px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.language-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.language {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 58px;
+  border-radius: 29px;
+  background: var(--color-surface-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.language:has(input:checked) {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.language:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

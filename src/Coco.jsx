@@ -131,31 +131,34 @@ function Sitting() {
 function Napping() {
   return (
     <>
-      <clipPath id="coco-nap">
-        <path d={NAP} />
-      </clipPath>
-      <path d={NAP} fill="#FFFAFC" />
-      <ellipse cx="85" cy="128" rx="59" ry="43" fill="#E6D6DF" clipPath="url(#coco-nap)" />
-      <HeartPatch transform="translate(160 130) rotate(16) scale(.8)" />
-      <g transform="translate(80 124) rotate(-6) scale(.95)">
-        <Head />
-        <ClosedEyes />
-        <SmallSmile />
+      <g className="coco-breath">
+        <clipPath id="coco-nap">
+          <path d={NAP} />
+        </clipPath>
+        <path d={NAP} fill="#FFFAFC" />
+        <ellipse cx="85" cy="128" rx="59" ry="43" fill="#E6D6DF" clipPath="url(#coco-nap)" />
+        <HeartPatch transform="translate(160 130) rotate(16) scale(.8)" />
+        <g transform="translate(80 124) rotate(-6) scale(.95)">
+          <Head />
+          <ClosedEyes />
+          <SmallSmile />
+        </g>
+        {/* The tail, wrapped around the front */}
+        <path
+          d="M183 150C186 172 160 185 108 185C84 185 66 183 58 176C52 170 58 163 68 165C88 170 124 170 148 164C166 160 176 154 183 150Z"
+          fill="#FFFAFC"
+        />
+        <path
+          d="M183 150C174 155 164 160 148 164C124 170 88 170 68 165C58 163 52 170 58 176"
+          fill="none"
+          stroke="#CDB6C4"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
       </g>
-      {/* The tail, wrapped around the front */}
-      <path
-        d="M183 150C186 172 160 185 108 185C84 185 66 183 58 176C52 170 58 163 68 165C88 170 124 170 148 164C166 160 176 154 183 150Z"
-        fill="#FFFAFC"
-      />
-      <path
-        d="M183 150C174 155 164 160 148 164C124 170 88 170 68 165C58 163 52 170 58 176"
-        fill="none"
-        stroke="#CDB6C4"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
       {/* Zz */}
       <path
+        className="coco-zz"
         d="M136 62H148L136 76H148M160 36H176L160 54H176"
         fill="none"
         stroke="#DB6E97"

@@ -1,14 +1,41 @@
+import { loadLanguage, saveLanguage } from '../storage.js'
 import en from './en.json'
 import fr from './fr.json'
 
 const texts = { en, fr }
 
+export const LANGUAGES = Object.keys(texts)
+
 // The regions decide how numbers and dates look:
 // €12.50 and Oct 3, 2026 in English, 12,50 € and 3 oct. 2026 in French
 const regions = { en: 'en-US', fr: 'fr-FR' }
 
-// English for now. Detecting and switching the language comes with US8.
-const language = 'en'
+// The language chosen in Settings. Without a choice, the phone's language:
+// French for any kind of French, such as fr-CA, and English for everything else.
+function getStartLanguage() {
+  const chosen = loadLanguage()
+  if (LANGUAGES.includes(chosen)) return chosen
+  return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
+}
+
+let language
+applyLanguage(getStartLanguage())
+
+// Also tells the browser, so screen readers pronounce the texts correctly
+function applyLanguage(newLanguage) {
+  language = newLanguage
+  document.documentElement.lang = newLanguage
+}
+
+export function getLanguage() {
+  return language
+}
+
+// Switches the language and remembers the choice
+export function changeLanguage(newLanguage) {
+  applyLanguage(newLanguage)
+  saveLanguage(newLanguage)
+}
 
 // Finds a text by its key: t('form.name') gives "Name".
 // If the key doesn't exist, it shows the key itself, so the mistake is easy to spot.

@@ -6,7 +6,7 @@ import {
   reactivateItem,
   removeLastUse,
 } from './calculations.js'
-import { t } from './i18n/index.js'
+import { changeLanguage, getLanguage, t } from './i18n/index.js'
 import { loadItems, saveItems } from './storage.js'
 import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
@@ -14,6 +14,7 @@ import FinishedReward from './FinishedReward.jsx'
 import ItemDetails from './ItemDetails.jsx'
 import ItemForm from './ItemForm.jsx'
 import ItemList from './ItemList.jsx'
+import Settings from './Settings.jsx'
 import UndoMessage from './UndoMessage.jsx'
 import './App.css'
 
@@ -24,8 +25,9 @@ const HOME = { screen: 'items' }
 
 export default function App() {
   const [items, setItems] = useState(loadItems)
+  const [language, setLanguage] = useState(getLanguage)
   // What is showing: { screen, itemId, askDelete, from }
-  // screen is 'items', 'finished', 'add', 'details', 'edit' or 'reward'.
+  // screen is 'items', 'finished', 'add', 'details', 'edit', 'reward' or 'settings'.
   // askDelete is true while the delete question is open on top of 'edit'.
   // from is the view underneath, the one Back returns to.
   // The browser remembers it too (history.state), so a reload stays on the same screen.
@@ -161,6 +163,25 @@ export default function App() {
     setLastLog(null)
   }
 
+  // Changing the state makes React draw every text again, now in the new language
+  function switchLanguage(newLanguage) {
+    changeLanguage(newLanguage)
+    setLanguage(newLanguage)
+  }
+
+  const backLabel = t(view.from?.screen === 'finished' ? 'finished.title' : 'list.title')
+
+  if (view.screen === 'settings') {
+    return (
+      <Settings
+        language={language}
+        backLabel={backLabel}
+        onBack={goBack}
+        onChangeLanguage={switchLanguage}
+      />
+    )
+  }
+
   if (view.screen === 'add') {
     return <ItemForm onSave={addItem} onCancel={goBack} />
   }
@@ -197,7 +218,7 @@ export default function App() {
       {openItem ? (
         <ItemDetails
           item={openItem}
-          backLabel={t(view.from?.screen === 'finished' ? 'finished.title' : 'list.title')}
+          backLabel={backLabel}
           onBack={goBack}
           onEdit={() => open({ screen: 'edit', itemId: openItem.id, from: view })}
           onLog={logUse}
@@ -210,6 +231,7 @@ export default function App() {
           screen={view.screen === 'finished' ? 'finished' : 'items'}
           onNavigate={navigate}
           onOpen={(itemId) => open({ screen: 'details', itemId, from: view })}
+          onOpenSettings={() => open({ screen: 'settings', from: view })}
           onLog={logUse}
         />
       )}

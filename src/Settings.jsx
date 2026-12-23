@@ -1,0 +1,35 @@
+import { LANGUAGES, t } from './i18n/index.js'
+import Icon from './Icon.jsx'
+import './Settings.css'
+
+export default function Settings({ language, backLabel, onBack, onChangeLanguage }) {
+  return (
+    <main className="screen settings">
+      <button type="button" className="header-link" onClick={onBack}>
+        <Icon name="back" size={20} />
+        {backLabel}
+      </button>
+
+      <h1>{t('settings.title')}</h1>
+
+      <fieldset className="languages">
+        <legend>{t('settings.language')}</legend>
+        <div className="language-choices">
+          {LANGUAGES.map((name) => (
+            // lang tells screen readers which language to pronounce the name in
+            <label key={name} className="language" lang={name}>
+              <input
+                type="radio"
+                name="language"
+                className="visually-hidden"
+                checked={language === name}
+                onChange={() => onChangeLanguage(name)}
+              />
+              {t(`language.${name}`)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </main>
+  )
+}

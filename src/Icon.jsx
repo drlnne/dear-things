@@ -28,6 +28,13 @@ const shapes = {
   ),
   plus: <path d="M12 5v14M5 12h14" />,
   back: <path d="m15 5-7 7 7 7" />,
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="6.5" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" />
+    </>
+  ),
   // These two are filled in, not just outlined
   heart: (
     <path
