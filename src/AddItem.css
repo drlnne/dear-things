@@ -104,18 +104,6 @@
   cursor: pointer;
 }
 
-.category-clothes {
-  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
-}
-
-.category-beauty {
-  border-radius: 46% 54% 40% 60% / 58% 44% 56% 42%;
-}
-
-.category-tech {
-  border-radius: 50% 50% 38% 62% / 42% 58% 42% 58%;
-}
-
 .category:has(input:checked) {
   border-color: var(--color-primary);
 }
@@ -167,16 +155,7 @@
   color: var(--color-primary);
 }
 
-.main-button {
-  min-height: 58px;
+/* Pushes the save button to the bottom of the screen */
+.add-item .main-button {
   margin-top: auto;
-  border: 0;
-  border-radius: 29px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-family: var(--font-heading);
-  font-size: 1.125rem;
-  font-weight: 600;
-  font-variation-settings: 'SOFT' 100;
-  cursor: pointer;
 }

@@ -11,15 +11,20 @@ const language = 'en'
 
 // Finds a text by its key: t('form.name') gives "Name".
 // If the key doesn't exist, it shows the key itself, so the mistake is easy to spot.
-export function t(key) {
-  return texts[language][key] ?? key
+// Values fill the gaps: t('card.cost.use', { price: '€2.00' }) gives "€2.00 per use".
+export function t(key, values = {}) {
+  let text = texts[language][key] ?? key
+  for (const name in values) {
+    text = text.replace(`{${name}}`, values[name])
+  }
+  return text
 }
 
 // Finds a text that depends on a number: "1 use" but "2 uses".
 // The browser knows each language's rule and answers "one" or "other".
-export function tCount(key, count) {
+export function tCount(key, count, values = {}) {
   const form = new Intl.PluralRules(language).select(count)
-  return t(`${key}.${form}`).replace('{count}', count)
+  return t(`${key}.${form}`, { count, ...values })
 }
 
 // 12.5 gives "12.50" in English and "12,50" in French

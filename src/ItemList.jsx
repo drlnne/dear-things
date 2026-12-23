@@ -1,31 +1,44 @@
-import { getTotalUses } from './calculations.js'
-import { t, tCount } from './i18n/index.js'
-import Icon from './Icon.jsx'
+import { t } from './i18n/index.js'
+import BottomBar from './BottomBar.jsx'
+import ItemCard from './ItemCard.jsx'
 import './ItemList.css'
 
-// A simple list for now. The full cards come with US2.
-export default function ItemList({ items, onAdd }) {
+// The Items and Finished screens. They look the same but show different items.
+export default function ItemList({ items, screen, onNavigate }) {
+  const showFinished = screen === 'finished'
+  const status = showFinished ? 'finished' : 'active'
+  const visibleItems = items.filter((item) => item.status === status)
+
   return (
-    <main className="screen item-list">
-      <h1>{t('list.title')}</h1>
+    <>
+      <main className="screen item-list">
+        <h1>{t(showFinished ? 'finished.title' : 'list.title')}</h1>
 
-      <ul>
-        {items.map((item) => (
-          <li key={item.id} className="item-row">
-            <span className={`item-tag category-${item.category}`}>
-              <Icon name={item.category} />
-            </span>
-            <span className="item-text">
-              <span className="item-name">{item.name}</span>
-              <span className="item-uses">{tCount('list.uses', getTotalUses(item))}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+        {visibleItems.length > 0 && (
+          <ul>
+            {visibleItems.map((item) => (
+              <ItemCard key={item.id} item={item} />
+            ))}
+          </ul>
+        )}
 
-      <button type="button" className="add-button" aria-label={t('list.add')} onClick={onAdd}>
-        <Icon name="plus" />
-      </button>
-    </main>
+        {visibleItems.length === 0 && showFinished && (
+          <p className="empty-text">{t('finished.empty')}</p>
+        )}
+
+        {visibleItems.length === 0 && !showFinished && (
+          <div className="empty">
+            <h2>{t('empty.title')}</h2>
+            <p className="empty-text">{t('empty.text')}</p>
+            <button type="button" className="main-button" onClick={() => onNavigate('add')}>
+              {/* "First" is only true when there are no finished items either */}
+              {t(items.length === 0 ? 'empty.addFirst' : 'list.add')}
+            </button>
+          </div>
+        )}
+      </main>
+
+      <BottomBar screen={screen} onNavigate={onNavigate} />
+    </>
   )
 }

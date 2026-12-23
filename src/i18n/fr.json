@@ -3,8 +3,29 @@
 
   "list.title": "Mes objets",
   "list.add": "Ajouter un objet",
-  "list.uses.one": "{count} utilisation",
-  "list.uses.other": "{count} utilisations",
+
+  "empty.title": "Votre liste est prête",
+  "empty.text": "Ajoutez un objet que vous avez et voyez combien il vous sert.",
+  "empty.addFirst": "Ajouter mon premier objet",
+
+  "finished.title": "Terminés",
+  "finished.empty": "Rien de terminé pour l’instant. Les objets finis seront gardés ici.",
+
+  "nav.label": "Menu principal",
+  "nav.items": "Objets",
+  "nav.finished": "Terminés",
+
+  "card.notUsed": "Pas encore utilisé",
+  "card.cost.use": "{price} par usage",
+  "card.cost.wear": "{price} par usage",
+  "card.progress.use.one": "{uses} sur {count} utilisation",
+  "card.progress.use.other": "{uses} sur {count} utilisations",
+  "card.progress.wear.one": "{uses} sur {count} utilisation",
+  "card.progress.wear.other": "{uses} sur {count} utilisations",
+  "card.reached.use.one": "{count} utilisation · objectif : {target}",
+  "card.reached.use.other": "{count} utilisations · objectif : {target}",
+  "card.reached.wear.one": "{count} utilisation · objectif : {target}",
+  "card.reached.wear.other": "{count} utilisations · objectif : {target}",
 
   "category.clothes": "Vêtements",
   "category.beauty": "Beauté",

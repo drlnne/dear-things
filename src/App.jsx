@@ -6,7 +6,8 @@ import './App.css'
 
 export default function App() {
   const [items, setItems] = useState(loadItems)
-  const [screen, setScreen] = useState('list')
+  // Which screen is showing: 'items', 'finished' or 'add'
+  const [screen, setScreen] = useState('items')
 
   // Start each screen from the top
   useEffect(() => {
@@ -18,11 +19,11 @@ export default function App() {
     const newItems = [item, ...items]
     saveItems(newItems)
     setItems(newItems)
-    setScreen('list')
+    setScreen('items')
   }
 
   if (screen === 'add') {
-    return <AddItem onSave={addItem} onCancel={() => setScreen('list')} />
+    return <AddItem onSave={addItem} onCancel={() => setScreen('items')} />
   }
-  return <ItemList items={items} onAdd={() => setScreen('add')} />
+  return <ItemList items={items} screen={screen} onNavigate={setScreen} />
 }

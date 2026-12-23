@@ -27,6 +27,20 @@ const shapes = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  items: (
+    <>
+      <circle cx="7.5" cy="7.5" r="3.5" />
+      <circle cx="16.5" cy="7.5" r="3.5" />
+      <circle cx="7.5" cy="16.5" r="3.5" />
+      <circle cx="16.5" cy="16.5" r="3.5" />
+    </>
+  ),
+  finished: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12.2 2.4 2.4 4.6-4.8" />
+    </>
+  ),
 }
 
 export default function Icon({ name, size = 24 }) {

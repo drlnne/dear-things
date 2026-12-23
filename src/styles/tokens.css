@@ -13,6 +13,7 @@
   --color-primary: #8E2C5A;
   --color-on-primary: #FFF5F9;
   --color-night: #3A2433; /* nav, toasts */
+  --color-on-night: #FFF5F9; /* text on night, same in both modes */
   --color-pink-accent: #F2B8CB;
   --color-moss: #4F8A5B; /* treasured progress */
   --color-honey: #E0A63A; /* points */
@@ -24,7 +25,7 @@
 }
 
 /* Dark mode: used when the phone is set to dark.
-   Pink accent and velvet are the same in both modes, so they are not repeated. */
+   Pink accent, velvet and on-night are the same in both modes, so they are not repeated. */
 @media (prefers-color-scheme: dark) {
   :root {
     --color-background: #1F1420;

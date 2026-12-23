@@ -3,8 +3,29 @@
 
   "list.title": "My things",
   "list.add": "Add a thing",
-  "list.uses.one": "{count} use",
-  "list.uses.other": "{count} uses",
+
+  "empty.title": "Your list is ready",
+  "empty.text": "Add something you own and see how much you use it.",
+  "empty.addFirst": "Add my first thing",
+
+  "finished.title": "Finished",
+  "finished.empty": "Nothing finished yet. Things you use up will be kept here.",
+
+  "nav.label": "Main menu",
+  "nav.items": "Items",
+  "nav.finished": "Finished",
+
+  "card.notUsed": "Not used yet",
+  "card.cost.use": "{price} per use",
+  "card.cost.wear": "{price} per wear",
+  "card.progress.use.one": "{uses} of {count} use",
+  "card.progress.use.other": "{uses} of {count} uses",
+  "card.progress.wear.one": "{uses} of {count} wear",
+  "card.progress.wear.other": "{uses} of {count} wears",
+  "card.reached.use.one": "{count} use · goal was {target}",
+  "card.reached.use.other": "{count} uses · goal was {target}",
+  "card.reached.wear.one": "{count} wear · goal was {target}",
+  "card.reached.wear.other": "{count} wears · goal was {target}",
 
   "category.clothes": "Clothes",
   "category.beauty": "Beauty",

@@ -6,17 +6,34 @@
   padding: 28px 20px;
 }
 
-/* Each category has its own color, on the form and in the list */
+/* Each category has its own color and blob shape, on the form and in the list */
 .category-clothes {
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
   background: var(--color-tag-clothes);
 }
 
 .category-beauty {
+  border-radius: 46% 54% 40% 60% / 58% 44% 56% 42%;
   background: var(--color-tag-beauty);
 }
 
 .category-tech {
+  border-radius: 50% 50% 38% 62% / 42% 58% 42% 58%;
   background: var(--color-tag-tech);
+}
+
+.main-button {
+  min-height: 58px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 29px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+  cursor: pointer;
 }
 
 /* A clear outline for people who use a keyboard */

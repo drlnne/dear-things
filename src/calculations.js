@@ -44,6 +44,18 @@ export function getTotalUses(item) {
   return item.startingUses + item.loggedUses.length
 }
 
+// Cost per use = price ÷ total uses. Gives null when the item isn't used yet,
+// because dividing by 0 makes no sense.
+export function getCostPerUse(item) {
+  const totalUses = getTotalUses(item)
+  return totalUses === 0 ? null : item.price / totalUses
+}
+
+// Progress = total uses ÷ target uses, from 0 to 1 (0.5 is 50%), never above 1
+export function getProgress(item) {
+  return Math.min(1, getTotalUses(item) / item.targetUses)
+}
+
 // Today as "2026-12-23", in the phone's own time zone.
 // Dates written this way can be compared directly: a later date is "bigger".
 export function getToday() {

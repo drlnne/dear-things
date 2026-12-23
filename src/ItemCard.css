@@ -1,0 +1,64 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 12px 12px;
+  border-radius: 46px;
+  background: var(--color-surface);
+}
+
+.card-tag {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+}
+
+/* min-width: 0 lets a very long name wrap instead of pushing the card wider */
+.card-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card-text p {
+  margin: 0;
+}
+
+.card-name {
+  font-weight: 600;
+}
+
+.card-cost,
+.card-not-used {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.card-not-used,
+.card-progress {
+  color: var(--color-text-muted);
+}
+
+.card-bar {
+  height: 5px;
+  margin: 6px 0 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-surface-2);
+}
+
+.card-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-primary);
+}
+
+.card-bar-fill.reached {
+  background: var(--color-moss);
+}
+
+.card-progress {
+  font-size: 0.75rem;
+}
