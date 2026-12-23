@@ -1,0 +1,245 @@
+# Dear Things — MVP spec
+
+Dec 23, 2026 · @Daria
+
+## Goal
+
+Dear Things helps people notice what truly adds to their life, so they buy less on autopilot and enjoy what they own more. The question is not only “was it worth the money?” but “is this adding to my life?”, seen through four lenses: **Mind, Money, People and Planet**. It is a supportive tool for mindful owning, not a treatment.
+
+The MVP has to prove one thing: logging uses in one tap and watching each item’s cost per use drop is easy and satisfying enough that I keep doing it for 3 weeks.
+
+## Key decisions
+
+- **Platform:** installable web app (PWA), mobile-first, built with React + Vite. Works from 360 px wide screens and offline.
+- **Data:** stored on the device only, no account. Export and import a backup file.
+- **Languages:** English and French. Euros only.
+- **Categories:** Beauty & fragrance, Clothes & accessories, Tech & gadgets.
+- **Consumables:** tracked like everything else, then marked Finished when empty.
+- **Pictures:** an emoji or a color tag per item, no photos.
+- **Treasure goal:** suggested by category, shown both as a target cost per use and a target number of uses. Editing one updates the other.
+- **Logging:** every +1 saves the date of the use.
+- **Owned items:** can start with an estimated number of past uses.
+- Lenses: Mind, Money, People and Planet. Cost per use is one lens, not the headline.
+- Tone: celebrate, never scold. No shaming words anywhere in the app.
+- Claims: research is described as “linked to”, never “causes”. The app makes no promise of mental-health outcomes.
+- Words: no money language in the big moments. The celebration says “Treasured!”; cost per use appears only as one lens among others.
+
+## Item data
+
+Every item holds these fields.
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| Name | Text | Required, 1 to 60 characters |
+| Category | One of the 3 categories | Required |
+| Tag | Emoji or color | Optional, default set by category |
+| Price | Euros, 2 decimals | Required, above 0, accepts “12,50” and “12.50” |
+| Purchase date | Date | Defaults to today, cannot be in the future |
+| Starting uses | Whole number | Estimated past uses, default 0 |
+| Logged uses | List of dates | One date per +1 tap |
+| Target cost per use | Euros | Suggested by category, editable |
+| Target uses | Whole number | Linked to target cost per use |
+| Status | Active or Finished | Default Active |
+
+## Calculation rules
+
+- **Total uses** = starting uses + number of logged uses.
+- **Cost per use** = price ÷ total uses, rounded to 2 decimals. With 0 total uses, show “Not used yet”.
+- **Target uses** = price ÷ target cost per use, rounded up to a whole number.
+- **Editing target uses** recalculates target cost per use as price ÷ target uses.
+- **Editing the price** keeps the target cost per use and recalculates target uses.
+- **Progress** = total uses ÷ target uses, capped at 100%.
+- **Treasured** = total uses ≥ target uses.
+
+## Suggested treasure goals
+
+Starting values, to adjust after real use.
+
+| Category | Suggested target cost per use | Example |
+| --- | --- | --- |
+| Beauty & fragrance | 0.50 € per use | A 35 € lipstick is Treasured after 70 uses |
+| Clothes & accessories | 2.00 € per wear | A 120 € coat is Treasured after 60 wears |
+| Tech & gadgets | 1.00 € per use | 200 € headphones are Treasured after 200 uses |
+
+## User stories
+
+Fifteen stories, built in this order. Each acceptance criterion becomes one test.
+
+### US1. Add an item
+
+*As a user, I want to add something I own, so that I can start tracking it.*
+
+- Given I fill in name, category and price, when I save, then the item appears at the top of my list.
+- Given I pick a category, then the suggested target cost per use and target uses appear, and I can edit either one.
+- Given a 120 € item, when I change target uses to 40, then target cost per use shows 3.00 €.
+- Given I type “12,50” or “12.50” as the price, then both save as 12.50 €.
+- Given the price is empty, 0 or negative, when I save, then I see an error and nothing is saved.
+- Given the purchase date is in the future, when I save, then I see an error and nothing is saved.
+- Given I enter 40 starting uses, then the item starts with 40 total uses.
+
+### US2. See my items
+
+*As a user, I want to see my active items at a glance, so that I see what I use and love most.*
+
+- Given I have items, then each card shows its tag, name, cost per use and a progress bar toward target uses.
+- Given an item has 0 total uses, then its card shows “Not used yet” instead of a cost per use.
+- Given I have no items, then I see a friendly empty state with a button to add my first item.
+- Given some items are Finished, then they appear in a separate Finished section, not in the main list.
+
+### US3. Log a use and undo it
+
+*As a user, I want to log a use in one tap, so that tracking takes no effort.*
+
+- Given an item cost 60 € and has 2 total uses, when I tap +1, then it shows 3 uses and 20.00 € per use.
+- Given any item, then its +1 button is solid berry. Light mode: #8E2C5A with +1 in #FFF5F9. Dark mode: #F29BBF with +1 in #2A1020.
+- Given I tap +1, then the button keeps its color, bounces softly, and a halo in the same color spreads and fades. If my phone is set to reduce motion, neither plays.
+- Given I tap +1, then today’s date is saved for that use.
+- Given I tap +1 twice on the same day, then both uses count.
+- Given I just tapped +1, when I tap Undo, then that latest logged use is removed.
+- Given an item has only starting uses, then Undo is not available. Undo never removes starting uses.
+
+### US4. Reach the treasure goal
+
+*As a user, I want a small celebration when an item becomes Treasured, so that using what I own feels rewarding.*
+
+- Given an item is 1 use away from its target, when I tap +1, then a celebration appears and the item becomes Treasured. The celebration headline reads “Treasured!”.
+- Given an item already has the badge, when I tap +1 again, then no new celebration appears.
+- Given I undo the use that reached the target, then the badge disappears.
+- Given I add an item whose starting uses already reach the target, then it shows the badge without a celebration.
+- Given I edit the price or the target so the item falls below its target, then the badge disappears.
+- Given the celebration appears, then it shows the item through three lenses: cost per use and price (Money), the feeling it was bought with (Mind), and days in use (Planet).
+- Given the item has no check-in answers, then the Mind tile shows a neutral line instead of an answer, such as “no check-in for this one”.
+
+### US5. See an item’s details
+
+*As a user, I want to see one item’s history, so that I know how I really use it.*
+
+- Given I open an item, then I see all its fields, total uses, cost per use, progress and “Last used X days ago”.
+- Given I open an item, then its level, such as “Dear”, is the largest text on the screen, and cost per use is a small line under the progress bar.
+- Given an item has logged uses, then I see their dates, newest first.
+- Given an item has only starting uses, then I see “No uses logged yet”.
+
+### US6. Edit or delete an item
+
+*As a user, I want to fix or remove an item, so that my list stays accurate.*
+
+- Given I edit any field, when I save, then every number recalculates using the calculation rules.
+- Given I tap Delete, then I am asked to confirm.
+- Given I confirm the delete, then the item and its uses are removed permanently.
+- Given I cancel the delete, then nothing changes.
+
+### US7. Mark an item as finished
+
+*As a user, I want to mark something finished when it is used up or gone, so that my list shows only what I still use.*
+
+- Given an active item, when I mark it Finished, then it moves to the Finished section and keeps its final cost per use.
+- Given a Finished item, then +1 is not available.
+- Given I marked an item Finished by mistake, when I reactivate it, then it returns to my list with all its uses.
+
+### US8. Switch language
+
+*As a user, I want the app in English or French, so that I can use it in my preferred language.*
+
+- Given my phone is set to French, when I open the app for the first time, then it is in French. Otherwise it is in English.
+- Given I change the language in settings, then all text switches immediately and my choice is remembered.
+- Given the app is in French, then prices show as “12,50 €”. In English they show as “€12.50”.
+
+### US9. Back up my data
+
+*As a user, I want to save a copy of my data, so that I don’t lose weeks of logging if my phone clears it.*
+
+- Given I tap Export, then a backup file with all my items and uses downloads.
+- Given I import a valid backup file, when I confirm, then my current data is replaced by the backup.
+- Given I import an invalid file, then I see an error and my current data is unchanged.
+
+### US10. Earn points
+
+*As a user, I want to earn points when I get real value from my things, so that using what I own feels like a game.*
+
+- Given an item reaches its treasure goal for the first time, then I earn 50 points.
+- Given I undo the use that reached the line, then those 50 points are removed.
+- Given I mark an item Finished, then I earn points by how long I owned it, from purchase date to finish date: under 1 month 10, 1 to 3 months 30, 3 to 6 months 60, 6 to 12 months 120, over a year 200.
+- Given I reactivate a Finished item, then its finish points are removed.
+- Given I finish an item I owned for over a year, then I unlock the “Long haul” badge, once.
+- Given I tap +1, then the tap itself earns no points.
+- Given I open the app, then my points balance shows at the top of my items list.
+
+### US11. Check in when I add something
+
+*As a user, I want to note how I felt and where I saw an item when I add it, so that I can spot my own buying patterns.*
+
+- Given I add an item, then I can pick one feeling: Calm, Happy, Excited, Stressed, Bored or Low.
+- Given I add an item, then I can pick where I first saw it: Friend, Social media, Ad, In a shop, or I was looking for it.
+- Given I skip both, then the item still saves. The check-in is optional.
+- Given I open an item’s details, then I see the feeling and source I picked, and I can change them.
+- Given any answer, then no text in the app judges or scolds it.
+
+### US12. Understand why
+
+*As a user, I want to read why mindful owning matters, so that I understand the app’s purpose beyond money.*
+
+- Given I open “Why Dear Things”, then I see the four lenses, each with research findings and their sources.
+- Given I tap a source, then it opens in a new tab.
+- Given I read the page, then it says clearly that the app is a supportive tool, not a treatment, and suggests a doctor or psychologist if shopping feels out of control.
+
+### US13. Log today
+
+*As a user, I want to log everything I use today in one go, so that logging takes seconds instead of many taps.*
+
+- Given I open “Log today”, then I see all my active items as cards I can select.
+- Given I tap a card, then it shows as selected. Tapping it again unselects it.
+- Given I selected 3 items, then the button reads “Log 3 things”. With nothing selected, it is disabled.
+- Given I tap the log button, then each selected item gets one use dated today, and I see a summary with one line per item.
+- Given an item gets its first use, a new level, or reaches its treasure goal, then its summary line says so.
+- Given an item reached its treasure goal, then a Celebrate button opens the celebration.
+- Given I tap Edit on the summary, then I return to my selection, and nothing is logged twice.
+
+### US14. Item levels
+
+*As a user, I want my things to become “dearer” as I use them, so that each use feels like it counts.*
+
+- Given an item’s progress toward its treasure goal, then its level is New (under 10%), Familiar (10 to 49%), Dear (50 to 99%) or Treasured (100% or more).
+- Given an item’s level, then its card shows a level chip, and its tag gains a stitched ring from Familiar on, a heart at Dear and a star at Treasured.
+- Given an item moves up a level, then a short message tells me.
+- Given I undo a use, then the level is recalculated and can go back down.
+- Given an item reaches Treasured, then its card shows the Treasured chip, and the 50 points from US10 still apply.
+
+### US15. Welcome
+
+*As a first-time user, I want a short, warm introduction, so that I understand the app and feel safe using it.*
+
+- Given I open the app for the first time, then I see three welcome screens: hello, how it works, and make it yours.
+- Given any welcome screen, then I can go back, and from the second screen on I can skip to my list.
+- Given the “how it works” screen, then a link opens the “Why Dear Things” research page.
+- Given the “make it yours” screen, then I can choose English or Français, and the choice is remembered.
+- Given the “make it yours” screen, then it states that my data stays on my phone, that there is no account, and that I can save a backup.
+- Given I finish the welcome, then I land on “Add an item”, or on my list if I choose “Maybe later”.
+- Given I open the app again later, then the welcome does not show again.
+
+## Out of scope
+
+The MVP does not include these. They wait for v2 or later.
+
+- Wishlist, treat menu, cooling-off timer and spending points
+- Joy score, trophy shelf of empties, levels and other badges
+- Pre-purchase reality check
+- Accounts, sign-in and sync between devices
+- Real photos
+- Notifications and reminders
+- Home-screen widget
+- Statistics and charts
+- Currencies other than the euro
+- Sharing items with other people
+- Pattern insights from check-ins, such as which feelings lead to things I rarely use
+
+## Open questions
+
+Decide these before Phase 2 starts, then update the stories above.
+
+- [ ] Are the suggested treasure goals right for each category?
+- [ ] Which order should the list use: most recently used, newest purchase, or closest to Treasured?
+- [ ] Gifts and free items: leave them out, or allow a price of 0 with a “Gift” label?
+- [ ] Undo: only for a few seconds after a tap, or anytime from the item details?
+- [ ] Celebration style: confetti, a message, a sound, or a mix?
+- [ ] For old items, is the purchase date required, or can it be “unknown”?
+- [ ] The app is called Dear Things: check INPI, EUIPO, the app stores and the domain before sharing it publicly.

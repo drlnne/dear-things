@@ -1,0 +1,13 @@
+/* Fills the screen and centers what's inside */
+.app {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 3rem;
+  line-height: 1.1;
+}

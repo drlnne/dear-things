@@ -1,0 +1,46 @@
+/* Every color in the app, by name. The values come from CLAUDE.md. */
+
+/* Light mode (the default) */
+:root {
+  color-scheme: light dark;
+
+  --color-background: #F3E8EE;
+  --color-surface: #FFFAFC;
+  --color-surface-2: #EADCE4;
+  --color-line: #E6D6DF;
+  --color-text: #2B1E27;
+  --color-text-muted: #6E5A68;
+  --color-primary: #8E2C5A;
+  --color-on-primary: #FFF5F9;
+  --color-night: #3A2433; /* nav, toasts */
+  --color-pink-accent: #F2B8CB;
+  --color-moss: #4F8A5B; /* treasured progress */
+  --color-honey: #E0A63A; /* points */
+  --color-honey-soft: #FBE6BC;
+  --color-tag-clothes: #F5C9D7;
+  --color-tag-beauty: #D9CCF2;
+  --color-tag-tech: #CDE6CF;
+  --color-velvet: #6B2050; /* celebration */
+}
+
+/* Dark mode: used when the phone is set to dark.
+   Pink accent and velvet are the same in both modes, so they are not repeated. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #1F1420;
+    --color-surface: #2C1F2B;
+    --color-surface-2: #3A2A38;
+    --color-line: #44323F;
+    --color-text: #F6ECF2;
+    --color-text-muted: #C2AEBC;
+    --color-primary: #F29BBF;
+    --color-on-primary: #2A1020;
+    --color-night: #3A2A38;
+    --color-moss: #8FD19E;
+    --color-honey: #F2B84B;
+    --color-honey-soft: #3E301A;
+    --color-tag-clothes: #55293D;
+    --color-tag-beauty: #3B3060;
+    --color-tag-tech: #27412F;
+  }
+}

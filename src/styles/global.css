@@ -1,0 +1,27 @@
+/* Basic rules shared by every screen */
+
+:root {
+  --font-body: 'Figtree', sans-serif;
+  --font-heading: 'Fraunces', serif;
+}
+
+/* Count padding and borders inside an element's width, so sizes are predictable */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}

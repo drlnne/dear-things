@@ -1,0 +1,9 @@
+# Downloaded packages (npm install brings them back)
+node_modules
+
+# The built version of the app (npm run build recreates it)
+dist
+
+# Logs and personal settings
+*.log
+*.local
