@@ -1,5 +1,6 @@
 import { t } from './i18n/index.js'
 import BottomBar from './BottomBar.jsx'
+import Coco from './Coco.jsx'
 import ItemCard from './ItemCard.jsx'
 import './ItemList.css'
 
@@ -23,11 +24,15 @@ export default function ItemList({ items, screen, onNavigate, onOpen, onLog }) {
         )}
 
         {visibleItems.length === 0 && showFinished && (
-          <p className="empty-text">{t('finished.empty')}</p>
+          <div className="empty">
+            <Coco pose="nap" />
+            <p className="empty-text">{t('finished.empty')}</p>
+          </div>
         )}
 
         {visibleItems.length === 0 && !showFinished && (
           <div className="empty">
+            <Coco pose="sit" />
             <h2>{t('empty.title')}</h2>
             <p className="empty-text">{t('empty.text')}</p>
             <button type="button" className="main-button" onClick={() => onNavigate('add')}>

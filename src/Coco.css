@@ -1,0 +1,38 @@
+/* The lavender blob that makes Coco's white fur stand out */
+.coco {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 170px;
+  height: 160px;
+  margin-bottom: 16px;
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+  background: var(--color-tag-beauty);
+}
+
+.coco svg {
+  width: 150px;
+  height: 150px;
+}
+
+/* Blinks every 5 seconds, only if the phone is NOT set to reduce motion.
+   Otherwise the eyes stay open. */
+@media (prefers-reduced-motion: no-preference) {
+  .coco-eye {
+    animation: coco-blink 5s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+/* Open almost all the time, then closed for a moment */
+@keyframes coco-blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}

@@ -1,0 +1,181 @@
+import './Coco.css'
+
+// Coco the mascot. The shapes come from the drawings in design/mascot/.
+// Coco's colors are part of the drawing, so they stay the same in light and dark mode.
+
+const LOAF = 'M24 150C24 118 58 104 100 104S176 118 176 150C176 176 154 183 100 183S24 176 24 150Z'
+const NAP = 'M26 154C26 120 62 92 114 92C158 92 184 120 184 152C184 176 158 183 104 183S26 176 26 154Z'
+
+// Ears, face shape, stitches, cheeks and nose: the same in every pose
+function Head() {
+  return (
+    <>
+      <path d="M-50-4C-57-32-54-53-47-56C-38-59-20-46-9-37Z" fill="#FFFAFC" />
+      <path d="M50-4C57-32 54-53 47-56C38-59 20-46 9-37Z" fill="#FFFAFC" />
+      <path d="M-43-24C-46-36-45-43-42-44C-38-45-30-39-24-34Z" fill="#F2B8CB" />
+      <path d="M43-24C46-36 45-43 42-44C38-45 30-39 24-34Z" fill="#F2B8CB" />
+      <ellipse rx="58" ry="43" fill="#FFFAFC" />
+      <path
+        d="M18-37Q24-22 43-21"
+        fill="none"
+        stroke="#8E2C5A"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeDasharray="4 5"
+      />
+      <ellipse cx="-42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+      <ellipse cx="42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+      <path d="M-5 14Q0 12 5 14Q4 19 0 20Q-4 19-5 14Z" fill="#D9668F" />
+    </>
+  )
+}
+
+function SmallSmile() {
+  return (
+    <path
+      d="M-9 22Q-4 28 0 21Q4 28 9 22"
+      fill="none"
+      stroke="#2B1E27"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+  )
+}
+
+// An open eye. The inner group is the part that blinks.
+function Eye({ x }) {
+  return (
+    <g transform={`translate(${x} 0)`}>
+      <g className="coco-eye">
+        <ellipse cy="1" rx="11.5" ry="12.5" fill="#6CA3D6" />
+        <ellipse cy="1.5" rx="7.8" ry="9.6" fill="#3A2433" />
+        <circle cx="3" cy="-3" r="2.8" fill="#EAF2F8" />
+      </g>
+    </g>
+  )
+}
+
+function HeartPatch({ transform }) {
+  return (
+    <path
+      transform={transform}
+      d="M0 20C-24 6-21-14-9-14C-3-14 0-9 0-6C0-9 3-14 9-14C21-14 24 6 0 20Z"
+      fill="#F2B8CB"
+      stroke="#8E2C5A"
+      strokeWidth="2.5"
+      strokeDasharray="4 4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  )
+}
+
+function Sitting() {
+  return (
+    <>
+      <clipPath id="coco-loaf">
+        <path d={LOAF} />
+      </clipPath>
+      <path d={LOAF} fill="#FFFAFC" />
+      {/* The shadow under the head, cut off at the edge of the body */}
+      <ellipse cx="100" cy="90" rx="58" ry="44" fill="#E6D6DF" clipPath="url(#coco-loaf)" />
+      <HeartPatch transform="translate(149 146) rotate(14) scale(.85)" />
+      <path
+        d="M60 171Q73 157 86 171M98 171Q111 157 124 171M27 138C41 142 49 154 46 170"
+        fill="none"
+        stroke="#CDB6C4"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <g transform="translate(100 84)">
+        <Head />
+        <Eye x={-24} />
+        <Eye x={24} />
+        <SmallSmile />
+      </g>
+    </>
+  )
+}
+
+function Napping() {
+  return (
+    <>
+      <clipPath id="coco-nap">
+        <path d={NAP} />
+      </clipPath>
+      <path d={NAP} fill="#FFFAFC" />
+      <ellipse cx="85" cy="128" rx="59" ry="43" fill="#E6D6DF" clipPath="url(#coco-nap)" />
+      <HeartPatch transform="translate(160 130) rotate(16) scale(.8)" />
+      <g transform="translate(80 124) rotate(-6) scale(.95)">
+        <Head />
+        <path
+          d="M-36 2Q-24 14-12 2M12 2Q24 14 36 2"
+          fill="none"
+          stroke="#2B1E27"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+        <SmallSmile />
+      </g>
+      {/* The tail, wrapped around the front */}
+      <path
+        d="M183 150C186 172 160 185 108 185C84 185 66 183 58 176C52 170 58 163 68 165C88 170 124 170 148 164C166 160 176 154 183 150Z"
+        fill="#FFFAFC"
+      />
+      <path
+        d="M183 150C174 155 164 160 148 164C124 170 88 170 68 165C58 163 52 170 58 176"
+        fill="none"
+        stroke="#CDB6C4"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      {/* Zz */}
+      <path
+        d="M136 62H148L136 76H148M160 36H176L160 54H176"
+        fill="none"
+        stroke="#DB6E97"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  )
+}
+
+// Coco on a lavender blob, for the empty screens. pose is "sit" or "nap".
+// aria-hidden makes screen readers skip the drawing.
+export default function Coco({ pose }) {
+  return (
+    <div className="coco" aria-hidden="true">
+      <svg viewBox="0 10 200 200">{pose === 'nap' ? <Napping /> : <Sitting />}</svg>
+    </div>
+  )
+}
+
+// The two parts of Coco for the celebration: the head goes behind the rosette,
+// and the paws go in front. Both use the same coordinates as coco-peek.svg.
+export function PeekingHead() {
+  return (
+    <g transform="translate(100 40)">
+      <Head />
+      <path
+        d="M-35 6Q-24-11-13 6M13 6Q24-11 35 6"
+        fill="none"
+        stroke="#2B1E27"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+      <path d="M-10 22Q0 25 10 22Q9 35 0 35Q-9 35-10 22Z" fill="#8E2C5A" />
+      <path d="M-6 31Q0 27 6 31Q3 35 0 35Q-3 35-6 31Z" fill="#F2B8CB" />
+    </g>
+  )
+}
+
+export function PeekingPaws() {
+  return ['translate(58 92) rotate(-24)', 'translate(142 92) rotate(24)'].map((transform) => (
+    <g key={transform} transform={transform} stroke="#CDB6C4" strokeWidth="2.5">
+      <ellipse rx="15" ry="11.5" fill="#FFFAFC" />
+      <path d="M-4 5V10M4 5V10" strokeLinecap="round" />
+    </g>
+  ))
+}
