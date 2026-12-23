@@ -7,8 +7,8 @@ const texts = { en, fr }
 export const LANGUAGES = Object.keys(texts)
 
 // The regions decide how numbers and dates look:
-// €12.50 and Oct 3, 2026 in English, 12,50 € and 3 oct. 2026 in French
-const regions = { en: 'en-US', fr: 'fr-FR' }
+// €12.50 in English and 12,50 € in French. British English writes the day first, like French.
+const regions = { en: 'en-GB', fr: 'fr-FR' }
 
 // The language chosen in Settings. Without a choice, the phone's language:
 // French for any kind of French, such as fr-CA, and English for everything else.
@@ -65,21 +65,25 @@ export function formatAmount(amount) {
   })
 }
 
-// "2026-10-03" gives "Oct 3, 2026"
+// "2026-12-23" gives "23/12/2026" in both languages
 export function formatDate(date) {
-  return showDate(date, { day: 'numeric', month: 'short', year: 'numeric' })
+  return showDate(date)
 }
 
-// "2026-12-22" gives "Tue, Dec 22". The year is added only when it isn't this year.
+// "2026-12-22" gives "Tue, 22/12/2026" in English and "mar. 22/12/2026" in French
 export function formatDay(date) {
-  const thisYear = String(new Date().getFullYear())
-  const year = date.startsWith(thisYear) ? undefined : 'numeric'
-  return showDate(date, { weekday: 'short', day: 'numeric', month: 'short', year })
+  return showDate(date, { weekday: 'short' })
 }
 
 // Our dates have no time, so UTC stops the time zone from moving them by a day
 function showDate(date, options) {
-  return new Date(date).toLocaleDateString(regions[language], { ...options, timeZone: 'UTC' })
+  return new Date(date).toLocaleDateString(regions[language], {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+    ...options,
+  })
 }
 
 // 12.5 gives "€12.50" in English and "12,50 €" in French

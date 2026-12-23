@@ -16,6 +16,7 @@ import ItemDetails from './ItemDetails.jsx'
 import ItemForm from './ItemForm.jsx'
 import ItemList from './ItemList.jsx'
 import Settings from './Settings.jsx'
+import TrophyShelf from './TrophyShelf.jsx'
 import UndoMessage from './UndoMessage.jsx'
 import './App.css'
 
@@ -24,11 +25,14 @@ const UNDO_TIME = 6000 // 6 seconds, in milliseconds
 // The first screen. Every other screen opens on top of it.
 const HOME = { screen: 'items' }
 
+// What a back link says, when it doesn't return to My things
+const BACK_LABELS = { finished: 'finished.title', shelf: 'shelf.title' }
+
 export default function App() {
   const [items, setItems] = useState(loadItems)
   const [language, setLanguage] = useState(getLanguage)
   // What is showing: { screen, itemId, askDelete, from }
-  // screen is 'items', 'finished', 'add', 'details', 'edit', 'reward' or 'settings'.
+  // screen is 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings' or 'shelf'.
   // askDelete is true while the delete question is open on top of 'edit'.
   // from is the view underneath, the one Back returns to.
   // The browser remembers it too (history.state), so a reload stays on the same screen.
@@ -171,7 +175,7 @@ export default function App() {
     setLanguage(newLanguage)
   }
 
-  const backLabel = t(view.from?.screen === 'finished' ? 'finished.title' : 'list.title')
+  const backLabel = t(BACK_LABELS[view.from?.screen] ?? 'list.title')
 
   if (view.screen === 'settings') {
     return (
@@ -182,6 +186,17 @@ export default function App() {
         onBack={goBack}
         onChangeLanguage={switchLanguage}
         onRestore={changeItems}
+      />
+    )
+  }
+
+  if (view.screen === 'shelf') {
+    return (
+      <TrophyShelf
+        items={items}
+        backLabel={backLabel}
+        onBack={goBack}
+        onOpen={(itemId) => open({ screen: 'details', itemId, from: view })}
       />
     )
   }
@@ -241,6 +256,7 @@ export default function App() {
           onNavigate={navigate}
           onOpen={(itemId) => open({ screen: 'details', itemId, from: view })}
           onOpenSettings={() => open({ screen: 'settings', from: view })}
+          onOpenShelf={() => open({ screen: 'shelf', from: view })}
           onLog={logUse}
         />
       )}

@@ -125,17 +125,18 @@ export function getBonusStep(item) {
 
 // Points are worked out from the items each time and never saved.
 // So undoing a use, bringing an item back or deleting it removes its points by itself.
+export function getItemPoints(item) {
+  const goalPoints = isTreasured(item) ? GOAL_POINTS : 0
+  const finishPoints = item.status === 'finished' ? getBonusStep(item).points : 0
+  return goalPoints + finishPoints
+}
+
 export function getTotalPoints(items) {
-  let points = 0
-  for (const item of items) {
-    if (isTreasured(item)) points += GOAL_POINTS
-    if (item.status === 'finished') points += getBonusStep(item).points
-  }
-  return points
+  return items.reduce((total, item) => total + getItemPoints(item), 0)
 }
 
 // The "Long haul" badge: for finishing something owned for a year or more
-function hasLongHaul(item) {
+export function hasLongHaul(item) {
   return item.status === 'finished' && getMonthsOwned(item) >= 12
 }
 

@@ -13,6 +13,7 @@ The MVP has to prove one thing: logging uses in one tap and watching each itemâ€
 - **Platform:** installable web app (PWA), mobile-first, built with React + Vite. Works from 360 px wide screens and offline.
 - **Data:** stored on the device only, no account. Export and import a backup file.
 - **Languages:** English and French. Euros only.
+- **Dates:** day first in both languages, like 23/12/2026.
 - **Categories:** Beauty & fragrance, Clothes & accessories, Tech & gadgets.
 - **Consumables:** tracked like everything else, then marked Finished when empty.
 - **Pictures:** an emoji or a color tag per item, no photos.

@@ -9,7 +9,7 @@ import {
 import { getCostText } from './itemText.js'
 import { t, tCount } from './i18n/index.js'
 import Coco from './Coco.jsx'
-import Icon from './Icon.jsx'
+import LongHaulBadge from './LongHaulBadge.jsx'
 import LongLastingBonus from './LongLastingBonus.jsx'
 import './FinishedReward.css'
 
@@ -36,18 +36,7 @@ export default function FinishedReward({ item, items, onUndo, onClose }) {
         <p className="reward-summary">{summary.join(' · ')}</p>
 
         <LongLastingBonus item={item} />
-        {unlocksLongHaul(item, items) && (
-          <section className="badge">
-            <span className="badge-icon category-beauty">
-              <Icon name="timer" />
-            </span>
-            <div>
-              <p className="badge-eyebrow">{t('badge.new')}</p>
-              <h2>{t('badge.longHaul')}</h2>
-              <p className="badge-text">{t('badge.longHaul.text')}</p>
-            </div>
-          </section>
-        )}
+        {unlocksLongHaul(item, items) && <LongHaulBadge state="new" />}
 
         <p className="reward-total">{tCount('points.total', getTotalPoints(items))}</p>
         <div className="reward-buttons">

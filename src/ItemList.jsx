@@ -14,6 +14,7 @@ export default function ItemList({
   onNavigate,
   onOpen,
   onOpenSettings,
+  onOpenShelf,
   onLog,
 }) {
   const showFinished = screen === 'finished'
@@ -27,7 +28,10 @@ export default function ItemList({
         <header className="list-header">
           <h1>{t(showFinished ? 'finished.title' : 'list.title')}</h1>
           {!showFinished && (
-            <PointsPill>{tCount('points.balance', getTotalPoints(items))}</PointsPill>
+            <PointsPill onClick={onOpenShelf}>
+              {tCount('points.balance', getTotalPoints(items))}
+              <span className="visually-hidden">, {t('shelf.title')}</span>
+            </PointsPill>
           )}
           <button
             type="button"

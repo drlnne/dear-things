@@ -106,8 +106,17 @@
   "bonus.from.6": "6–12 mo",
   "bonus.from.12": "1 yr+",
   "badge.new": "New badge",
+  "badge.earned": "Badge",
+  "badge.waiting": "A badge to look forward to",
+  "badge.longHaul.how": "It’s yours when you finish something you’ve owned for a year.",
   "badge.longHaul": "Long haul",
   "badge.longHaul.text": "Finished something after over a year",
+
+  "shelf.title": "Trophy shelf",
+  "shelf.total.one": "{count} point",
+  "shelf.total.other": "{count} points",
+  "shelf.empty.title": "Your shelf is ready",
+  "shelf.empty.text": "Use something until it’s treasured, or finish it, and it gets its place here.",
 
   "card.notUsed": "Not used yet",
   "card.cost.use": "{price} per use",
@@ -133,6 +142,7 @@
   "form.category": "Category",
   "form.price": "Price (€)",
   "form.purchaseDate": "Bought on",
+  "form.dateEmpty": "dd/mm/yyyy",
   "form.startingUses": "Already used about… (optional)",
 
   "goal.title": "Treasure goal",

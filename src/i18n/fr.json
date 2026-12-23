@@ -106,8 +106,17 @@
   "bonus.from.6": "6–12 mois",
   "bonus.from.12": "1 an+",
   "badge.new": "Nouveau badge",
+  "badge.earned": "Badge",
+  "badge.waiting": "Un badge qui t’attend",
+  "badge.longHaul.how": "Il est à toi quand tu termines un objet que tu as depuis un an.",
   "badge.longHaul": "Au long cours",
   "badge.longHaul.text": "Un objet terminé après plus d’un an",
+
+  "shelf.title": "Mes trophées",
+  "shelf.total.one": "{count} point",
+  "shelf.total.other": "{count} points",
+  "shelf.empty.title": "Ton étagère est prête",
+  "shelf.empty.text": "Utilise un objet jusqu’à en faire un trésor, ou termine-le : il aura sa place ici.",
 
   "card.notUsed": "Pas encore utilisé",
   "card.cost.use": "{price} par usage",
@@ -133,6 +142,7 @@
   "form.category": "Catégorie",
   "form.price": "Prix (€)",
   "form.purchaseDate": "Acheté le",
+  "form.dateEmpty": "jj/mm/aaaa",
   "form.startingUses": "Déjà utilisé environ… (facultatif)",
 
   "goal.title": "Objectif trésor",
