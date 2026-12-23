@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 24px 12px 12px;
+  padding: 12px;
   border-radius: 46px;
   background: var(--color-surface);
 }
@@ -20,6 +20,11 @@
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* Without a +1 button (finished items), keep the text off the round edge */
+.card-text:last-child {
+  padding-right: 12px;
 }
 
 .card-text p {

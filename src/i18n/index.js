@@ -15,7 +15,8 @@ const language = 'en'
 export function t(key, values = {}) {
   let text = texts[language][key] ?? key
   for (const name in values) {
-    text = text.replace(`{${name}}`, values[name])
+    // Written as a function so an item name with a "$" in it is kept exactly as typed
+    text = text.replace(`{${name}}`, () => values[name])
   }
   return text
 }

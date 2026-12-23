@@ -1,17 +1,16 @@
-import { getCostPerUse, getProgress, getTotalUses } from './calculations.js'
+import { getCostPerUse, getProgress, getTotalUses, getUnit } from './calculations.js'
 import { formatPrice, t, tCount } from './i18n/index.js'
 import Icon from './Icon.jsx'
+import LogButton from './LogButton.jsx'
 import './ItemCard.css'
 
-// One item in the list: tag, name, cost per use and progress
-export default function ItemCard({ item }) {
+// One item in the list: tag, name, cost per use, progress and the +1 button
+export default function ItemCard({ item, onLog }) {
   const totalUses = getTotalUses(item)
   const costPerUse = getCostPerUse(item)
   const progress = getProgress(item)
   const reachedGoal = progress === 1
-
-  // We wear clothes and use everything else
-  const unit = item.category === 'clothes' ? 'wear' : 'use'
+  const unit = getUnit(item)
 
   const progressText = reachedGoal
     ? tCount(`card.reached.${unit}`, totalUses, { target: item.targetUses })
@@ -41,6 +40,11 @@ export default function ItemCard({ item }) {
         </div>
         <p className="card-progress">{progressText}</p>
       </div>
+
+      {/* Finished items can't be logged */}
+      {item.status === 'active' && (
+        <LogButton label={t(`log.label.${unit}`, { name: item.name })} onLog={() => onLog(item.id)} />
+      )}
     </li>
   )
 }

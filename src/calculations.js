@@ -56,6 +56,22 @@ export function getProgress(item) {
   return Math.min(1, getTotalUses(item) / item.targetUses)
 }
 
+// Gives a copy of the item with one more use, dated today
+export function addUse(item) {
+  return { ...item, loggedUses: [...item.loggedUses, getToday()] }
+}
+
+// Gives a copy of the item without its latest logged use.
+// Starting uses are stored separately, so they never change here.
+export function removeLastUse(item) {
+  return { ...item, loggedUses: item.loggedUses.slice(0, -1) }
+}
+
+// We wear clothes and use everything else
+export function getUnit(item) {
+  return item.category === 'clothes' ? 'wear' : 'use'
+}
+
 // Today as "2026-12-23", in the phone's own time zone.
 // Dates written this way can be compared directly: a later date is "bigger".
 export function getToday() {

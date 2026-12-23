@@ -1,8 +1,8 @@
-/* Room at the bottom, so the bar never covers the last item */
+/* Room at the bottom, so the bar and the Undo message never cover the last item */
 .item-list {
   display: flex;
   flex-direction: column;
-  padding-bottom: 116px;
+  padding-bottom: 170px;
 }
 
 .item-list h1 {

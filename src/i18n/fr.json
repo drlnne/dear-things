@@ -15,6 +15,13 @@
   "nav.items": "Objets",
   "nav.finished": "Terminés",
 
+  "log.plusOne": "+1",
+  "log.label.use": "+1 utilisation pour {name}",
+  "log.label.wear": "+1 utilisation pour {name}",
+  "log.done.use": "1 utilisation ajoutée",
+  "log.done.wear": "1 utilisation ajoutée",
+  "log.undo": "Annuler",
+
   "card.notUsed": "Pas encore utilisé",
   "card.cost.use": "{price} par usage",
   "card.cost.wear": "{price} par usage",

@@ -1,0 +1,57 @@
+/* Sits just above the bottom bar */
+.undo-area {
+  position: fixed;
+  bottom: 98px;
+  left: 50%;
+  width: calc(100% - 40px);
+  max-width: 440px;
+  transform: translateX(-50%);
+}
+
+.undo-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 6px 22px;
+  border-radius: 30px;
+  background: var(--color-night);
+  color: var(--color-on-night);
+  font-size: 0.875rem;
+}
+
+.undo-message p {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+}
+
+/* A very long name is cut with "…" so the message stays small */
+.undo-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.undo-done {
+  color: var(--color-pink-accent);
+  font-size: 0.8125rem;
+}
+
+.undo-message button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--color-pink-accent);
+  color: var(--color-night);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.undo-message :focus-visible {
+  outline-color: var(--color-on-night);
+}
