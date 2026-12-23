@@ -63,7 +63,7 @@ Starting values, to adjust after real use.
 
 ## User stories
 
-Fifteen stories, built in this order. Each acceptance criterion becomes one test.
+Sixteen stories, built in this order, except US16, which is built right after US5. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -135,6 +135,7 @@ Fifteen stories, built in this order. Each acceptance criterion becomes one test
 - Given an active item, when I mark it Finished, then it moves to the Finished section and keeps its final cost per use.
 - Given a Finished item, then +1 is not available.
 - Given I marked an item Finished by mistake, when I reactivate it, then it returns to my list with all its uses.
+- Given I mark an item Finished, then the reward screen shows Coco hugging it.
 
 ### US8. Switch language
 
@@ -193,6 +194,7 @@ Fifteen stories, built in this order. Each acceptance criterion becomes one test
 - Given an item gets its first use, a new level, or reaches its treasure goal, then its summary line says so.
 - Given an item reached its treasure goal, then a Celebrate button opens the celebration.
 - Given I tap Edit on the summary, then I return to my selection, and nothing is logged twice.
+- Given an item gets its first use, a new level or reaches its goal, then Coco jumps for joy on the summary.
 
 ### US14. Item levels
 
@@ -215,6 +217,22 @@ Fifteen stories, built in this order. Each acceptance criterion becomes one test
 - Given the “make it yours” screen, then it states that my data stays on my phone, that there is no account, and that I can save a backup.
 - Given I finish the welcome, then I land on “Add an item”, or on my list if I choose “Maybe later”.
 - Given I open the app again later, then the welcome does not show again.
+- Given the first welcome screen, then Coco waves hello.
+
+### US16. Meet Coco
+
+*As a user, I want a cozy companion at special moments, so that caring for my things feels warm.*
+
+Coco is the app’s mascot, a white plush cat. The drawings are in `design/mascot/`. Built right after US5.
+
+- Given my list has no active items, then Coco sits above “Your list is ready”.
+- Given the “Treasured!” celebration appears, then Coco peeks over the rosette, and the rosette still shows the item’s category icon.
+- Given I have no Finished items, then Coco naps above “Nothing finished yet”.
+- Given I have items in a list, then Coco does not appear on that screen. Coco never appears in forms or next to +1.
+- Given light or dark mode, then Coco stands out from the background and never sits on a white card.
+- Given Coco’s eyes are open, then they blink every few seconds. If my phone is set to reduce motion, they stay open.
+- Given I use a screen reader, then it skips Coco, because the drawing is only decoration.
+- Given a 360 px wide screen, then Coco does not cover or cut off any text or button.
 
 ## Out of scope
 

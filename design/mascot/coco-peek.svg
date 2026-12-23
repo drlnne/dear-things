@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -18 200 226">
+  <title>Coco peeking over a rosette</title>
+  <path d="M78 160L60 206L76 198L88 208L100 166Z" fill="#6FB07F" />
+  <path d="M122 160L140 206L124 198L112 208L100 166Z" fill="#F29BBF" />
+  <g class="face-happy" transform="translate(100 40)">
+    <g class="head">
+      <path d="M-50-4C-57-32-54-53-47-56C-38-59-20-46-9-37Z" fill="#FFFAFC" />
+      <path d="M50-4C57-32 54-53 47-56C38-59 20-46 9-37Z" fill="#FFFAFC" />
+      <path d="M-43-24C-46-36-45-43-42-44C-38-45-30-39-24-34Z" fill="#F2B8CB" />
+      <path d="M43-24C46-36 45-43 42-44C38-45 30-39 24-34Z" fill="#F2B8CB" />
+      <ellipse rx="58" ry="43" fill="#FFFAFC" />
+      <path d="M18-37Q24-22 43-21" fill="none" stroke="#8E2C5A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5" />
+      <ellipse cx="-42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+      <ellipse cx="42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+    </g>
+    <path d="M-35 6Q-24-11-13 6M13 6Q24-11 35 6" fill="none" stroke="#2B1E27" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M-10 22Q0 25 10 22Q9 35 0 35Q-9 35-10 22Z" fill="#8E2C5A" />
+    <path d="M-6 31Q0 27 6 31Q3 35 0 35Q-3 35-6 31Z" fill="#F2B8CB" />
+    <g>
+      <path d="M-5 14Q0 12 5 14Q4 19 0 20Q-4 19-5 14Z" fill="#D9668F" />
+    </g>
+  </g>
+  <circle cx="100" cy="130" r="46" fill="#F2B84B" stroke="#F2B84B" stroke-width="17" stroke-linecap="round" stroke-dasharray="0 18.07" />
+  <circle cx="100" cy="130" r="39" fill="#FFFAFC" />
+  <circle cx="100" cy="130" r="32" fill="#6B2050" />
+  <path d="M95 119a5 5 0 1 1 7 5q-2 1-2 4L81 141q-2 4 2 4H117q4 0 2-4L100 128" fill="none" stroke="#FFFAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <g class="paw" transform="translate(58 92) rotate(-24)">
+    <ellipse rx="15" ry="11.5" fill="#FFFAFC" stroke="#CDB6C4" stroke-width="2.5" />
+    <path d="M-4 5V10M4 5V10" stroke="#CDB6C4" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <g class="paw" transform="translate(142 92) rotate(24)">
+    <ellipse rx="15" ry="11.5" fill="#FFFAFC" stroke="#CDB6C4" stroke-width="2.5" />
+    <path d="M-4 5V10M4 5V10" stroke="#CDB6C4" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <g transform="translate(20 60)" fill="#8FD19E">
+    <path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" />
+  </g>
+  <g transform="translate(184 40)" fill="#FFFAFC">
+    <path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" />
+  </g>
+  <circle cx="14" cy="112" r="5" fill="#F2B84B" />
+  <circle cx="186" cy="122" r="5" fill="#D9CCF2" />
+</svg>

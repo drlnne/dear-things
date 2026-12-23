@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Coco napping</title>
+  <defs>
+    <clipPath id="coco-nap-napclip">
+      <path d="M26 154C26 120 62 92 114 92C158 92 184 120 184 152C184 176 158 183 104 183S26 176 26 154Z" />
+    </clipPath>
+  </defs>
+  <g fill="#FFFAFC">
+    <path d="M26 154C26 120 62 92 114 92C158 92 184 120 184 152C184 176 158 183 104 183S26 176 26 154Z" />
+  </g>
+  <ellipse cx="85" cy="128" rx="59" ry="43" fill="#E6D6DF" clip-path="url(#coco-nap-napclip)" />
+  <g class="heart-patch" transform="translate(160 130) rotate(16) scale(.8)">
+    <path d="M0 20C-24 6-21-14-9-14C-3-14 0-9 0-6C0-9 3-14 9-14C21-14 24 6 0 20Z" fill="#F2B8CB" stroke="#8E2C5A" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="face-asleep" transform="translate(80 124) rotate(-6) scale(.95)">
+    <g class="head">
+      <path d="M-50-4C-57-32-54-53-47-56C-38-59-20-46-9-37Z" fill="#FFFAFC" />
+      <path d="M50-4C57-32 54-53 47-56C38-59 20-46 9-37Z" fill="#FFFAFC" />
+      <path d="M-43-24C-46-36-45-43-42-44C-38-45-30-39-24-34Z" fill="#F2B8CB" />
+      <path d="M43-24C46-36 45-43 42-44C38-45 30-39 24-34Z" fill="#F2B8CB" />
+      <ellipse rx="58" ry="43" fill="#FFFAFC" />
+      <path d="M18-37Q24-22 43-21" fill="none" stroke="#8E2C5A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5" />
+      <ellipse cx="-42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+      <ellipse cx="42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+    </g>
+    <path d="M-36 2Q-24 14-12 2M12 2Q24 14 36 2" fill="none" stroke="#2B1E27" stroke-width="3.5" stroke-linecap="round" />
+    <g>
+      <path d="M-5 14Q0 12 5 14Q4 19 0 20Q-4 19-5 14Z" fill="#D9668F" />
+    </g>
+    <g>
+      <path d="M-9 22Q-4 28 0 21Q4 28 9 22" fill="none" stroke="#2B1E27" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+  <path d="M183 150C186 172 160 185 108 185C84 185 66 183 58 176C52 170 58 163 68 165C88 170 124 170 148 164C166 160 176 154 183 150Z" fill="#FFFAFC" />
+  <path d="M183 150C174 155 164 160 148 164C124 170 88 170 68 165C58 163 52 170 58 176" fill="none" stroke="#CDB6C4" stroke-width="3" stroke-linecap="round" />
+  <path d="M136 62H148L136 76H148M160 36H176L160 54H176" fill="none" stroke="#DB6E97" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

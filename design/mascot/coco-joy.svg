@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Coco jumping for joy</title>
+  <defs>
+    <clipPath id="coco-joy-loafclip">
+      <path d="M24 150C24 118 58 104 100 104S176 118 176 150C176 176 154 183 100 183S24 176 24 150Z" />
+    </clipPath>
+  </defs>
+  <g transform="translate(0 -6)">
+    <path d="M58 136Q38 126 28 106M142 136Q162 126 172 106" fill="none" stroke="#FFFAFC" stroke-width="25" stroke-linecap="round" />
+    <g class="body">
+      <g fill="#FFFAFC">
+        <path d="M24 150C24 118 58 104 100 104S176 118 176 150C176 176 154 183 100 183S24 176 24 150Z" />
+      </g>
+      <ellipse cx="100" cy="90" rx="58" ry="44" fill="#E6D6DF" clip-path="url(#coco-joy-loafclip)" />
+    </g>
+    <g class="heart-patch" transform="translate(149 146) rotate(14) scale(.85)">
+      <path d="M0 20C-24 6-21-14-9-14C-3-14 0-9 0-6C0-9 3-14 9-14C21-14 24 6 0 20Z" fill="#F2B8CB" stroke="#8E2C5A" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g class="paw-pads" transform="translate(27 106) rotate(-22) scale(1.15)" fill="#F2B8CB">
+      <ellipse cy="2" rx="4.5" ry="3.8" />
+      <circle cx="-5.5" cy="-4" r="2" />
+      <circle cy="-6" r="2" />
+      <circle cx="5.5" cy="-4" r="2" />
+    </g>
+    <g class="paw-pads" transform="translate(173 106) rotate(22) scale(1.15)" fill="#F2B8CB">
+      <ellipse cy="2" rx="4.5" ry="3.8" />
+      <circle cx="-5.5" cy="-4" r="2" />
+      <circle cy="-6" r="2" />
+      <circle cx="5.5" cy="-4" r="2" />
+    </g>
+    <g class="face-happy" transform="translate(100 82)">
+      <g class="head">
+        <path d="M-50-4C-57-32-54-53-47-56C-38-59-20-46-9-37Z" fill="#FFFAFC" />
+        <path d="M50-4C57-32 54-53 47-56C38-59 20-46 9-37Z" fill="#FFFAFC" />
+        <path d="M-43-24C-46-36-45-43-42-44C-38-45-30-39-24-34Z" fill="#F2B8CB" />
+        <path d="M43-24C46-36 45-43 42-44C38-45 30-39 24-34Z" fill="#F2B8CB" />
+        <ellipse rx="58" ry="43" fill="#FFFAFC" />
+        <path d="M18-37Q24-22 43-21" fill="none" stroke="#8E2C5A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5" />
+        <ellipse cx="-42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+        <ellipse cx="42" cy="20" rx="8.5" ry="5" fill="#F5C9D7" />
+      </g>
+      <path d="M-35 6Q-24-11-13 6M13 6Q24-11 35 6" fill="none" stroke="#2B1E27" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M-10 22Q0 25 10 22Q9 35 0 35Q-9 35-10 22Z" fill="#8E2C5A" />
+      <path d="M-6 31Q0 27 6 31Q3 35 0 35Q-3 35-6 31Z" fill="#F2B8CB" />
+      <g>
+        <path d="M-5 14Q0 12 5 14Q4 19 0 20Q-4 19-5 14Z" fill="#D9668F" />
+      </g>
+    </g>
+  </g>
+  <path d="M62 187Q100 196 138 187" fill="none" stroke="#DB6E97" stroke-width="3" stroke-linecap="round" stroke-dasharray="18 10" />
+  <g transform="translate(22 52)" fill="#E0A63A">
+    <path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" />
+  </g>
+  <g transform="translate(179 46)" fill="#5E9E6B">
+    <path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" />
+  </g>
+</svg>
