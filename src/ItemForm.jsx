@@ -11,6 +11,7 @@ import { formatAmount, formatPrice, t } from './i18n/index.js'
 import { validateItem } from './validateItem.js'
 import Field from './Field.jsx'
 import Icon from './Icon.jsx'
+import RhythmField from './RhythmField.jsx'
 import './ItemForm.css'
 
 const CATEGORIES = ['clothes', 'beauty', 'tech']
@@ -22,6 +23,8 @@ const EMPTY_FORM = {
   category: null,
   price: '',
   startingUses: '',
+  rhythmTimes: '',
+  rhythmPer: 'week',
   targetCost: null,
   targetCostText: '',
   targetUses: '',
@@ -36,6 +39,8 @@ function fillForm(item) {
     price: formatAmount(item.price),
     purchaseDate: item.purchaseDate,
     startingUses: String(item.startingUses),
+    rhythmTimes: item.rhythm ? String(item.rhythm.times) : '',
+    rhythmPer: item.rhythm?.per ?? 'week',
     targetCost: item.targetCost,
     targetCostText: formatPrice(item.targetCost),
     targetUses: String(item.targetUses),
@@ -124,6 +129,8 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
       return
     }
 
+    const times = parseWholeNumber(form.rhythmTimes)
+
     // Only what is in the form. The logged uses and the status are not touched here.
     onSave({
       name: form.name.trim(),
@@ -131,6 +138,8 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
       price,
       purchaseDate: form.purchaseDate,
       startingUses: parseWholeNumber(form.startingUses) ?? 0,
+      // An empty field means no rhythm
+      rhythm: times ? { times, per: form.rhythmPer } : null,
       targetCost: form.targetCost,
       targetUses: parseWholeNumber(form.targetUses),
     })
@@ -210,6 +219,16 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
           value={form.startingUses}
           inputMode="numeric"
           onChange={(event) => update({ startingUses: event.target.value })}
+        />
+      </div>
+
+      <div data-field="rhythm">
+        <RhythmField
+          times={form.rhythmTimes}
+          per={form.rhythmPer}
+          error={errors.rhythm}
+          onChangeTimes={(rhythmTimes) => update({ rhythmTimes })}
+          onChangePer={(rhythmPer) => update({ rhythmPer })}
         />
       </div>
 

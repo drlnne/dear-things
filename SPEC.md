@@ -18,7 +18,7 @@ The MVP has to prove one thing: logging uses in one tap and watching each item�
 - **Consumables:** tracked like everything else, then marked Finished when empty.
 - **Pictures:** an emoji or a color tag per item, no photos.
 - **Treasure goal:** suggested by category, shown both as a target cost per use and a target number of uses. Editing one updates the other.
-- **Logging:** every +1 saves the date of the use.
+- **Logging:** every +1 saves the date of the use. Items used regularly can have a usual rhythm: the app suggests the uses, and one tap adds them. Nothing is counted without that tap.
 - **Owned items:** can start with an estimated number of past uses.
 - Lenses: Mind, Money, People and Planet. Cost per use is one lens, not the headline.
 - Motion: a new screen fades in softly. If the phone is set to reduce motion, it appears at once.
@@ -38,7 +38,8 @@ Every item holds these fields.
 | Price | Euros, 2 decimals | Required, above 0, accepts “12,50” and “12.50” |
 | Purchase date | Date | Defaults to today, cannot be in the future |
 | Starting uses | Whole number | Estimated past uses, default 0 |
-| Logged uses | List of dates | One date per +1 tap |
+| Logged uses | List of dates | One date per use, from a +1 tap or a confirmed rhythm |
+| Usual rhythm | Times per day, week or month | Optional, off by default. Whole number from 1 to 99 |
 | Target cost per use | Euros | Suggested by category, editable |
 | Target uses | Whole number | Linked to target cost per use |
 | Status | Active or Finished | Default Active |
@@ -55,6 +56,7 @@ Every item holds these fields.
 - **Treasured** = total uses ≥ target uses.
 - **Points** = 50 for each Treasured item + the finish points of each Finished item. They are worked out from the items each time, so deleting an item removes its points.
 - **Finish points**: a limit belongs to the higher step. Exactly 3 months earns 60, and exactly one year counts as “over a year”.
+- **Suggested uses** = the usual rhythm × the full days since it was last counted, minus the uses logged by hand in that time, rounded down. Today is not counted yet, a month is 30 days, and what is left over carries on to the next time.
 
 ## Suggested treasure goals
 
@@ -68,7 +70,7 @@ Starting values, to adjust after real use.
 
 ## User stories
 
-Seventeen stories, built in this order, except US16, which is built right after US5, and US17, which is built right after US10. Each acceptance criterion becomes one test.
+Eighteen stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -255,6 +257,23 @@ Built right after US10.
 - Given I tap a trophy, then that item’s details open, and Back returns to the shelf.
 - Given I have no trophies yet, then a friendly message says how to earn the first one.
 - Given I undo, reactivate or delete an item, then the shelf changes with it.
+
+### US18. Usual rhythm
+
+*As a user, I want the app to suggest uses for things I use regularly, so that I keep my counts up to date without tapping +1 every time.*
+
+Built right after US17.
+
+- Given I add or edit an item, then I can set how often I use it, like 3 times per week. It is optional and off by default.
+- Given items with a rhythm, when I open the app and uses are due, then a card above my list names each item and its number of uses.
+- Given that card, when I tap “Add them”, then all the uses are added at once, with dates spread over the days since the last count.
+- Given that card, when I tap “Adjust”, then I can change each number, down to 0, before adding.
+- Given I ignore the card, then nothing is counted, and it is still there next time.
+- Given I also logged uses with +1, then they count toward the rhythm, so nothing is counted twice.
+- Given I just added the suggested uses, when I tap Undo, then all of them are removed and the card comes back.
+- Given the added uses bring an item to its treasure goal, then its celebration appears and its points count as usual.
+- Given I turn the rhythm off or finish the item, then the app stops suggesting uses for it.
+- Given I save a backup, then the rhythms are in it. Older backups without rhythms still restore.
 
 ## Out of scope
 

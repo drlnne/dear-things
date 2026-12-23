@@ -1,10 +1,12 @@
 import { getTotalPoints } from './calculations.js'
+import { getSuggestions } from './rhythm.js'
 import { t, tCount } from './i18n/index.js'
 import BottomBar from './BottomBar.jsx'
 import Coco from './Coco.jsx'
 import Icon from './Icon.jsx'
 import ItemCard from './ItemCard.jsx'
 import PointsPill from './PointsPill.jsx'
+import SuggestionCard from './SuggestionCard.jsx'
 import './ItemList.css'
 
 // The Items and Finished screens. They look the same but show different items.
@@ -16,10 +18,12 @@ export default function ItemList({
   onOpenSettings,
   onOpenShelf,
   onLog,
+  onAddSuggestions,
 }) {
   const showFinished = screen === 'finished'
   const status = showFinished ? 'finished' : 'active'
   const visibleItems = items.filter((item) => item.status === status)
+  const suggestions = showFinished ? [] : getSuggestions(items)
 
   return (
     <>
@@ -42,6 +46,10 @@ export default function ItemList({
             <Icon name="settings" />
           </button>
         </header>
+
+        {suggestions.length > 0 && (
+          <SuggestionCard suggestions={suggestions} onAdd={onAddSuggestions} />
+        )}
 
         {visibleItems.length > 0 && (
           <ul>

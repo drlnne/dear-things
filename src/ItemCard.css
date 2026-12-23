@@ -1,5 +1,6 @@
 .card {
   position: relative;
+  isolation: isolate; /* keeps +1 inside its card, so it scrolls under the bottom bar */
   display: flex;
   align-items: center;
   gap: 12px;

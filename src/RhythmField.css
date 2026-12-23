@@ -1,0 +1,32 @@
+.rhythm {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rhythm-times {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-left: 18px;
+  font-weight: 500;
+}
+
+.rhythm-times .field-input {
+  width: 76px;
+  padding: 0 10px;
+  text-align: center;
+}
+
+/* Softer than in Settings, so the pills don't compete with the save button */
+.rhythm .choice {
+  min-height: 48px;
+  border-radius: 24px;
+}
+
+.rhythm .choice:has(input:checked) {
+  background: var(--color-tag-beauty);
+  color: var(--color-text);
+}

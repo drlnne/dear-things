@@ -1,4 +1,5 @@
 import { getToday, parsePrice, parseWholeNumber } from './calculations.js'
+import { MOST_TIMES } from './rhythm.js'
 
 // Checks the form and returns the text key of each error, by field.
 // An empty object means everything is fine.
@@ -17,6 +18,12 @@ export function validateItem(form) {
   // Past uses are optional, so an empty field is fine
   if (form.startingUses.trim() !== '' && parseWholeNumber(form.startingUses) === null) {
     errors.startingUses = 'error.startingUses'
+  }
+
+  // The usual rhythm is optional too. parseWholeNumber gives null for text, and null < 1 is true.
+  const times = parseWholeNumber(form.rhythmTimes)
+  if (form.rhythmTimes.trim() !== '' && (times < 1 || times > MOST_TIMES)) {
+    errors.rhythm = 'error.rhythm'
   }
 
   // The goal only exists once there is a category, and its uses need a price

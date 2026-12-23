@@ -1,0 +1,107 @@
+/* Lavender, so it isn't mistaken for one of the items */
+.suggestions {
+  margin-top: 20px;
+  padding: 18px 16px 16px;
+  border-radius: 38px;
+  background: color-mix(in srgb, var(--color-tag-beauty) 55%, var(--color-surface));
+}
+
+.suggestions h2 {
+  padding-left: 6px;
+  font-size: 1.15rem;
+}
+
+.item-list .suggestions ul {
+  gap: 8px;
+  margin: 10px 0 16px;
+  padding: 0 6px;
+}
+
+.suggestions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.suggestion-text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.suggestion-name {
+  font-weight: 600;
+}
+
+.suggestion-since {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.suggestion-uses {
+  flex: none;
+  font-weight: 700;
+}
+
+.suggestion-buttons {
+  display: grid;
+  grid-template-columns: 3fr 4fr;
+  gap: 10px;
+}
+
+.suggestion-buttons .main-button {
+  padding: 0 10px;
+}
+
+.suggestion-buttons .quiet-button {
+  background: var(--color-surface);
+}
+
+/* The Adjust window */
+.adjust-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.adjust-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adjust-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.adjust-list output {
+  min-width: 30px;
+  font-weight: 700;
+}
+
+.adjust-list button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.adjust-list button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

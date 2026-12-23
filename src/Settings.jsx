@@ -1,5 +1,6 @@
 import { LANGUAGES, t } from './i18n/index.js'
 import Backup from './Backup.jsx'
+import Choices from './Choices.jsx'
 import Icon from './Icon.jsx'
 import './Settings.css'
 
@@ -22,21 +23,16 @@ export default function Settings({
 
       <fieldset className="languages">
         <legend>{t('settings.language')}</legend>
-        <div className="language-choices">
-          {LANGUAGES.map((name) => (
-            // lang tells screen readers which language to pronounce the name in
-            <label key={name} className="language" lang={name}>
-              <input
-                type="radio"
-                name="language"
-                className="visually-hidden"
-                checked={language === name}
-                onChange={() => onChangeLanguage(name)}
-              />
-              {t(`language.${name}`)}
-            </label>
-          ))}
-        </div>
+        <Choices
+          name="language"
+          options={LANGUAGES.map((name) => ({
+            value: name,
+            label: t(`language.${name}`),
+            lang: name,
+          }))}
+          value={language}
+          onChange={onChangeLanguage}
+        />
       </fieldset>
 
       <Backup items={items} onRestore={onRestore} />

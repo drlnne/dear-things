@@ -72,7 +72,7 @@ export function getLevel(item) {
 }
 
 // Whole days from one date to another: yesterday to today gives 1
-function getDaysBetween(start, end) {
+export function getDaysBetween(start, end) {
   const oneDay = 24 * 60 * 60 * 1000 // in milliseconds
   return Math.round((Date.parse(end) - Date.parse(start)) / oneDay)
 }
@@ -172,7 +172,13 @@ export function finishItem(item) {
 // Gives a copy of the item that is active again, without a finish date. Its uses stay.
 export function reactivateItem(item) {
   const { finishedDate, ...rest } = item
-  return { ...rest, status: 'active' }
+  const active = { ...rest, status: 'active' }
+  // Its rhythm starts again today, so the days it was finished are not suggested as uses.
+  // Undoing a finish on the same day changes nothing.
+  if (active.rhythm && finishedDate < getToday()) {
+    active.rhythm = { ...active.rhythm, since: getToday(), carry: 0 }
+  }
+  return active
 }
 
 // We wear clothes and use everything else

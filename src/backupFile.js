@@ -1,4 +1,5 @@
 import { SUGGESTED_COST, getToday } from './calculations.js'
+import { MOST_TIMES, PERIOD_DAYS } from './rhythm.js'
 
 // The backup file: making it, locking it with a password, and checking it.
 // Nothing in here changes the saved items.
@@ -66,6 +67,21 @@ function isCount(value, smallest) {
   return Number.isSafeInteger(value) && value >= smallest
 }
 
+// The usual rhythm is optional, and older backups don't have it
+function isRhythm(rhythm) {
+  if (rhythm === undefined) return true
+  return (
+    rhythm !== null &&
+    typeof rhythm === 'object' &&
+    isCount(rhythm.times, 1) &&
+    rhythm.times <= MOST_TIMES &&
+    Object.keys(PERIOD_DAYS).includes(rhythm.per) &&
+    isDate(rhythm.since) &&
+    isCount(rhythm.carry, 0) &&
+    rhythm.carry < PERIOD_DAYS[rhythm.per]
+  )
+}
+
 // The rules from the item table in SPEC.md
 function isItem(item) {
   return (
@@ -84,6 +100,7 @@ function isItem(item) {
     item.loggedUses.every(isDate) &&
     isAmount(item.targetCost) &&
     isCount(item.targetUses, 1) &&
+    isRhythm(item.rhythm) &&
     (item.status === 'active' || (item.status === 'finished' && isDate(item.finishedDate)))
   )
 }

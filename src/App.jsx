@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 import {
   addUse,
   finishItem,
+  getToday,
   getTotalPoints,
+  getUnit,
   isTreasured,
   reactivateItem,
   removeLastUse,
 } from './calculations.js'
-import { changeLanguage, getLanguage, t } from './i18n/index.js'
+import { addSuggestedUses, changeRhythm } from './rhythm.js'
+import { changeLanguage, getLanguage, t, tCount } from './i18n/index.js'
 import { loadItems, saveItems } from './storage.js'
 import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
@@ -37,10 +40,22 @@ export default function App() {
   // from is the view underneath, the one Back returns to.
   // The browser remembers it too (history.state), so a reload stays on the same screen.
   const [view, setView] = useState(window.history.state?.screen ? window.history.state : HOME)
-  // The last +1, while it can still be undone: { itemId }, or null
+  // The last logged uses, while they can still be undone, or null:
+  // { itemId } after a +1, or { before, uses } after adding suggested uses,
+  // where before holds those items as they were
   const [lastLog, setLastLog] = useState(null)
-  // The id of the item being celebrated, or null
-  const [celebratedId, setCelebratedId] = useState(null)
+  // The items to celebrate, one after the other, or null: { ids, log }
+  // log becomes the lastLog above once the celebrations are over
+  const [celebration, setCelebration] = useState(null)
+  const [, setToday] = useState(getToday)
+
+  // Phones keep the app open in the background for days. Coming back on a new day
+  // draws the screen again, so new suggestions and "yesterday" are up to date.
+  useEffect(() => {
+    const checkDay = () => setToday(getToday())
+    document.addEventListener('visibilitychange', checkDay)
+    return () => document.removeEventListener('visibilitychange', checkDay)
+  }, [])
 
   // Start each screen from the top
   useEffect(() => {
@@ -57,7 +72,7 @@ export default function App() {
   function showView(newView, swiped = false) {
     document.body.classList.toggle('swiped', swiped)
     setLastLog(null)
-    setCelebratedId(null)
+    setCelebration(null)
     setView(newView)
   }
 
@@ -113,7 +128,13 @@ export default function App() {
   }
 
   function addItem(values) {
-    const item = { id: String(Date.now()), ...values, loggedUses: [], status: 'active' }
+    const item = {
+      id: String(Date.now()),
+      ...values,
+      rhythm: changeRhythm(undefined, values.rhythm),
+      loggedUses: [],
+      status: 'active',
+    }
     // The new item goes first, so it appears at the top of the list
     changeItems([item, ...items])
     goBack()
@@ -121,7 +142,8 @@ export default function App() {
 
   // The new values replace the old ones. Everything else, like the logged uses, stays.
   function editItem(values) {
-    changeItems(items.map((item) => (item.id === view.itemId ? { ...item, ...values } : item)))
+    const item = items.find((item) => item.id === view.itemId)
+    changeItem({ ...item, ...values, rhythm: changeRhythm(item.rhythm, values.rhythm) })
     goBack()
   }
 
@@ -150,23 +172,46 @@ export default function App() {
     changeItem(after)
 
     // Celebrate only when this very tap reaches the goal
-    if (!isTreasured(before) && isTreasured(after)) {
-      setLastLog(null)
-      setCelebratedId(itemId)
-    } else {
-      setLastLog({ itemId })
-    }
+    const reachedGoal = !isTreasured(before) && isTreasured(after)
+    celebrate(reachedGoal ? [itemId] : [], { itemId })
   }
 
-  // The celebration covers the Undo message, so its 6 seconds start afterwards
-  function closeCelebration() {
-    setLastLog({ itemId: celebratedId })
-    setCelebratedId(null)
+  // Adds the uses confirmed on the suggestion card. counts is { itemId: uses }.
+  function addSuggestions(counts) {
+    const before = items.filter((item) => item.id in counts)
+    const after = before.map((item) => addSuggestedUses(item, counts[item.id]))
+    changeItems(items.map((item) => after.find((changed) => changed.id === item.id) ?? item))
+
+    const reachedGoal = after.filter((item, i) => !isTreasured(before[i]) && isTreasured(item))
+    const uses = Object.values(counts).reduce((total, count) => total + count, 0)
+    celebrate(reachedGoal.map((item) => item.id), { before, uses })
+  }
+
+  // Shows a celebration for each of these items, then the Undo message.
+  // A celebration covers that message, so its 6 seconds only start afterwards.
+  function celebrate(ids, log) {
+    setCelebration(ids.length > 0 ? { ids, log } : null)
+    setLastLog(ids.length > 0 ? null : log)
   }
 
   function undoLastLog() {
-    changeItems(items.map((item) => (item.id === lastLog.itemId ? removeLastUse(item) : item)))
+    const { itemId, before } = lastLog
+    changeItems(
+      items.map((item) => {
+        if (before) return before.find((old) => old.id === item.id) ?? item
+        return item.id === itemId ? removeLastUse(item) : item
+      }),
+    )
     setLastLog(null)
+  }
+
+  function getUndoMessage() {
+    if (!lastLog) return null
+    if (lastLog.before) {
+      return { title: t('rhythm.done'), text: tCount('rhythm.added', lastLog.uses) }
+    }
+    const item = items.find((item) => item.id === lastLog.itemId)
+    return item && { title: item.name, text: t(`log.done.${getUnit(item)}`) }
   }
 
   // Changing the state makes React draw every text again, now in the new language
@@ -236,7 +281,7 @@ export default function App() {
     )
   }
 
-  const celebratedItem = items.find((item) => item.id === celebratedId)
+  const celebratedItem = items.find((item) => item.id === celebration?.ids[0])
   return (
     <>
       {openItem ? (
@@ -258,14 +303,17 @@ export default function App() {
           onOpenSettings={() => open({ screen: 'settings', from: view })}
           onOpenShelf={() => open({ screen: 'shelf', from: view })}
           onLog={logUse}
+          onAddSuggestions={addSuggestions}
         />
       )}
-      <UndoMessage item={items.find((item) => item.id === lastLog?.itemId)} onUndo={undoLastLog} />
+      <UndoMessage message={getUndoMessage()} onUndo={undoLastLog} />
       {celebratedItem && (
         <Celebration
+          // The key opens a new window for each item
+          key={celebratedItem.id}
           item={celebratedItem}
           totalPoints={getTotalPoints(items)}
-          onClose={closeCelebration}
+          onClose={() => celebrate(celebration.ids.slice(1), celebration.log)}
         />
       )}
     </>

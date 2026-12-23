@@ -27,6 +27,7 @@ const shapes = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
   back: <path d="m15 5-7 7 7 7" />,
   settings: (
     <>
