@@ -128,6 +128,67 @@ function Sitting() {
   )
 }
 
+const HELLO =
+  'M44 162C42 132 66 104 100 104S158 132 156 162C155 180 138 184 100 184S45 180 44 162Z'
+
+function Waving() {
+  return (
+    <>
+      {/* The tail */}
+      <path
+        d="M140 166C174 170 188 144 172 124"
+        fill="none"
+        stroke="#FFFAFC"
+        strokeWidth="15"
+        strokeLinecap="round"
+      />
+      <clipPath id="coco-hello">
+        <path d={HELLO} />
+      </clipPath>
+      <path d={HELLO} fill="#FFFAFC" />
+      <ellipse cx="108" cy="84" rx="58" ry="44" fill="#E6D6DF" clipPath="url(#coco-hello)" />
+      {/* The waving arm. It ends at the shoulder, which is the point it swings around. */}
+      <g className="coco-wave">
+        <path
+          d="M64 148C50 140 41 122 40 102"
+          fill="none"
+          stroke="#FFFAFC"
+          strokeWidth="23"
+          strokeLinecap="round"
+        />
+        <circle cx="39" cy="100" r="14" fill="#FFFAFC" />
+        <g transform="translate(38 101) rotate(-6) scale(1.2)" fill="#F2B8CB">
+          <ellipse cy="2" rx="4.5" ry="3.8" />
+          <circle cx="-5.5" cy="-4" r="2" />
+          <circle cy="-6" r="2" />
+          <circle cx="5.5" cy="-4" r="2" />
+        </g>
+      </g>
+      <path
+        d="M58 124C60 134 66 142 75 147M66 181Q78 167 90 181M100 181Q112 167 124 181"
+        fill="none"
+        stroke="#CDB6C4"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M18 96Q18 86 24 79M10 94Q10 80 18 71"
+        fill="none"
+        stroke="#DB6E97"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <HeartPatch transform="translate(132 146) rotate(12) scale(.8)" />
+      <g transform="translate(108 78) rotate(5)">
+        <Head />
+        <Eye x={-24} />
+        <Eye x={24} />
+        <SmallSmile />
+      </g>
+    </>
+  )
+}
+
 function Napping() {
   return (
     <>
@@ -199,9 +260,9 @@ function Hugging({ icon }) {
   )
 }
 
-const POSES = { sit: Sitting, nap: Napping, hug: Hugging }
+const POSES = { sit: Sitting, nap: Napping, hug: Hugging, hello: Waving }
 
-// Coco on a lavender blob. pose is "sit", "nap" or "hug", and only "hug" needs an icon.
+// Coco on a lavender blob. pose is "sit", "nap", "hug" or "hello", and only "hug" needs an icon.
 // aria-hidden makes screen readers skip the drawing.
 export default function Coco({ pose, icon }) {
   const Pose = POSES[pose]

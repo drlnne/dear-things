@@ -16,7 +16,7 @@
 }
 
 /* These play only if the phone is NOT set to reduce motion.
-   Otherwise the eyes stay open and napping Coco lies still. */
+   Otherwise the eyes stay open and Coco keeps still. */
 @media (prefers-reduced-motion: no-preference) {
   .coco-eye {
     animation: coco-blink 5s infinite;
@@ -33,6 +33,30 @@
 
   .coco-zz {
     animation: coco-zz 2s ease-in-out infinite alternate;
+  }
+
+  /* The bottom right corner of the arm is the shoulder */
+  .coco-wave {
+    animation: coco-wave 4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 100% 100%;
+  }
+}
+
+/* Two gentle waves, then a rest */
+@keyframes coco-wave {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(-9deg);
+  }
+  20%,
+  40% {
+    transform: rotate(5deg);
   }
 }
 

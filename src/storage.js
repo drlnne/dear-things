@@ -3,6 +3,7 @@
 
 const ITEMS_KEY = 'dear-things:items'
 const LANGUAGE_KEY = 'dear-things:language'
+const WELCOMED_KEY = 'dear-things:welcomed'
 
 export function loadItems() {
   const saved = localStorage.getItem(ITEMS_KEY)
@@ -21,4 +22,13 @@ export function loadLanguage() {
 
 export function saveLanguage(language) {
   localStorage.setItem(LANGUAGE_KEY, language)
+}
+
+// True once the welcome screens were finished or skipped
+export function loadWelcomed() {
+  return localStorage.getItem(WELCOMED_KEY) !== null
+}
+
+export function saveWelcomed() {
+  localStorage.setItem(WELCOMED_KEY, 'yes')
 }

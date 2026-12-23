@@ -1,0 +1,352 @@
+.welcome {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  padding-bottom: 20px;
+}
+
+.welcome h1 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.welcome .welcome-skip {
+  justify-content: flex-end;
+  padding: 0 0 0 8px;
+  color: var(--color-text-muted);
+}
+
+/* Stays at the bottom, or follows the text when the screen is small */
+.welcome-footer {
+  display: grid;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
+}
+
+.dot.current {
+  width: 24px;
+  background: var(--color-primary);
+}
+
+.welcome-later {
+  min-height: 44px;
+  margin-top: 2px;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Step 1: hello */
+.hello {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.hello-art {
+  position: relative;
+  width: 280px;
+  height: 236px;
+  margin-bottom: 16px;
+}
+
+.hello-art .coco {
+  position: absolute;
+  top: 18px;
+  left: 40px;
+  width: 200px;
+  height: 196px;
+  margin: 0;
+}
+
+.hello-art .coco svg {
+  width: 176px;
+  height: 176px;
+}
+
+.hello-art .level-tag {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+}
+
+.hello-art .level-tag-blob svg {
+  width: 28px;
+  height: 28px;
+}
+
+.hello-art .level-tag-mark {
+  width: 26px;
+  height: 26px;
+}
+
+.hello-art .level-tag-mark svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hello-art .level-tag:has(.category-clothes) {
+  bottom: 0;
+  left: 4px;
+}
+
+.hello-art .level-tag:has(.category-tech) {
+  top: 0;
+  right: 4px;
+}
+
+.hello-art .level-tag:has(.category-beauty) {
+  right: 0;
+  bottom: 8px;
+}
+
+.hello h1 {
+  font-size: 2.9rem;
+}
+
+.hello p {
+  margin: 0;
+}
+
+.hello .hello-tagline {
+  margin: 2px 0 10px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.hello-text {
+  max-width: 34ch;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Step 2: how it works */
+.welcome-eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stories {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 13px 18px;
+  border-radius: 38px;
+  background: var(--color-surface);
+}
+
+.story h2,
+.privacy h2 {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.story p {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.story-picture {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.story-picture.log {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.story-picture.dear {
+  border: 2px dashed var(--color-primary);
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+  background: var(--color-tag-clothes);
+  color: var(--color-primary);
+}
+
+.story-picture.celebrate {
+  background: var(--color-honey-soft);
+  color: var(--color-honey);
+}
+
+/* New > Familiar > Dear > Treasured, across the whole card */
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 6px 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.levels li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.levels li:not(:last-child)::after {
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 0 0;
+  border: solid var(--color-text-muted);
+  border-width: 1.5px 1.5px 0 0;
+  content: '';
+  rotate: 45deg;
+}
+
+.level-chip {
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.level-chip.new {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+
+.level-chip.familiar {
+  background: var(--color-tag-beauty);
+}
+
+.level-chip.dear {
+  background: var(--color-tag-clothes);
+  color: var(--color-primary);
+}
+
+.level-chip.treasured {
+  background: var(--color-honey-soft);
+  color: var(--color-on-honey-soft);
+}
+
+/* Step 3: make it yours */
+.welcome-language {
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.welcome-language legend {
+  padding: 0 0 8px 6px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.welcome-language .choice {
+  align-content: center;
+  min-height: 78px;
+  border: 2px solid transparent;
+  border-radius: 34px;
+  background: var(--color-surface);
+}
+
+.welcome-language .choice:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.welcome-language-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.welcome-language-price {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.privacy {
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 38px;
+  background: var(--color-surface);
+}
+
+.privacy header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.privacy-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+}
+
+.privacy ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.privacy li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.privacy li svg {
+  flex: none;
+  color: var(--color-moss);
+}

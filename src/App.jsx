@@ -1,3 +1,5 @@
+// The shared styles come first, so each screen's own styles can change them
+import './App.css'
 import { useEffect, useState } from 'react'
 import {
   addUse,
@@ -11,7 +13,7 @@ import {
 } from './calculations.js'
 import { addSuggestedUses, changeRhythm } from './rhythm.js'
 import { changeLanguage, getLanguage, t, tCount } from './i18n/index.js'
-import { loadItems, saveItems } from './storage.js'
+import { loadItems, loadWelcomed, saveItems, saveWelcomed } from './storage.js'
 import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
 import FinishedReward from './FinishedReward.jsx'
@@ -21,7 +23,7 @@ import ItemList from './ItemList.jsx'
 import Settings from './Settings.jsx'
 import TrophyShelf from './TrophyShelf.jsx'
 import UndoMessage from './UndoMessage.jsx'
-import './App.css'
+import Welcome from './Welcome.jsx'
 
 const UNDO_TIME = 6000 // 6 seconds, in milliseconds
 
@@ -34,9 +36,12 @@ const BACK_LABELS = { finished: 'finished.title', shelf: 'shelf.title' }
 export default function App() {
   const [items, setItems] = useState(loadItems)
   const [language, setLanguage] = useState(getLanguage)
-  // What is showing: { screen, itemId, askDelete, from }
-  // screen is 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings' or 'shelf'.
+  // False the first time the app is opened. People who already have items don't need a welcome.
+  const [welcomed, setWelcomed] = useState(() => loadWelcomed() || items.length > 0)
+  // What is showing: { screen, itemId, askDelete, step, from }
+  // screen is 'welcome', 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings' or 'shelf'.
   // askDelete is true while the delete question is open on top of 'edit'.
+  // step is the number of the welcome screen, from 1 to 3.
   // from is the view underneath, the one Back returns to.
   // The browser remembers it too (history.state), so a reload stays on the same screen.
   const [view, setView] = useState(window.history.state?.screen ? window.history.state : HOME)
@@ -60,7 +65,11 @@ export default function App() {
   // Start each screen from the top
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [view.screen, view.itemId])
+  }, [view.screen, view.itemId, view.step])
+
+  useEffect(() => {
+    if (welcomed) saveWelcomed()
+  }, [welcomed])
 
   // Each new +1 starts a 6 second timer. The returned function cancels the old one.
   useEffect(() => {
@@ -101,6 +110,20 @@ export default function App() {
   function goBack() {
     showView(view.from ?? HOME)
     window.history.back()
+  }
+
+  // Goes back past all the welcome screens, so Back never returns to them
+  function finishWelcome(screen) {
+    setWelcomed(true)
+    if (screen === 'add') {
+      // Going back takes the browser a moment. The form opens on top of the list right after.
+      window.addEventListener('popstate', () => open({ screen: 'add', from: HOME }), {
+        once: true,
+      })
+    } else {
+      showView(HOME)
+    }
+    window.history.go(1 - view.step)
   }
 
   // The three buttons in the bottom bar
@@ -218,6 +241,21 @@ export default function App() {
   function switchLanguage(newLanguage) {
     changeLanguage(newLanguage)
     setLanguage(newLanguage)
+  }
+
+  if (!welcomed) {
+    // The first screen has no step yet
+    const step = view.step ?? 1
+    return (
+      <Welcome
+        step={step}
+        language={language}
+        onNext={() => open({ screen: 'welcome', step: step + 1, from: view })}
+        onBack={goBack}
+        onChangeLanguage={switchLanguage}
+        onFinish={finishWelcome}
+      />
+    )
   }
 
   const backLabel = t(BACK_LABELS[view.from?.screen] ?? 'list.title')

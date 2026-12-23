@@ -70,7 +70,7 @@ Starting values, to adjust after real use.
 
 ## User stories
 
-Eighteen stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. Each acceptance criterion becomes one test.
+Eighteen stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -221,12 +221,13 @@ Eighteen stories, built in this order, except US16, which is built right after U
 
 - Given I open the app for the first time, then I see three welcome screens: hello, how it works, and make it yours.
 - Given any welcome screen, then I can go back, and from the second screen on I can skip to my list.
-- Given the “how it works” screen, then a link opens the “Why Dear Things” research page.
+- Given the “how it works” screen, then a link opens the “Why Dear Things” research page. This link is added with US12.
 - Given the “make it yours” screen, then I can choose English or Français, and the choice is remembered.
 - Given the “make it yours” screen, then it states that my data stays on my phone, that there is no account, and that I can save a backup.
 - Given I finish the welcome, then I land on “Add an item”, or on my list if I choose “Maybe later”.
 - Given I open the app again later, then the welcome does not show again.
-- Given the first welcome screen, then Coco waves hello.
+- Given the first welcome screen, then Coco waves hello. If my phone is set to reduce motion, Coco keeps still.
+- Given I already have items, then the welcome does not show.
 
 ### US16. Meet Coco
 
