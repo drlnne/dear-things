@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { getCostPerUse, getDaysInUse, getUnit } from './calculations.js'
+import { GOAL_POINTS, getCostPerUse, getDaysInUse, getUnit } from './calculations.js'
 import { formatPrice, t, tCount } from './i18n/index.js'
 import Icon from './Icon.jsx'
 import Rosette from './Rosette.jsx'
@@ -22,7 +22,7 @@ function Lens({ name, headline, detail }) {
 }
 
 // The full-screen "Treasured!" moment
-export default function Celebration({ item, onClose }) {
+export default function Celebration({ item, totalPoints, onClose }) {
   const dialog = useRef(null)
   const unit = getUnit(item)
   const days = getDaysInUse(item)
@@ -72,6 +72,16 @@ export default function Celebration({ item, onClose }) {
             }
             detail={t(`celebration.planet.${unit}`)}
           />
+        </div>
+
+        <div className="earned">
+          <span className="earned-coin">
+            <Icon name="star" size={22} />
+          </span>
+          <div>
+            <p className="earned-points">{tCount('points.earned', GOAL_POINTS)}</p>
+            <p className="earned-total">{tCount('points.total', totalPoints)}</p>
+          </div>
         </div>
 
         <button type="button" className="main-button" onClick={() => dialog.current.close()}>

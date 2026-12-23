@@ -35,6 +35,12 @@ const shapes = {
       <path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" />
     </>
   ),
+  timer: (
+    <>
+      <circle cx="12" cy="13.5" r="7.5" />
+      <path d="M9.5 3h5M12 9.8v3.7l2.4 1.6" />
+    </>
+  ),
   // These two are filled in, not just outlined
   heart: (
     <path

@@ -73,7 +73,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   width: 100%;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   text-align: left;
 }
 
@@ -137,6 +137,42 @@
 .lens-detail {
   color: var(--color-pink-accent);
   font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* "+50 points" next to a stitched coin */
+.earned {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.earned-coin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  outline: 1.5px dashed color-mix(in srgb, var(--color-ink) 45%, var(--color-honey));
+  outline-offset: -6px;
+  background: var(--color-honey);
+  color: var(--color-ink);
+}
+
+.earned-points {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1.2;
+}
+
+.earned-total {
+  color: var(--color-pink-accent);
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 

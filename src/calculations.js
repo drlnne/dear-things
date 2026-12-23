@@ -104,6 +104,46 @@ export function getMonthsOwned(item) {
   return endDay < startDay ? months - 1 : months
 }
 
+// Reaching the treasure goal earns this many points
+export const GOAL_POINTS = 50
+
+// The points for finishing an item grow with the months it was owned.
+// Each step starts at its number of months: 3 full months already earn 60.
+export const BONUS_STEPS = [
+  { months: 0, points: 10 },
+  { months: 1, points: 30 },
+  { months: 3, points: 60 },
+  { months: 6, points: 120 },
+  { months: 12, points: 200 },
+]
+
+// The highest step a finished item has reached
+export function getBonusStep(item) {
+  const months = getMonthsOwned(item)
+  return BONUS_STEPS.findLast((step) => months >= step.months) ?? BONUS_STEPS[0]
+}
+
+// Points are worked out from the items each time and never saved.
+// So undoing a use, bringing an item back or deleting it removes its points by itself.
+export function getTotalPoints(items) {
+  let points = 0
+  for (const item of items) {
+    if (isTreasured(item)) points += GOAL_POINTS
+    if (item.status === 'finished') points += getBonusStep(item).points
+  }
+  return points
+}
+
+// The "Long haul" badge: for finishing something owned for a year or more
+function hasLongHaul(item) {
+  return item.status === 'finished' && getMonthsOwned(item) >= 12
+}
+
+// True when this item unlocked the badge, so no other item had it already
+export function unlocksLongHaul(item, items) {
+  return hasLongHaul(item) && !items.some((other) => other.id !== item.id && hasLongHaul(other))
+}
+
 // The logged uses, newest first. Each one knows its number, counting starting uses:
 // with 40 starting uses, the first logged use is number 41.
 export function getUseHistory(item) {

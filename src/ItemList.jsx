@@ -1,8 +1,10 @@
-import { t } from './i18n/index.js'
+import { getTotalPoints } from './calculations.js'
+import { t, tCount } from './i18n/index.js'
 import BottomBar from './BottomBar.jsx'
 import Coco from './Coco.jsx'
 import Icon from './Icon.jsx'
 import ItemCard from './ItemCard.jsx'
+import PointsPill from './PointsPill.jsx'
 import './ItemList.css'
 
 // The Items and Finished screens. They look the same but show different items.
@@ -24,6 +26,9 @@ export default function ItemList({
       <main key={screen} className="screen item-list">
         <header className="list-header">
           <h1>{t(showFinished ? 'finished.title' : 'list.title')}</h1>
+          {!showFinished && (
+            <PointsPill>{tCount('points.balance', getTotalPoints(items))}</PointsPill>
+          )}
           <button
             type="button"
             className="settings-button"

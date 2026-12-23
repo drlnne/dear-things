@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   addUse,
   finishItem,
+  getTotalPoints,
   isTreasured,
   reactivateItem,
   removeLastUse,
@@ -211,7 +212,12 @@ export default function App() {
   // If the item was brought back since, its details show instead
   if (view.screen === 'reward' && openItem?.status === 'finished') {
     return (
-      <FinishedReward item={openItem} onUndo={() => undoFinish(openItem)} onClose={goBack} />
+      <FinishedReward
+        item={openItem}
+        items={items}
+        onUndo={() => undoFinish(openItem)}
+        onClose={goBack}
+      />
     )
   }
 
@@ -239,7 +245,13 @@ export default function App() {
         />
       )}
       <UndoMessage item={items.find((item) => item.id === lastLog?.itemId)} onUndo={undoLastLog} />
-      {celebratedItem && <Celebration item={celebratedItem} onClose={closeCelebration} />}
+      {celebratedItem && (
+        <Celebration
+          item={celebratedItem}
+          totalPoints={getTotalPoints(items)}
+          onClose={closeCelebration}
+        />
+      )}
     </>
   )
 }

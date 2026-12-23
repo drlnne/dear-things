@@ -52,6 +52,8 @@ Every item holds these fields.
 - **Editing the price** keeps the target cost per use and recalculates target uses.
 - **Progress** = total uses ÷ target uses, capped at 100%.
 - **Treasured** = total uses ≥ target uses.
+- **Points** = 50 for each Treasured item + the finish points of each Finished item. They are worked out from the items each time, so deleting an item removes its points.
+- **Finish points**: a limit belongs to the higher step. Exactly 3 months earns 60, and exactly one year counts as “over a year”.
 
 ## Suggested treasure goals
 
@@ -65,7 +67,7 @@ Starting values, to adjust after real use.
 
 ## User stories
 
-Sixteen stories, built in this order, except US16, which is built right after US5. Each acceptance criterion becomes one test.
+Seventeen stories, built in this order, except US16, which is built right after US5, and US17, which is built right after US10. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -239,12 +241,26 @@ Coco is the app’s mascot, a white plush cat. The drawings are in `design/masco
 - Given I use a screen reader, then it skips Coco, because the drawing is only decoration.
 - Given a 360 px wide screen, then Coco does not cover or cut off any text or button.
 
+### US17. Trophy shelf
+
+*As a user, I want to see everything I treasured or finished in one place, so that I can enjoy what I got out of my things.*
+
+Built right after US10.
+
+- Given I tap my points balance on my items list, then the trophy shelf opens.
+- Given I have Treasured or Finished items, then each one is a trophy with its category icon, its name and the points it earned, and the points add up to my balance.
+- Given I unlocked the “Long haul” badge, then it shows on the shelf.
+- Given I have not unlocked the badge yet, then the shelf says kindly how to earn it.
+- Given I tap a trophy, then that item’s details open, and Back returns to the shelf.
+- Given I have no trophies yet, then a friendly message says how to earn the first one.
+- Given I undo, reactivate or delete an item, then the shelf changes with it.
+
 ## Out of scope
 
 The MVP does not include these. They wait for v2 or later.
 
 - Wishlist, treat menu, cooling-off timer and spending points
-- Joy score, trophy shelf of empties, levels and other badges
+- Joy score and badges other than “Long haul”
 - Pre-purchase reality check
 - Accounts, sign-in and sync between devices
 - Real photos

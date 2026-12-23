@@ -32,19 +32,66 @@
 }
 
 .reward .reward-summary {
-  margin-bottom: 32px;
+  margin-bottom: 20px;
   color: var(--color-text-muted);
   font-weight: 500;
   line-height: 1.45;
 }
 
-/* At the bottom of the screen, or below the text when the name is very long */
+/* The new badge: a pill row, like the items in the list */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 38px;
+  background: var(--color-surface);
+  text-align: left;
+}
+
+.badge-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+}
+
+.badge h2 {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.badge .badge-eyebrow {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge .badge-text {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+/* The total and the buttons sit at the bottom, or below the rest when the screen is small */
+.reward .reward-total {
+  margin-top: auto;
+  padding: 20px 0 12px;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
 .reward-buttons {
   display: grid;
   grid-template-columns: 3fr 4fr;
   gap: 10px;
   width: 100%;
-  margin-top: auto;
 }
 
 .reward-buttons button {

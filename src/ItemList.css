@@ -8,8 +8,12 @@
 .list-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 4px; /* small, so "Mes objets" and a big balance fit on one line */
+}
+
+/* The title takes the free space, which pushes the pill and the gear to the right */
+.list-header h1 {
+  flex: 1;
 }
 
 /* 44px is easy to tap. The margin lines the icon up with the edge of the cards. */
