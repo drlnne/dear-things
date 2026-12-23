@@ -1,3 +1,4 @@
+import Icon from './Icon.jsx'
 import './Coco.css'
 
 // Coco the mascot. The shapes come from the drawings in design/mascot/.
@@ -70,7 +71,29 @@ function HeartPatch({ transform }) {
   )
 }
 
-function Sitting() {
+function ClosedEyes() {
+  return (
+    <path
+      d="M-36 2Q-24 14-12 2M12 2Q24 14 36 2"
+      fill="none"
+      stroke="#2B1E27"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+    />
+  )
+}
+
+function Paw({ transform }) {
+  return (
+    <g transform={transform} stroke="#CDB6C4" strokeWidth="2.5">
+      <ellipse rx="15" ry="11.5" fill="#FFFAFC" />
+      <path d="M-4 5V10M4 5V10" strokeLinecap="round" />
+    </g>
+  )
+}
+
+// The round body for sitting and hugging
+function LoafBody() {
   return (
     <>
       <clipPath id="coco-loaf">
@@ -79,6 +102,14 @@ function Sitting() {
       <path d={LOAF} fill="#FFFAFC" />
       {/* The shadow under the head, cut off at the edge of the body */}
       <ellipse cx="100" cy="90" rx="58" ry="44" fill="#E6D6DF" clipPath="url(#coco-loaf)" />
+    </>
+  )
+}
+
+function Sitting() {
+  return (
+    <>
+      <LoafBody />
       <HeartPatch transform="translate(149 146) rotate(14) scale(.85)" />
       <path
         d="M60 171Q73 157 86 171M98 171Q111 157 124 171M27 138C41 142 49 154 46 170"
@@ -108,13 +139,7 @@ function Napping() {
       <HeartPatch transform="translate(160 130) rotate(16) scale(.8)" />
       <g transform="translate(80 124) rotate(-6) scale(.95)">
         <Head />
-        <path
-          d="M-36 2Q-24 14-12 2M12 2Q24 14 36 2"
-          fill="none"
-          stroke="#2B1E27"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
+        <ClosedEyes />
         <SmallSmile />
       </g>
       {/* The tail, wrapped around the front */}
@@ -142,12 +167,46 @@ function Napping() {
   )
 }
 
-// Coco on a lavender blob, for the empty screens. pose is "sit" or "nap".
+// Holding a stitched cushion with the icon of the finished item on it
+function Hugging({ icon }) {
+  return (
+    <>
+      <LoafBody />
+      <HeartPatch transform="translate(156 150) rotate(14) scale(.7)" />
+      <g transform="translate(96 148)">
+        <path
+          d="M-32 4C-34-16-18-32 4-32C24-32 36-16 34 4C32 24 18 33-2 32C-20 31-31 20-32 4Z"
+          fill="#CFC0EE"
+          stroke="#7E6BB5"
+          strokeWidth="2.5"
+          strokeDasharray="5 4"
+        />
+        <g transform="translate(-18 -19)" color="#2B1E27">
+          <Icon name={icon} size={36} />
+        </g>
+      </g>
+      <Paw transform="translate(66 152) rotate(-14)" />
+      <Paw transform="translate(127 152) rotate(14)" />
+      <g transform="translate(98 80) rotate(-5)">
+        <Head />
+        <ClosedEyes />
+        <SmallSmile />
+      </g>
+    </>
+  )
+}
+
+const POSES = { sit: Sitting, nap: Napping, hug: Hugging }
+
+// Coco on a lavender blob. pose is "sit", "nap" or "hug", and only "hug" needs an icon.
 // aria-hidden makes screen readers skip the drawing.
-export default function Coco({ pose }) {
+export default function Coco({ pose, icon }) {
+  const Pose = POSES[pose]
   return (
     <div className="coco" aria-hidden="true">
-      <svg viewBox="0 10 200 200">{pose === 'nap' ? <Napping /> : <Sitting />}</svg>
+      <svg viewBox="0 10 200 200">
+        <Pose icon={icon} />
+      </svg>
     </div>
   )
 }
@@ -172,10 +231,10 @@ export function PeekingHead() {
 }
 
 export function PeekingPaws() {
-  return ['translate(58 92) rotate(-24)', 'translate(142 92) rotate(24)'].map((transform) => (
-    <g key={transform} transform={transform} stroke="#CDB6C4" strokeWidth="2.5">
-      <ellipse rx="15" ry="11.5" fill="#FFFAFC" />
-      <path d="M-4 5V10M4 5V10" strokeLinecap="round" />
-    </g>
-  ))
+  return (
+    <>
+      <Paw transform="translate(58 92) rotate(-24)" />
+      <Paw transform="translate(142 92) rotate(24)" />
+    </>
+  )
 }

@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react'
-import { addUse, isTreasured, removeLastUse } from './calculations.js'
+import {
+  addUse,
+  finishItem,
+  isTreasured,
+  reactivateItem,
+  removeLastUse,
+} from './calculations.js'
 import { t } from './i18n/index.js'
 import { loadItems, saveItems } from './storage.js'
 import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
+import FinishedReward from './FinishedReward.jsx'
 import ItemDetails from './ItemDetails.jsx'
 import ItemForm from './ItemForm.jsx'
 import ItemList from './ItemList.jsx'
@@ -18,7 +25,7 @@ const HOME = { screen: 'items' }
 export default function App() {
   const [items, setItems] = useState(loadItems)
   // What is showing: { screen, itemId, askDelete, from }
-  // screen is 'items', 'finished', 'add', 'details' or 'edit'.
+  // screen is 'items', 'finished', 'add', 'details', 'edit' or 'reward'.
   // askDelete is true while the delete question is open on top of 'edit'.
   // from is the view underneath, the one Back returns to.
   // The browser remembers it too (history.state), so a reload stays on the same screen.
@@ -61,6 +68,12 @@ export default function App() {
     showView(newView)
   }
 
+  // Swaps this screen for another one, so Back skips the old one
+  function replace(newView) {
+    window.history.replaceState(newView, '')
+    showView(newView)
+  }
+
   // Our own back links do the same as the phone's back button
   function goBack() {
     showView(view.from ?? HOME)
@@ -74,9 +87,7 @@ export default function App() {
       goBack()
     } else if (view.screen === 'finished') {
       // The form replaces Finished, so saving or canceling returns to Items
-      const newView = { screen, from: HOME }
-      window.history.replaceState(newView, '')
-      showView(newView)
+      replace({ screen, from: HOME })
     } else {
       open({ screen, from: HOME })
     }
@@ -86,6 +97,11 @@ export default function App() {
   function changeItems(newItems) {
     saveItems(newItems)
     setItems(newItems)
+  }
+
+  // Swaps one item for its changed version
+  function changeItem(newItem) {
+    changeItems(items.map((item) => (item.id === newItem.id ? newItem : item)))
   }
 
   function addItem(values) {
@@ -109,10 +125,21 @@ export default function App() {
     window.history.go(-3)
   }
 
+  // The reward takes the place of the details, so closing it returns to the list
+  function finish(item) {
+    changeItem(finishItem(item))
+    replace({ screen: 'reward', itemId: item.id, from: view.from })
+  }
+
+  function undoFinish(item) {
+    changeItem(reactivateItem(item))
+    replace({ screen: 'details', itemId: item.id, from: view.from })
+  }
+
   function logUse(itemId) {
     const before = items.find((item) => item.id === itemId)
     const after = addUse(before)
-    changeItems(items.map((item) => (item.id === itemId ? after : item)))
+    changeItem(after)
 
     // Celebrate only when this very tap reaches the goal
     if (!isTreasured(before) && isTreasured(after)) {
@@ -157,6 +184,13 @@ export default function App() {
     )
   }
 
+  // If the item was brought back since, its details show instead
+  if (view.screen === 'reward' && openItem?.status === 'finished') {
+    return (
+      <FinishedReward item={openItem} onUndo={() => undoFinish(openItem)} onClose={goBack} />
+    )
+  }
+
   const celebratedItem = items.find((item) => item.id === celebratedId)
   return (
     <>
@@ -167,6 +201,8 @@ export default function App() {
           onBack={goBack}
           onEdit={() => open({ screen: 'edit', itemId: openItem.id, from: view })}
           onLog={logUse}
+          onFinish={() => finish(openItem)}
+          onReactivate={() => changeItem(reactivateItem(openItem))}
         />
       ) : (
         <ItemList

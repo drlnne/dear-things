@@ -40,6 +40,7 @@ Every item holds these fields.
 | Target cost per use | Euros | Suggested by category, editable |
 | Target uses | Whole number | Linked to target cost per use |
 | Status | Active or Finished | Default Active |
+| Finish date | Date | Saved when marked Finished, removed when reactivated |
 
 ## Calculation rules
 

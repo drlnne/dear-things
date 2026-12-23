@@ -1,0 +1,56 @@
+/* The usual background with some lavender mixed in, across the whole width */
+.reward-page {
+  background: color-mix(in srgb, var(--color-tag-beauty) 30%, var(--color-background));
+}
+
+.reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+  text-align: center;
+}
+
+.reward p {
+  margin: 0;
+}
+
+.reward .reward-eyebrow {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reward h1 {
+  max-width: 100%;
+  margin: 6px 0 10px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.reward .reward-summary {
+  margin-bottom: 32px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* At the bottom of the screen, or below the text when the name is very long */
+.reward-buttons {
+  display: grid;
+  grid-template-columns: 3fr 4fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.reward-buttons button {
+  padding: 0 10px;
+}
+
+.reward-buttons .quiet-button {
+  background: var(--color-tag-beauty);
+}

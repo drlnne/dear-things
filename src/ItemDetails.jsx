@@ -32,13 +32,21 @@ function Fact({ label, value }) {
   )
 }
 
-export default function ItemDetails({ item, backLabel, onBack, onEdit, onLog }) {
+export default function ItemDetails({
+  item,
+  backLabel,
+  onBack,
+  onEdit,
+  onLog,
+  onFinish,
+  onReactivate,
+}) {
   const unit = getUnit(item)
   const history = getUseHistory(item)
   const isActive = item.status === 'active'
 
   return (
-    <main className={isActive ? 'screen details with-button' : 'screen details'}>
+    <main className="screen details">
       <header className="details-header">
         <button type="button" className="header-link" onClick={onBack}>
           <Icon name="back" size={20} />
@@ -103,14 +111,23 @@ export default function ItemDetails({ item, backLabel, onBack, onEdit, onLog }) 
         </ul>
       )}
 
-      {/* Finished items can't be logged */}
-      {isActive && (
-        <div className="details-button">
-          <LogButton wide onLog={() => onLog(item.id)}>
-            {t(`details.log.${unit}`)}
-          </LogButton>
-        </div>
-      )}
+      {/* Finished items can't be logged, only brought back */}
+      <div className="details-buttons">
+        {isActive ? (
+          <>
+            <button type="button" className="quiet-button" onClick={onFinish}>
+              {t('details.finish')}
+            </button>
+            <LogButton wide onLog={() => onLog(item.id)}>
+              {t(`details.log.${unit}`)}
+            </LogButton>
+          </>
+        ) : (
+          <button type="button" className="quiet-button" onClick={onReactivate}>
+            {t('details.reactivate')}
+          </button>
+        )}
+      </div>
     </main>
   )
 }

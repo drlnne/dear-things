@@ -4,8 +4,8 @@
   margin: 0;
 }
 
-/* Room for the fixed +1 button and the Undo message above it */
-.details.with-button {
+/* Room for the fixed buttons and the Undo message above them */
+.details {
   padding-bottom: 170px;
 }
 
@@ -174,11 +174,22 @@
 }
 
 /* Stays at the bottom while the history scrolls behind it */
-.details-button {
+.details-buttons {
+  display: flex;
+  gap: 10px;
   position: fixed;
   bottom: 20px;
   left: 50%;
   width: calc(100% - 40px);
   max-width: 440px;
   transform: translateX(-50%);
+}
+
+/* 3 parts and 4 parts of the width. Alone, a button takes all of it. */
+.details-buttons .quiet-button {
+  flex: 3;
+}
+
+.details-buttons .log-button {
+  flex: 4;
 }

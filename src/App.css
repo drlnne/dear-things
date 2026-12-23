@@ -36,6 +36,19 @@
   cursor: pointer;
 }
 
+/* The calmer choice next to a main button */
+.quiet-button {
+  min-height: 58px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 29px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 /* A clear outline for people who use a keyboard */
 :focus-visible {
   outline: 2px solid var(--color-primary);

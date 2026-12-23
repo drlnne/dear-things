@@ -71,10 +71,14 @@ export function getLevel(item) {
   return 'treasured'
 }
 
-// Whole days from a date to today: yesterday gives 1
-function getDaysSince(date) {
+// Whole days from one date to another: yesterday to today gives 1
+function getDaysBetween(start, end) {
   const oneDay = 24 * 60 * 60 * 1000 // in milliseconds
-  return Math.round((Date.parse(getToday()) - Date.parse(date)) / oneDay)
+  return Math.round((Date.parse(end) - Date.parse(start)) / oneDay)
+}
+
+function getDaysSince(date) {
+  return getDaysBetween(date, getToday())
 }
 
 export function getDaysInUse(item) {
@@ -84,6 +88,20 @@ export function getDaysInUse(item) {
 // Days since the latest logged use, or null if nothing was logged
 export function getDaysSinceLastUse(item) {
   return item.loggedUses.length === 0 ? null : getDaysSince(item.loggedUses.at(-1))
+}
+
+// Days from the purchase to the finish date. The same day counts as 1 day.
+export function getDaysOwned(item) {
+  return Math.max(1, getDaysBetween(item.purchaseDate, item.finishedDate))
+}
+
+// Whole months from the purchase to the finish date: Oct 3 to Dec 2 is 1, to Dec 3 is 2
+export function getMonthsOwned(item) {
+  const [startYear, startMonth, startDay] = item.purchaseDate.split('-').map(Number)
+  const [endYear, endMonth, endDay] = item.finishedDate.split('-').map(Number)
+  const months = (endYear - startYear) * 12 + (endMonth - startMonth)
+  // The last month only counts once its day is reached
+  return endDay < startDay ? months - 1 : months
 }
 
 // The logged uses, newest first. Each one knows its number, counting starting uses:
@@ -103,6 +121,17 @@ export function addUse(item) {
 // Starting uses are stored separately, so they never change here.
 export function removeLastUse(item) {
   return { ...item, loggedUses: item.loggedUses.slice(0, -1) }
+}
+
+// Gives a copy of the item marked finished today
+export function finishItem(item) {
+  return { ...item, status: 'finished', finishedDate: getToday() }
+}
+
+// Gives a copy of the item that is active again, without a finish date. Its uses stay.
+export function reactivateItem(item) {
+  const { finishedDate, ...rest } = item
+  return { ...rest, status: 'active' }
 }
 
 // We wear clothes and use everything else
