@@ -49,6 +49,8 @@
   "log.label.wear": "+1 wear for {name}",
   "log.done.use": "1 use logged",
   "log.done.wear": "1 wear logged",
+  "log.newLevel": "New level: {level}",
+  "log.movedUp": "{count} things moved up a level",
   "log.undo": "Undo",
 
   "celebration.eyebrow": "{name} · now treasured",

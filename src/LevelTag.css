@@ -38,3 +38,21 @@
   background: var(--color-surface);
   color: var(--ring);
 }
+
+/* In the list */
+.level-tag.small {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.small .level-tag-blob {
+  border-width: 2px;
+}
+
+.small .level-tag-mark {
+  top: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+}

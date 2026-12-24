@@ -6,19 +6,19 @@ import './LevelTag.css'
 const MARKS = { dear: 'heart', treasured: 'star' }
 
 // The item's blob, decorated by level: a stitched ring from Familiar on,
-// a heart at Dear and a star at Treasured
-export default function LevelTag({ item }) {
+// a heart at Dear and a star at Treasured. small is the size for the cards in the list.
+export default function LevelTag({ item, small = false }) {
   const level = getLevel(item)
   const mark = MARKS[level]
 
   return (
-    <span className={`level-tag ${level}`}>
+    <span className={`level-tag ${level}${small ? ' small' : ''}`}>
       <span className={`level-tag-blob category-${item.category}`}>
-        <Icon name={item.category} size={38} />
+        <Icon name={item.category} size={small ? 24 : 38} />
       </span>
       {mark && (
         <span className="level-tag-mark">
-          <Icon name={mark} size={20} />
+          <Icon name={mark} size={small ? 14 : 20} />
         </span>
       )}
     </span>

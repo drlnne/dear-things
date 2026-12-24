@@ -9,14 +9,6 @@
   background: var(--color-surface);
 }
 
-.card-tag {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-}
-
 /* min-width: 0 lets a very long name wrap instead of pushing the card wider */
 .card-text {
   flex: 1;
@@ -33,12 +25,12 @@
   margin: 0;
 }
 
-/* The badge sits next to the name, or below it when there isn't enough room */
+/* The level chip sits next to the name, or below it when there isn't enough room */
 .card-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 8px;
+  gap: 2px 5px;
 }
 
 .card-open {
@@ -74,15 +66,6 @@
 /* Above that layer, so +1 still gets its own taps */
 .card .log-button {
   z-index: 1;
-}
-
-.card-badge {
-  padding: 2px 9px;
-  border-radius: 10px;
-  background: var(--color-honey-soft);
-  color: var(--color-on-honey-soft);
-  font-size: 0.6875rem;
-  font-weight: 700;
 }
 
 .card-cost {

@@ -49,6 +49,8 @@
   "log.label.wear": "+1 utilisation pour {name}",
   "log.done.use": "1 utilisation ajoutée",
   "log.done.wear": "1 utilisation ajoutée",
+  "log.newLevel": "Nouveau niveau : {level}",
+  "log.movedUp": "{count} objets ont gagné un niveau",
   "log.undo": "Annuler",
 
   "celebration.eyebrow": "{name} · désormais un trésor",

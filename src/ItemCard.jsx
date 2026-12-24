@@ -1,7 +1,8 @@
-import { getTotalUses, getUnit, isTreasured } from './calculations.js'
+import { getLevel, getTotalUses, getUnit } from './calculations.js'
 import { getCostText, getProgressText } from './itemText.js'
 import { t } from './i18n/index.js'
-import Icon from './Icon.jsx'
+import LevelChip from './LevelChip.jsx'
+import LevelTag from './LevelTag.jsx'
 import LogButton from './LogButton.jsx'
 import ProgressBar from './ProgressBar.jsx'
 import './ItemCard.css'
@@ -12,9 +13,7 @@ export default function ItemCard({ item, onOpen, onLog }) {
 
   return (
     <li className="card">
-      <span className={`card-tag category-${item.category}`}>
-        <Icon name={item.category} />
-      </span>
+      <LevelTag item={item} small />
 
       <div className="card-text">
         <div className="card-title">
@@ -22,7 +21,7 @@ export default function ItemCard({ item, onOpen, onLog }) {
           <button type="button" className="card-open" onClick={() => onOpen(item.id)}>
             {item.name}
           </button>
-          {isTreasured(item) && <span className="card-badge">{t('level.treasured')}</span>}
+          <LevelChip level={getLevel(item)} />
         </div>
         <p className={used ? 'card-cost' : 'card-cost not-used'}>{getCostText(item)}</p>
         <ProgressBar item={item} />

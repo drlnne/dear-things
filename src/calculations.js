@@ -71,6 +71,13 @@ export function getLevel(item) {
   return 'treasured'
 }
 
+// The level an item has just moved up to, or null when it stayed the same.
+// before and after are the same item, without and with the new uses.
+export function getNewLevel(before, after) {
+  const level = getLevel(after)
+  return level === getLevel(before) ? null : level
+}
+
 // Whole days from one date to another: yesterday to today gives 1
 export function getDaysBetween(start, end) {
   const oneDay = 24 * 60 * 60 * 1000 // in milliseconds

@@ -2,6 +2,7 @@ import { LANGUAGES, t } from './i18n/index.js'
 import Choices from './Choices.jsx'
 import Coco from './Coco.jsx'
 import Icon from './Icon.jsx'
+import LevelChip from './LevelChip.jsx'
 import LevelTag from './LevelTag.jsx'
 import './Welcome.css'
 
@@ -60,7 +61,7 @@ function HowItWorks({ onOpenWhy }) {
           <ol className="levels">
             {LEVELS.map((level) => (
               <li key={level}>
-                <span className={`level-chip ${level}`}>{t(`level.${level}`)}</span>
+                <LevelChip level={level} />
               </li>
             ))}
           </ol>

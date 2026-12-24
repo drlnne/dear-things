@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import {
   addUse,
   finishItem,
+  getLevel,
+  getNewLevel,
   getToday,
   getTotalPoints,
   getUnit,
@@ -53,8 +55,8 @@ export default function App() {
   // The browser remembers it too (history.state), so a reload stays on the same screen.
   const [view, setView] = useState(window.history.state?.screen ? window.history.state : HOME)
   // The last logged uses, while they can still be undone, or null:
-  // { itemId } after a +1, or { before, uses } after adding suggested uses,
-  // where before holds those items as they were
+  // { itemId, movedUp } after a +1, or { before, uses, movedUp } after adding suggested uses.
+  // before holds those items as they were, movedUp the ids of items that got a new level.
   const [lastLog, setLastLog] = useState(null)
   // The items to celebrate, one after the other, or null: { ids, log }
   // log becomes the lastLog above once the celebrations are over
@@ -203,7 +205,7 @@ export default function App() {
 
     // Celebrate only when this very tap reaches the goal
     const reachedGoal = !isTreasured(before) && isTreasured(after)
-    celebrate(reachedGoal ? [itemId] : [], { itemId })
+    celebrate(reachedGoal ? [itemId] : [], { itemId, movedUp: getMovedUp([before], [after]) })
   }
 
   // Adds the uses confirmed on the suggestion card. counts is { itemId: uses }.
@@ -214,7 +216,21 @@ export default function App() {
 
     const reachedGoal = after.filter((item, i) => !isTreasured(before[i]) && isTreasured(item))
     const uses = Object.values(counts).reduce((total, count) => total + count, 0)
-    celebrate(reachedGoal.map((item) => item.id), { before, uses })
+    celebrate(
+      reachedGoal.map((item) => item.id),
+      { before, uses, movedUp: getMovedUp(before, after) },
+    )
+  }
+
+  // The ids of the items that moved up a level.
+  // Treasured is left out, because it already gets a celebration.
+  function getMovedUp(before, after) {
+    return after
+      .filter((item, i) => {
+        const level = getNewLevel(before[i], item)
+        return level !== null && level !== 'treasured'
+      })
+      .map((item) => item.id)
   }
 
   // Shows a celebration for each of these items, then the Undo message.
@@ -237,11 +253,17 @@ export default function App() {
 
   function getUndoMessage() {
     if (!lastLog) return null
-    if (lastLog.before) {
-      return { title: t('rhythm.done'), text: tCount('rhythm.added', lastLog.uses) }
+    const { before, uses, movedUp } = lastLog
+    const item = items.find((item) => item.id === (movedUp[0] ?? lastLog.itemId))
+    const newLevel = movedUp.length > 0 && t('log.newLevel', { level: t(`level.${getLevel(item)}`) })
+
+    if (before) {
+      const added = tCount('rhythm.added', uses)
+      if (movedUp.length === 0) return { title: t('rhythm.done'), text: added }
+      if (movedUp.length === 1) return { title: added, text: `${item.name} · ${newLevel}` }
+      return { title: added, text: t('log.movedUp', { count: movedUp.length }) }
     }
-    const item = items.find((item) => item.id === lastLog.itemId)
-    return item && { title: item.name, text: t(`log.done.${getUnit(item)}`) }
+    return { title: item.name, text: newLevel || t(`log.done.${getUnit(item)}`) }
   }
 
   // Changing the state makes React draw every text again, now in the new language
