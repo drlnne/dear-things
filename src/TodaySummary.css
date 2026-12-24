@@ -1,0 +1,78 @@
+/* Room for the fixed buttons */
+.summary {
+  padding-bottom: 110px;
+}
+
+.summary-top {
+  display: grid;
+  justify-items: center;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.summary h1 {
+  font-size: 2.1rem;
+}
+
+.summary-top p {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+}
+
+.summary ul {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 46px;
+  background: var(--color-surface);
+}
+
+.summary-item {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.summary-name {
+  font-weight: 600;
+}
+
+.summary-count,
+.summary-news {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.summary-news {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* The Celebrate button */
+.summary li button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--color-honey-soft);
+  color: var(--color-on-honey-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.summary .bottom-buttons button {
+  flex: 1;
+}

@@ -11,6 +11,7 @@
 }
 
 .coco svg {
+  overflow: visible; /* a jump may go a little over the edge */
   width: 150px;
   height: 150px;
 }
@@ -40,6 +41,18 @@
     animation: coco-wave 4s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: 100% 100%;
+  }
+
+  /* Three jumps, then Coco stands still */
+  .coco-jump {
+    animation: coco-jump 550ms 250ms ease-in-out 3;
+  }
+}
+
+/* Up and down again */
+@keyframes coco-jump {
+  50% {
+    transform: translateY(-14px);
   }
 }
 

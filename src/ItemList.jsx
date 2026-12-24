@@ -7,6 +7,7 @@ import Icon from './Icon.jsx'
 import ItemCard from './ItemCard.jsx'
 import PointsPill from './PointsPill.jsx'
 import SuggestionCard from './SuggestionCard.jsx'
+import TodayCard from './TodayCard.jsx'
 import './ItemList.css'
 
 // The Items and Finished screens. They look the same but show different items.
@@ -17,6 +18,7 @@ export default function ItemList({
   onOpen,
   onOpenSettings,
   onOpenShelf,
+  onOpenToday,
   onLog,
   onAddSuggestions,
 }) {
@@ -46,6 +48,8 @@ export default function ItemList({
             <Icon name="settings" />
           </button>
         </header>
+
+        {!showFinished && visibleItems.length > 0 && <TodayCard onOpen={onOpenToday} />}
 
         {suggestions.length > 0 && (
           <SuggestionCard suggestions={suggestions} onAdd={onAddSuggestions} />

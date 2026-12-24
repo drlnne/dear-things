@@ -22,7 +22,9 @@ import FinishedReward from './FinishedReward.jsx'
 import ItemDetails from './ItemDetails.jsx'
 import ItemForm from './ItemForm.jsx'
 import ItemList from './ItemList.jsx'
+import LogToday from './LogToday.jsx'
 import Settings from './Settings.jsx'
+import TodaySummary from './TodaySummary.jsx'
 import TrophyShelf from './TrophyShelf.jsx'
 import UndoMessage from './UndoMessage.jsx'
 import Welcome from './Welcome.jsx'
@@ -48,7 +50,7 @@ export default function App() {
   const [welcomed, setWelcomed] = useState(() => loadWelcomed() || items.length > 0)
   // What is showing: { screen, itemId, askDelete, step, from }
   // screen is 'welcome', 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings',
-  // 'shelf' or 'why'.
+  // 'shelf', 'why', 'today' or 'summary'.
   // askDelete is true while the delete question is open on top of 'edit'.
   // step is the number of the welcome screen, from 1 to 3.
   // from is the view underneath, the one Back returns to.
@@ -61,6 +63,9 @@ export default function App() {
   // The items to celebrate, one after the other, or null: { ids, log }
   // log becomes the lastLog above once the celebrations are over
   const [celebration, setCelebration] = useState(null)
+  // What "Log today" just logged, while its two screens are open, or null: { before }
+  // before holds the logged items as they were, so Edit can replace the log
+  const [todayLog, setTodayLog] = useState(null)
   const [, setToday] = useState(getToday)
 
   // Phones keep the app open in the background for days. Coming back on a new day
@@ -91,6 +96,7 @@ export default function App() {
     document.body.classList.toggle('swiped', swiped)
     setLastLog(null)
     setCelebration(null)
+    if (!['today', 'summary'].includes(newView.screen)) setTodayLog(null)
     setView(newView)
   }
 
@@ -233,6 +239,17 @@ export default function App() {
       .map((item) => item.id)
   }
 
+  // Logs one use today for each of these items. After Edit, the first log is taken back
+  // before the new one is added, so nothing counts twice.
+  function logToday(ids) {
+    const start = items.map(
+      (item) => todayLog?.before.find((old) => old.id === item.id) ?? item,
+    )
+    changeItems(start.map((item) => (ids.includes(item.id) ? addUse(item) : item)))
+    setTodayLog({ before: start.filter((item) => ids.includes(item.id)) })
+    replace({ screen: 'summary', from: view.from })
+  }
+
   // Shows a celebration for each of these items, then the Undo message.
   // A celebration covers that message, so its 6 seconds only start afterwards.
   function celebrate(ids, log) {
@@ -324,6 +341,17 @@ export default function App() {
     return <ItemForm onSave={addItem} onCancel={goBack} />
   }
 
+  if (view.screen === 'today') {
+    return (
+      <LogToday
+        items={items}
+        startIds={todayLog ? todayLog.before.map((item) => item.id) : []}
+        onClose={goBack}
+        onLog={logToday}
+      />
+    )
+  }
+
   // Not found when the browser's Forward button returns to a deleted item: then the list shows
   const openItem = items.find((item) => item.id === view.itemId)
 
@@ -356,6 +384,32 @@ export default function App() {
   }
 
   const celebratedItem = items.find((item) => item.id === celebration?.ids[0])
+  const celebrationWindow = celebratedItem && (
+    <Celebration
+      // The key opens a new window for each item
+      key={celebratedItem.id}
+      item={celebratedItem}
+      totalPoints={getTotalPoints(items)}
+      onClose={() => celebrate(celebration.ids.slice(1), celebration.log)}
+    />
+  )
+
+  // Without a todayLog, for example after a reload, the list shows instead
+  if (view.screen === 'summary' && todayLog) {
+    return (
+      <>
+        <TodaySummary
+          items={items}
+          before={todayLog.before}
+          onCelebrate={(itemId) => celebrate([itemId], null)}
+          onEdit={() => replace({ screen: 'today', from: view.from })}
+          onDone={goBack}
+        />
+        {celebrationWindow}
+      </>
+    )
+  }
+
   return (
     <>
       {openItem ? (
@@ -376,20 +430,13 @@ export default function App() {
           onOpen={(itemId) => open({ screen: 'details', itemId, from: view })}
           onOpenSettings={() => open({ screen: 'settings', from: view })}
           onOpenShelf={() => open({ screen: 'shelf', from: view })}
+          onOpenToday={() => open({ screen: 'today', from: view })}
           onLog={logUse}
           onAddSuggestions={addSuggestions}
         />
       )}
       <UndoMessage message={getUndoMessage()} onUndo={undoLastLog} />
-      {celebratedItem && (
-        <Celebration
-          // The key opens a new window for each item
-          key={celebratedItem.id}
-          item={celebratedItem}
-          totalPoints={getTotalPoints(items)}
-          onClose={() => celebrate(celebration.ids.slice(1), celebration.log)}
-        />
-      )}
+      {celebrationWindow}
     </>
   )
 }

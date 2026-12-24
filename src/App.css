@@ -51,6 +51,13 @@
   cursor: pointer;
 }
 
+/* Not ready yet, like "Log things" with nothing selected */
+.main-button:disabled {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
 /* The calmer choice next to a main button */
 .quiet-button {
   min-height: 58px;
@@ -62,6 +69,18 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Buttons that stay at the bottom of the screen */
+.bottom-buttons {
+  display: flex;
+  gap: 10px;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  width: calc(100% - 40px);
+  max-width: 440px;
+  transform: translateX(-50%);
 }
 
 /* Links at the top of a screen, such as Back and Edit */

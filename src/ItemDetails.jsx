@@ -112,7 +112,7 @@ export default function ItemDetails({
       )}
 
       {/* Finished items can't be logged, only brought back */}
-      <div className="details-buttons">
+      <div className="bottom-buttons details-buttons">
         {isActive ? (
           <>
             <button type="button" className="quiet-button" onClick={onFinish}>

@@ -6,6 +6,7 @@ import './Coco.css'
 
 const LOAF = 'M24 150C24 118 58 104 100 104S176 118 176 150C176 176 154 183 100 183S24 176 24 150Z'
 const NAP = 'M26 154C26 120 62 92 114 92C158 92 184 120 184 152C184 176 158 183 104 183S26 176 26 154Z'
+const SPARK = 'M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z'
 
 // Ears, face shape, stitches, cheeks and nose: the same in every pose
 function Head() {
@@ -52,6 +53,35 @@ function Eye({ x }) {
         <ellipse cy="1.5" rx="7.8" ry="9.6" fill="#3A2433" />
         <circle cx="3" cy="-3" r="2.8" fill="#EAF2F8" />
       </g>
+    </g>
+  )
+}
+
+// The head with laughing eyes and an open mouth
+function HappyHead() {
+  return (
+    <>
+      <Head />
+      <path
+        d="M-35 6Q-24-11-13 6M13 6Q24-11 35 6"
+        fill="none"
+        stroke="#2B1E27"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+      <path d="M-10 22Q0 25 10 22Q9 35 0 35Q-9 35-10 22Z" fill="#8E2C5A" />
+      <path d="M-6 31Q0 27 6 31Q3 35 0 35Q-3 35-6 31Z" fill="#F2B8CB" />
+    </>
+  )
+}
+
+function PawPads({ transform }) {
+  return (
+    <g transform={transform} fill="#F2B8CB">
+      <ellipse cy="2" rx="4.5" ry="3.8" />
+      <circle cx="-5.5" cy="-4" r="2" />
+      <circle cy="-6" r="2" />
+      <circle cx="5.5" cy="-4" r="2" />
     </g>
   )
 }
@@ -157,12 +187,7 @@ function Waving() {
           strokeLinecap="round"
         />
         <circle cx="39" cy="100" r="14" fill="#FFFAFC" />
-        <g transform="translate(38 101) rotate(-6) scale(1.2)" fill="#F2B8CB">
-          <ellipse cy="2" rx="4.5" ry="3.8" />
-          <circle cx="-5.5" cy="-4" r="2" />
-          <circle cy="-6" r="2" />
-          <circle cx="5.5" cy="-4" r="2" />
-        </g>
+        <PawPads transform="translate(38 101) rotate(-6) scale(1.2)" />
       </g>
       <path
         d="M58 124C60 134 66 142 75 147M66 181Q78 167 90 181M100 181Q112 167 124 181"
@@ -260,9 +285,46 @@ function Hugging({ icon }) {
   )
 }
 
-const POSES = { sit: Sitting, nap: Napping, hug: Hugging, hello: Waving }
+function Jumping() {
+  return (
+    <>
+      <g className="coco-jump">
+        <g transform="translate(0 -6)">
+          {/* Both arms in the air */}
+          <path
+            d="M58 136Q38 126 28 106M142 136Q162 126 172 106"
+            fill="none"
+            stroke="#FFFAFC"
+            strokeWidth="25"
+            strokeLinecap="round"
+          />
+          <LoafBody />
+          <HeartPatch transform="translate(149 146) rotate(14) scale(.85)" />
+          <PawPads transform="translate(27 106) rotate(-22) scale(1.15)" />
+          <PawPads transform="translate(173 106) rotate(22) scale(1.15)" />
+          <g transform="translate(100 82)">
+            <HappyHead />
+          </g>
+        </g>
+      </g>
+      {/* The ground stays where it is, so the jump shows */}
+      <path
+        d="M62 187Q100 196 138 187"
+        fill="none"
+        stroke="#DB6E97"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeDasharray="18 10"
+      />
+      <path transform="translate(22 52)" d={SPARK} fill="#E0A63A" />
+      <path transform="translate(179 46)" d={SPARK} fill="#5E9E6B" />
+    </>
+  )
+}
 
-// Coco on a lavender blob. pose is "sit", "nap", "hug" or "hello", and only "hug" needs an icon.
+const POSES = { sit: Sitting, nap: Napping, hug: Hugging, hello: Waving, joy: Jumping }
+
+// Coco on a lavender blob. pose is one of the POSES above, and only "hug" needs an icon.
 // aria-hidden makes screen readers skip the drawing.
 export default function Coco({ pose, icon }) {
   const Pose = POSES[pose]
@@ -280,16 +342,7 @@ export default function Coco({ pose, icon }) {
 export function PeekingHead() {
   return (
     <g transform="translate(100 40)">
-      <Head />
-      <path
-        d="M-35 6Q-24-11-13 6M13 6Q24-11 35 6"
-        fill="none"
-        stroke="#2B1E27"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      />
-      <path d="M-10 22Q0 25 10 22Q9 35 0 35Q-9 35-10 22Z" fill="#8E2C5A" />
-      <path d="M-6 31Q0 27 6 31Q3 35 0 35Q-3 35-6 31Z" fill="#F2B8CB" />
+      <HappyHead />
     </g>
   )
 }

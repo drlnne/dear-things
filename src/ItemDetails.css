@@ -158,18 +158,6 @@
   font-size: 0.875rem;
 }
 
-/* Stays at the bottom while the history scrolls behind it */
-.details-buttons {
-  display: flex;
-  gap: 10px;
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  width: calc(100% - 40px);
-  max-width: 440px;
-  transform: translateX(-50%);
-}
-
 /* 3 parts and 4 parts of the width. Alone, a button takes all of it. */
 .details-buttons .quiet-button {
   flex: 3;
