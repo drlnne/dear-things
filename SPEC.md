@@ -11,13 +11,15 @@ The MVP has to prove one thing: logging uses in one tap and watching each item�
 ## Key decisions
 
 - **Platform:** installable web app (PWA), mobile-first, built with React + Vite. Works from 360 px wide screens and offline.
+- Wide screens: every screen keeps its phone layout in a centered column, 480 px wide at most. Around it sits one shared frame, the same for every screen: page background #EADCE4 in light mode and #2C1F2B in dark mode. From 1100 px wide, the frame also shows “Dear Things”, the tagline and the stitched blobs. There are no separate tablet or desktop layouts in the MVP.
 - **Data:** stored on the device only, no account. Export and import a backup file.
 - **Languages:** English and French. Euros only.
 - **Dates:** day first in both languages, like 23/12/2026.
-- **Categories:** Beauty & fragrance, Clothes & accessories, Tech & gadgets.
+- **Categories:** Beauty & fragrance, Clothes & accessories, Tech & gadgets, Stationery.
 - **Consumables:** tracked like everything else, then marked Finished when empty.
 - **Pictures:** an emoji or a color tag per item, no photos.
 - **Treasure goal:** suggested by category, shown both as a target cost per use and a target number of uses. Editing one updates the other.
+- Long life goal: one goal per category for the Planet lens, shown as a small leaf. It is separate from the treasure goal and earns no points. The goals are our own approximate targets.
 - **Logging:** every +1 saves the date of the use. Items used regularly can have a usual rhythm: the app suggests the uses, and one tap adds them. Nothing is counted without that tap.
 - **Owned items:** can start with an estimated number of past uses.
 - Lenses: Mind, Money, People and Planet. Cost per use is one lens, not the headline.
@@ -33,17 +35,19 @@ Every item holds these fields.
 | Field | Type | Rules |
 | --- | --- | --- |
 | Name | Text | Required, 1 to 60 characters |
-| Category | One of the 3 categories | Required |
+| Category | One of the 4 categories | Required |
 | Tag | Emoji or color | Optional, default set by category |
 | Price | Euros, 2 decimals | Required, above 0, accepts “12,50” and “12.50” |
 | Purchase date | Date | Defaults to today, cannot be in the future |
 | Starting uses | Whole number | Estimated past uses, default 0 |
 | Logged uses | List of dates | One date per use, from a +1 tap or a confirmed rhythm |
 | Usual rhythm | Times per day, week or month | Optional, off by default. Whole number from 1 to 99 |
+| Feeling | One of 6 feelings | Optional. How I felt when I bought it |
+| First seen | One of 5 places | Optional. Where I first saw it |
 | Target cost per use | Euros | Suggested by category, editable |
 | Target uses | Whole number | Linked to target cost per use |
 | Status | Active or Finished | Default Active |
-| Finish date | Date | Saved when marked Finished, removed when reactivated |
+| Finish date | Date | Saved when I mark the item Finished, cleared if I reactivate it |
 
 ## Calculation rules
 
@@ -68,10 +72,11 @@ Starting values, to adjust after real use.
 | Beauty & fragrance | 0.50 € per use | A 35 € lipstick is Treasured after 70 uses |
 | Clothes & accessories | 2.00 € per wear | A 120 € coat is Treasured after 60 wears |
 | Tech & gadgets | 1.00 € per use | 200 € headphones are Treasured after 200 uses |
+| Stationery | 0.50 € per use | A 45 € fountain pen is Treasured after 90 uses |
 
 ## User stories
 
-Twenty-one stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
+Twenty-two stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, US11 comes after US21, and US22 comes last. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -110,13 +115,13 @@ Twenty-one stories, built in this order, except US16, which is built right after
 
 *As a user, I want a small celebration when an item becomes Treasured, so that using what I own feels rewarding.*
 
-- Given an item is 1 use away from its target, when I tap +1, then a celebration appears and the item becomes Treasured. The celebration headline reads “Treasured!”.
-- Given an item already has the badge, when I tap +1 again, then no new celebration appears.
-- Given I undo the use that reached the target, then the badge disappears.
-- Given I add an item whose starting uses already reach the target, then it shows the badge without a celebration.
-- Given I edit the price or the target so the item falls below its target, then the badge disappears.
+- Given an item is 1 use away from its target, when I tap +1, then a celebration appears and the item becomes Treasured. The celebration headline reads “Treasured!”
+- Given an item is already Treasured, when I tap +1 again, then no new celebration appears.
+- Given I undo the use that reached the target, then the item is no longer Treasured.
+- Given I add an item whose starting uses already reach the target, then it is Treasured without a celebration.
+- Given I edit the price or the target so the item falls below its target, then it is no longer Treasured.
 - Given the celebration appears, then it shows the item through three lenses: cost per use and price (Money), the feeling it was bought with (Mind), and days in use (Planet).
-- Given the item has no check-in answers, then the Mind tile shows a neutral line instead of an answer, such as “no check-in for this one”.
+- Given no feeling was noted for the item, then the Mind tile shows a neutral line instead, such as “no feeling noted for this one”.
 
 ### US5. See an item’s details
 
@@ -168,7 +173,7 @@ Twenty-one stories, built in this order, except US16, which is built right after
 *As a user, I want to earn points when I get real value from my things, so that using what I own feels like a game.*
 
 - Given an item reaches its treasure goal for the first time, then I earn 50 points.
-- Given I undo the use that reached the line, then those 50 points are removed.
+- Given I undo the use that reached the treasure goal, then those 50 points are removed.
 - Given I mark an item Finished, then I earn points by how long I owned it, from purchase date to finish date: under 1 month 10, 1 to 3 months 30, 3 to 6 months 60, 6 to 12 months 120, over a year 200.
 - Given I reactivate a Finished item, then its finish points are removed.
 - Given I finish an item I owned for over a year, then I unlock the “Long haul” badge, once.
@@ -181,8 +186,11 @@ Twenty-one stories, built in this order, except US16, which is built right after
 
 - Given I add an item, then I can pick one feeling: Calm, Happy, Excited, Stressed, Bored or Low.
 - Given I add an item, then I can pick where I first saw it: Friend, Social media, Ad, In a shop, or I was looking for it.
+- Given I picked an answer, when I tap it again, then it is removed.
 - Given I skip both, then the item still saves. The check-in is optional.
-- Given I open an item’s details, then I see the feeling and source I picked, and I can change them.
+- Given I open an item’s details, then I see the feeling and source I picked, and I can change them with Edit. If I picked neither, no check-in shows.
+- Given I picked a feeling, when the item becomes Treasured, then the celebration mentions it, like “bought on a happy day”.
+- Given I save a backup, then my answers are in it. Older backups without a check-in still restore.
 - Given any answer, then no text in the app judges or scolds it.
 
 ### US12. Understand why
@@ -192,6 +200,7 @@ Twenty-one stories, built in this order, except US16, which is built right after
 - Given I open “Why Dear Things”, then I see the four lenses, each with research findings and their sources.
 - Given Settings, then a link opens “Why Dear Things”, and Back returns to Settings.
 - Given I tap a source, then it opens in a new tab.
+- Given I read about the long life goals, then the page says they are our own approximate targets, how solid each one is, and links its sources.
 - Given I read the page, then it says clearly that the app is a supportive tool, not a treatment, and suggests a doctor or psychologist if shopping feels out of control.
 
 ### US13. Log today
@@ -319,6 +328,27 @@ Built right after US17.
 - Given I tap +1, then the card stays where it is. The new order shows the next time I open the list.
 - Given I open the app again, add a thing or restore a backup, then the filter is back on “All”.
 
+### US22. Grow a long life leaf
+
+*As a user, I want to see how far each thing is on its way to a long life, so that I feel good about keeping and using it.*
+
+| Category | Long life goal | What makes the leaf grow |
+| --- | --- | --- |
+| Clothes & accessories | 100 wears | Total uses ÷ 100 |
+| Tech & gadgets | 5 years kept | Full months since the purchase date ÷ 60 |
+| Beauty & fragrance | Use it up | Total uses ÷ 100, up to 90%, then full when Finished |
+| Stationery | Use it up, and refill if you can | Total uses ÷ 100, up to 90%, then full when Finished |
+
+- Given I open an item, then I see one small leaf and one line below the item’s facts, apart from the treasure goal.
+- Given clothes with 42 total uses, then the line reads “42 of 100 wears towards a long life”.
+- Given tech I bought 9 months ago, then the line reads “9 months of 5 years towards a long life”. From one year on, it counts full years, such as “2 of 5 years”.
+- Given beauty that is not Finished, then the line reads “Use it up for a long life”. For stationery it reads “Use it up, and refill if you can”.
+- Given clothes reach 100 wears or tech reaches 5 years, then the leaf is full and the line reads “A long life: 124 wears” or “A long life: 6 years”, with the item’s own number.
+- Given I mark beauty or stationery Finished, then the leaf is full and the line reads “A long life: all used up”.
+- Given I mark clothes or tech Finished before their goal, then the leaf keeps its size and the line only says what I gave it, such as “You gave it 40 wears” or “You kept it 2 years”.
+- Given any item, then the app never says a long life goal was missed, never says a purchase is “justified”, and shows no CO₂ figures.
+- Given the leaf becomes full, then there are no points and no celebration. Those belong to the treasure goal.
+
 ## Out of scope
 
 The MVP does not include these. They wait for v2 or later.
@@ -332,7 +362,9 @@ The MVP does not include these. They wait for v2 or later.
 - Statistics and charts
 - Currencies other than the euro
 - Sharing items with other people
+- Separate tablet or desktop layouts
 - Pattern insights from check-ins, such as which feelings lead to things I rarely use
+- Home decor, counted by time instead of uses
 
 ## Open questions
 

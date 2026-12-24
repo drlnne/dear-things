@@ -9,9 +9,9 @@ export default function GoalFields({ form, errors, onChange }) {
   const price = parsePrice(form.price)
 
   return (
-    <section className="goal">
+    <section className="form-card goal">
       <h2>{t('goal.title')}</h2>
-      <p className="goal-hint">
+      <p className="form-card-hint">
         {t(price ? `goal.hint.${form.goalEdited ? 'own' : form.category}` : 'goal.needsPrice')}
       </p>
       <div className="goal-fields">

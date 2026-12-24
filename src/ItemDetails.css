@@ -121,13 +121,14 @@
   line-height: 1.2;
 }
 
-/* Logged uses */
+/* Check-in and logged uses */
 .details h2 {
   padding: 0 0 8px 8px;
   font-size: 1.15rem;
 }
 
-.history {
+.history,
+.check-in {
   margin: 0;
   padding: 6px 20px;
   border-radius: 34px;
@@ -135,7 +136,8 @@
   list-style: none;
 }
 
-.history li {
+.history li,
+.check-in div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -144,18 +146,29 @@
   font-weight: 500;
 }
 
-.history li + li {
+.history li + li,
+.check-in div + div {
   border-top: 1px solid var(--color-line);
 }
 
 .history-number,
-.history-empty {
+.history-empty,
+.check-in dt {
   color: var(--color-text-muted);
 }
 
 .history-empty {
   padding-left: 8px;
   font-size: 0.875rem;
+}
+
+/* Stronger than ".details dl", which removes the space around it */
+.details .check-in {
+  margin-bottom: 20px;
+}
+
+.check-in dd {
+  text-align: right;
 }
 
 /* 3 parts and 4 parts of the width. Alone, a button takes all of it. */

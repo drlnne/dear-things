@@ -4,6 +4,7 @@ import { changeCategory, changePrice } from './goalRules.js'
 import { formatAmount, formatPrice, t } from './i18n/index.js'
 import { validateItem } from './validateItem.js'
 import CategoryField from './CategoryField.jsx'
+import CheckInFields from './CheckInFields.jsx'
 import Field from './Field.jsx'
 import GoalFields from './GoalFields.jsx'
 import Icon from './Icon.jsx'
@@ -19,6 +20,8 @@ export const EMPTY_FORM = {
   startingUses: '',
   rhythmTimes: '',
   rhythmPer: 'week',
+  feeling: null,
+  source: null,
   targetCost: null,
   targetCostText: '',
   targetUses: '',
@@ -35,6 +38,8 @@ function fillForm(item) {
     startingUses: String(item.startingUses),
     rhythmTimes: item.rhythm ? String(item.rhythm.times) : '',
     rhythmPer: item.rhythm?.per ?? 'week',
+    feeling: item.feeling ?? null,
+    source: item.source ?? null,
     targetCost: item.targetCost,
     targetCostText: formatPrice(item.targetCost),
     targetUses: String(item.targetUses),
@@ -84,6 +89,8 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
       startingUses: parseWholeNumber(form.startingUses) ?? 0,
       // An empty field means no rhythm
       rhythm: times ? { times, per: form.rhythmPer } : null,
+      feeling: form.feeling,
+      source: form.source,
       targetCost: form.targetCost,
       targetUses: parseWholeNumber(form.targetUses),
     })
@@ -169,6 +176,8 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
           onChangePer={(rhythmPer) => update({ rhythmPer })}
         />
       </div>
+
+      <CheckInFields form={form} onChange={update} />
 
       {form.category && <GoalFields form={form} errors={errors} onChange={update} />}
 

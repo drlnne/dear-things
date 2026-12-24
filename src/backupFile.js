@@ -1,4 +1,5 @@
 import { SUGGESTED_COST, getToday } from './calculations.js'
+import { FEELINGS, SOURCES, isAnswer } from './checkIn.js'
 import { MOST_TIMES, PERIOD_DAYS } from './rhythm.js'
 
 // The backup file: making it, locking it with a password, and checking it.
@@ -101,6 +102,8 @@ function isItem(item) {
     isAmount(item.targetCost) &&
     isCount(item.targetUses, 1) &&
     isRhythm(item.rhythm) &&
+    isAnswer(item.feeling, FEELINGS) &&
+    isAnswer(item.source, SOURCES) &&
     (item.status === 'active' || (item.status === 'finished' && isDate(item.finishedDate)))
   )
 }

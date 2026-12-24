@@ -57,11 +57,10 @@ export default function Celebration({ item, totalPoints, onClose }) {
             headline={t(`celebration.money.${unit}`, { price: formatPrice(getCostPerUse(item)) })}
             detail={t('celebration.money.from', { price: formatPrice(item.price) })}
           />
-          {/* The check-in answers arrive with US11 */}
           <Lens
             name="mind"
             headline={t('celebration.mind.loved')}
-            detail={t('celebration.mind.noCheckIn')}
+            detail={t(`celebration.mind.${item.feeling ?? 'noFeeling'}`)}
           />
           <Lens
             name="planet"

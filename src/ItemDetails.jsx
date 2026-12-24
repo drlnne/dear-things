@@ -32,6 +32,25 @@ function Fact({ label, value }) {
   )
 }
 
+// The answers of the little check-in. Nothing shows when both were skipped.
+function CheckIn({ item }) {
+  const answered = ['feeling', 'source'].filter((name) => item[name])
+  if (answered.length === 0) return null
+  return (
+    <section>
+      <h2>{t('details.checkIn')}</h2>
+      <dl className="check-in">
+        {answered.map((name) => (
+          <div key={name}>
+            <dt>{t(`details.checkIn.${name}`)}</dt>
+            <dd>{t(`checkIn.${name}.${item[name]}`)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
 export default function ItemDetails({
   item,
   backLabel,
@@ -94,6 +113,8 @@ export default function ItemDetails({
         />
         <Fact label={t(`details.last.${unit}`)} value={getLastUsedText(item)} />
       </dl>
+
+      <CheckIn item={item} />
 
       <h2>{t(`details.history.${unit}`)}</h2>
       {history.length === 0 ? (
