@@ -7,3 +7,7 @@ dist
 # Logs and personal settings
 *.log
 *.local
+
+# My working notes: they stay on this computer
+SPEC.md
+CLAUDE.md
