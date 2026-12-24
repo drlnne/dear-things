@@ -71,7 +71,7 @@ Starting values, to adjust after real use.
 
 ## User stories
 
-Nineteen stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
+Twenty stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -290,6 +290,17 @@ Built right after US17.
 - Given an estimate, then the app asks “Is this adding to my life?”. It never tells me to buy or not to buy, however long it takes. Coco sits next to the question.
 - Given I tap “I bought it”, then the “Add an item” form opens with the price, category, goal and rhythm filled in.
 - Given I leave without tapping it, then nothing is saved, and my items and points stay the same.
+
+### US20. Install the app
+
+*As a user, I want Dear Things on my home screen, so that logging a use is one tap away, even without internet.*
+
+- Given I open the link on my phone, when I choose “Add to Home Screen”, then Dear Things appears with its own icon and name.
+- Given I open it from its icon, then it fills the screen without the browser’s address bar, and no button is hidden behind the phone’s own bars.
+- Given I opened the app once with internet, when I open it again without internet, then it works as usual, with its own fonts, and I can log uses.
+- Given a new version is published, when I open the app with internet, then it gets the new version in the background and shows it the next time I open it, and my items stay as they were.
+- Given Settings in the browser, then a short text explains how to install the app. It does not show in the installed app.
+- Given I already have items in the browser, then that text tells me to save a backup first, because the installed app may start empty.
 
 ## Out of scope
 

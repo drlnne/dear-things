@@ -3,6 +3,13 @@
 :root {
   --font-body: 'Figtree', sans-serif;
   --font-heading: 'Fraunces', serif;
+
+  /* The space the phone's own bars take, such as the line at the bottom of an iPhone.
+     It is 0 when there is none. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* How far floating buttons stay from the bottom */
+  --bottom-gap: max(20px, var(--safe-bottom));
 }
 
 /* Count padding and borders inside an element's width, so sizes are predictable */
@@ -12,6 +19,7 @@
 
 body {
   margin: 0;
+  padding: var(--safe-top) 0 var(--safe-bottom);
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);

@@ -27,7 +27,7 @@
   max-width: 480px;
   min-height: 100%;
   margin: 0 auto;
-  padding: 36px 20px 28px;
+  padding: calc(36px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
   text-align: center;
 }
 

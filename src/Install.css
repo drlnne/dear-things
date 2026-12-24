@@ -1,0 +1,39 @@
+.install {
+  margin-top: 36px;
+}
+
+.install h2 {
+  padding-left: 4px;
+  font-size: 1.15rem;
+}
+
+.install > p {
+  margin: 10px 0 0;
+  padding: 0 4px;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.install dl {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 18px 22px;
+  border-radius: 36px;
+  background: var(--color-surface);
+  line-height: 1.45;
+}
+
+.install dt {
+  font-weight: 600;
+}
+
+.install dd {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+}
+
+.install > .install-backup {
+  color: var(--color-text);
+  font-weight: 500;
+}

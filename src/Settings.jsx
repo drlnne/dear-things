@@ -2,6 +2,7 @@ import { LANGUAGES, t } from './i18n/index.js'
 import Backup from './Backup.jsx'
 import Choices from './Choices.jsx'
 import Icon from './Icon.jsx'
+import Install from './Install.jsx'
 import './Settings.css'
 
 export default function Settings({
@@ -37,6 +38,8 @@ export default function Settings({
       </fieldset>
 
       <Backup items={items} onRestore={onRestore} />
+
+      <Install hasItems={items.length > 0} />
 
       <button type="button" className="settings-why" onClick={onOpenWhy}>
         <span>

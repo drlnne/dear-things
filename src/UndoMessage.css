@@ -1,7 +1,7 @@
 /* Sits just above the bottom bar */
 .undo-area {
   position: fixed;
-  bottom: 98px;
+  bottom: calc(var(--bottom-gap) + 78px);
   left: 50%;
   width: calc(100% - 40px);
   max-width: 440px;

@@ -152,6 +152,14 @@
   "badge.longHaul": "Au long cours",
   "badge.longHaul.text": "Un objet terminé après plus d’un an",
 
+  "install.title": "Sur ton écran d’accueil",
+  "install.text": "Dear Things s’ouvre alors avec sa propre icône, et marche sans internet.",
+  "install.iphone": "Sur iPhone",
+  "install.iphoneSteps": "Dans Safari, ouvre le menu Partager, puis choisis « Sur l’écran d’accueil ».",
+  "install.android": "Sur Android",
+  "install.androidSteps": "Dans Chrome, ouvre le menu ⋮, puis choisis « Ajouter à l’écran d’accueil ».",
+  "install.backupFirst": "Tu as déjà des objets ici, et l’app installée peut démarrer vide. Enregistre d’abord une sauvegarde, puis restaure-la là-bas.",
+
   "why.title": "Pourquoi Dear Things",
   "why.subtitle": "Les études derrière l’appli",
   "why.heading": "Posséder moins, aimer ce que tu as",

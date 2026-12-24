@@ -2,16 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover lets the background reach the edges of the phone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Dear Things</title>
 
-    <!-- Fonts: Fraunces (with its SOFT setting) and Figtree -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Fraunces:opsz,wght,SOFT@9..144,600,100&display=swap"
-    />
+    <!-- What a phone needs to install the app: its name, its icons and its colors -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Dear Things" />
+    <meta name="theme-color" content="#F3E8EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1F1420" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
     <!-- React puts the whole app inside this div -->

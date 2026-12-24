@@ -152,6 +152,14 @@
   "badge.longHaul": "Long haul",
   "badge.longHaul.text": "Finished something after over a year",
 
+  "install.title": "Keep it on your home screen",
+  "install.text": "Dear Things then opens from its own icon, and works without internet.",
+  "install.iphone": "On iPhone",
+  "install.iphoneSteps": "In Safari, open the Share menu, then choose “Add to Home Screen”.",
+  "install.android": "On Android",
+  "install.androidSteps": "In Chrome, open the ⋮ menu, then choose “Add to Home screen”.",
+  "install.backupFirst": "You already have things here, and the installed app may start empty. Save a backup first, then restore it there.",
+
   "why.title": "Why Dear Things",
   "why.subtitle": "The research behind the app",
   "why.heading": "Owning less, loving what you own",

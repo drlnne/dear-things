@@ -1,6 +1,6 @@
 /* Shared by every screen: phone width, centered on bigger screens */
 .screen {
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
   max-width: 480px;
   margin: 0 auto;
   padding: 28px 20px;
@@ -76,7 +76,7 @@
   display: flex;
   gap: 10px;
   position: fixed;
-  bottom: 20px;
+  bottom: var(--bottom-gap);
   left: 50%;
   width: calc(100% - 40px);
   max-width: 440px;

@@ -1,7 +1,7 @@
 /* Stays at the bottom while the list scrolls behind it */
 .bottom-bar {
   position: fixed;
-  bottom: 20px;
+  bottom: var(--bottom-gap);
   left: 50%;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
