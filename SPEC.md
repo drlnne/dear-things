@@ -57,6 +57,7 @@ Every item holds these fields.
 - **Points** = 50 for each Treasured item + the finish points of each Finished item. They are worked out from the items each time, so deleting an item removes its points.
 - **Finish points**: a limit belongs to the higher step. Exactly 3 months earns 60, and exactly one year counts as “over a year”.
 - **Suggested uses** = the usual rhythm × the full days since it was last counted, minus the uses logged by hand in that time, rounded down. Today is not counted yet, a month is 30 days, and what is left over carries on to the next time.
+- **Estimated time to Treasured** = target uses ÷ how often I would use it, rounded up. It shows in days under 2 weeks, in weeks under 2 months, in months under 2 years, then in years. A month is 30 days.
 
 ## Suggested treasure goals
 
@@ -70,7 +71,7 @@ Starting values, to adjust after real use.
 
 ## User stories
 
-Eighteen stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
+Nineteen stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -277,13 +278,25 @@ Built right after US17.
 - Given I turn the rhythm off or finish the item, then the app stops suggesting uses for it.
 - Given I save a backup, then the rhythms are in it. Older backups without rhythms still restore.
 
+### US19. Estimate before buying
+
+*As a user, I want to see how much I would need to use something before I buy it, so that I can choose with a clearer mind.*
+
+- Given the “Add an item” form, then a link opens the estimate, for something I have not bought yet.
+- Given I enter a price and pick a category, then I see how many uses would make it Treasured. It starts from the category’s suggested target cost per use, and I can edit it.
+- Given I also enter how often I would use it, then I see about how long that would take. A 120 € coat worn 2 times per week needs 60 wears, about 7 months.
+- Given I leave out how often, then I see only the number of uses.
+- Given the price is empty, 0 or negative, then no estimate shows, and a message says what is missing.
+- Given an estimate, then the app asks “Is this adding to my life?”. It never tells me to buy or not to buy, however long it takes.
+- Given I tap “I bought it”, then the “Add an item” form opens with the price, category, goal and rhythm filled in.
+- Given I leave without tapping it, then nothing is saved, and my items and points stay the same.
+
 ## Out of scope
 
 The MVP does not include these. They wait for v2 or later.
 
 - Wishlist, treat menu, cooling-off timer and spending points
 - Joy score and badges other than “Long haul”
-- Pre-purchase reality check
 - Accounts, sign-in and sync between devices
 - Real photos
 - Notifications and reminders
