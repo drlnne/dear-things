@@ -10,16 +10,18 @@
     <path d="M44 162C42 132 66 104 100 104S158 132 156 162C155 180 138 184 100 184S45 180 44 162Z" />
   </g>
   <ellipse cx="108" cy="84" rx="58" ry="44" fill="#E6D6DF" clip-path="url(#coco-hello-sitclip)" />
-  <path d="M64 148C50 140 41 122 40 102" fill="none" stroke="#FFFAFC" stroke-width="23" stroke-linecap="round" />
-  <circle cx="39" cy="100" r="14" fill="#FFFAFC" />
-  <path d="M58 124C60 134 66 142 75 147M66 181Q78 167 90 181M100 181Q112 167 124 181" fill="none" stroke="#CDB6C4" stroke-width="3" stroke-linecap="round" />
-  <g class="paw-pads" transform="translate(38 101) rotate(-6) scale(1.2)" fill="#F2B8CB">
-    <ellipse cy="2" rx="4.5" ry="3.8" />
-    <circle cx="-5.5" cy="-4" r="2" />
-    <circle cy="-6" r="2" />
-    <circle cx="5.5" cy="-4" r="2" />
+  <g class="arm" transform="translate(57 132)">
+    <path d="M3 16.7C-10.6 13.7-22.8 6.1-28.1-10.6C-30.4-18.2-31.2-24.3-31.2-31.2C-31.2-39.5-25.8-44.8-18.6-44.8S-6.1-39.5-6.1-31.9C-6.1-27.4-7.6-23.6-7.6-19.8C-7.6-11.4 0-7.6 9.1-5.3Z" fill="#FFFAFC" />
+    <path d="M3-9.9C7.6-7.6 10.6-3 10.6 3.8" fill="none" stroke="#CDB6C4" stroke-width="3" stroke-linecap="round" />
+    <g class="paw-pads" transform="translate(-18.6 -30.4) rotate(-4) scale(.95)" fill="#F2B8CB">
+      <ellipse cy="2" rx="4.5" ry="3.8" />
+      <circle cx="-5.5" cy="-4" r="2" />
+      <circle cy="-6" r="2" />
+      <circle cx="5.5" cy="-4" r="2" />
+    </g>
   </g>
-  <path d="M18 96Q18 86 24 79M10 94Q10 80 18 71" fill="none" stroke="#DB6E97" stroke-width="3" stroke-linecap="round" />
+  <path d="M66 181Q78 167 90 181M100 181Q112 167 124 181" fill="none" stroke="#CDB6C4" stroke-width="3" stroke-linecap="round" />
+  <path d="M20 88Q20 78 26 71M12 86Q12 72 20 63" fill="none" stroke="#DB6E97" stroke-width="3" stroke-linecap="round" />
   <g class="heart-patch" transform="translate(132 146) rotate(12) scale(.8)">
     <path d="M0 20C-24 6-21-14-9-14C-3-14 0-9 0-6C0-9 3-14 9-14C21-14 24 6 0 20Z" fill="#F2B8CB" stroke="#8E2C5A" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" />
   </g>

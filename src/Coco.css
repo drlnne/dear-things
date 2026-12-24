@@ -36,11 +36,10 @@
     animation: coco-zz 2s ease-in-out infinite alternate;
   }
 
-  /* The bottom right corner of the arm is the shoulder */
+  /* The arm is drawn with its shoulder at 0,0, so it swings around that point */
   .coco-wave {
     animation: coco-wave 4s ease-in-out infinite;
-    transform-box: fill-box;
-    transform-origin: 100% 100%;
+    transform-origin: 0 0;
   }
 
   /* Three jumps, then Coco stands still */

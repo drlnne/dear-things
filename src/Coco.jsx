@@ -158,6 +158,9 @@ function Sitting() {
   )
 }
 
+// The raised arm. It leaves the shoulder at 0,0, bends softly at the elbow and goes up to the paw.
+const ARM = 'M3 16.7C-10.6 13.7-22.8 6.1-28.1-10.6C-30.4-18.2-31.2-24.3-31.2-31.2C-31.2-39.5-25.8-44.8-18.6-44.8S-6.1-39.5-6.1-31.9C-6.1-27.4-7.6-23.6-7.6-19.8C-7.6-11.4 0-7.6 9.1-5.3Z'
+
 const HELLO =
   'M44 162C42 132 66 104 100 104S158 132 156 162C155 180 138 184 100 184S45 180 44 162Z'
 
@@ -177,27 +180,29 @@ function Waving() {
       </clipPath>
       <path d={HELLO} fill="#FFFAFC" />
       <ellipse cx="108" cy="84" rx="58" ry="44" fill="#E6D6DF" clipPath="url(#coco-hello)" />
-      {/* The waving arm. It ends at the shoulder, which is the point it swings around. */}
-      <g className="coco-wave">
-        <path
-          d="M64 148C50 140 41 122 40 102"
-          fill="none"
-          stroke="#FFFAFC"
-          strokeWidth="23"
-          strokeLinecap="round"
-        />
-        <circle cx="39" cy="100" r="14" fill="#FFFAFC" />
-        <PawPads transform="translate(38 101) rotate(-6) scale(1.2)" />
+      {/* The waving arm. The outer group puts it on the shoulder, the inner one swings around it. */}
+      <g transform="translate(57 132)">
+        <g className="coco-wave">
+          <path d={ARM} fill="#FFFAFC" />
+          <path
+            d="M3-9.9C7.6-7.6 10.6-3 10.6 3.8"
+            fill="none"
+            stroke="#CDB6C4"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <PawPads transform="translate(-18.6 -30.4) rotate(-4) scale(.95)" />
+        </g>
       </g>
       <path
-        d="M58 124C60 134 66 142 75 147M66 181Q78 167 90 181M100 181Q112 167 124 181"
+        d="M66 181Q78 167 90 181M100 181Q112 167 124 181"
         fill="none"
         stroke="#CDB6C4"
         strokeWidth="3"
         strokeLinecap="round"
       />
       <path
-        d="M18 96Q18 86 24 79M10 94Q10 80 18 71"
+        d="M20 88Q20 78 26 71M12 86Q12 72 20 63"
         fill="none"
         stroke="#DB6E97"
         strokeWidth="3"
