@@ -4,10 +4,10 @@ import Choices from './Choices.jsx'
 import './RhythmField.css'
 
 // "About 3 times per week". Leaving the number empty means no rhythm.
-export default function RhythmField({ times, per, error, onChangeTimes, onChangePer }) {
+export default function RhythmField({ label, times, per, error, onChangeTimes, onChangePer }) {
   return (
     <fieldset className="rhythm">
-      <legend className="field-label">{t('rhythm.label')}</legend>
+      <legend className="field-label">{label}</legend>
       <div className="rhythm-times">
         <span>{t('rhythm.about')}</span>
         <input

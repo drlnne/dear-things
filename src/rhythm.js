@@ -65,3 +65,13 @@ export function changeRhythm(rhythm, choice) {
   // The days that aren't counted yet will follow the new rhythm
   return { ...choice, since: rhythm.since, carry: 0 }
 }
+
+// About how long it takes to reach a number of uses: { count, unit }, such as 7 months.
+// Whole days first, then rounded to the nearest week, month or year.
+export function getEstimatedTime(uses, { times, per }) {
+  const days = Math.ceil((uses * PERIOD_DAYS[per]) / times)
+  if (days < 14) return { count: days, unit: 'day' }
+  if (days < 60) return { count: Math.round(days / 7), unit: 'week' }
+  if (days < 720) return { count: Math.round(days / 30), unit: 'month' }
+  return { count: Math.round(days / 365), unit: 'year' }
+}

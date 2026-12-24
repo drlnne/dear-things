@@ -18,6 +18,7 @@ import { changeLanguage, getLanguage, t, tCount } from './i18n/index.js'
 import { loadItems, loadWelcomed, saveItems, saveWelcomed } from './storage.js'
 import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
+import Estimate from './Estimate.jsx'
 import FinishedReward from './FinishedReward.jsx'
 import ItemDetails from './ItemDetails.jsx'
 import ItemForm from './ItemForm.jsx'
@@ -50,7 +51,7 @@ export default function App() {
   const [welcomed, setWelcomed] = useState(() => loadWelcomed() || items.length > 0)
   // What is showing: { screen, itemId, askDelete, step, from }
   // screen is 'welcome', 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings',
-  // 'shelf', 'why', 'today' or 'summary'.
+  // 'shelf', 'why', 'today', 'summary' or 'estimate'.
   // askDelete is true while the delete question is open on top of 'edit'.
   // step is the number of the welcome screen, from 1 to 3.
   // from is the view underneath, the one Back returns to.
@@ -66,6 +67,9 @@ export default function App() {
   // What "Log today" just logged, while its two screens are open, or null: { before }
   // before holds the logged items as they were, so Edit can replace the log
   const [todayLog, setTodayLog] = useState(null)
+  // What was typed on the add form when the estimate opened, or null.
+  // It fills the form again on the way back.
+  const [draft, setDraft] = useState(null)
   const [, setToday] = useState(getToday)
 
   // Phones keep the app open in the background for days. Coming back on a new day
@@ -97,6 +101,7 @@ export default function App() {
     setLastLog(null)
     setCelebration(null)
     if (!['today', 'summary'].includes(newView.screen)) setTodayLog(null)
+    if (!['add', 'estimate'].includes(newView.screen)) setDraft(null)
     setView(newView)
   }
 
@@ -338,7 +343,31 @@ export default function App() {
   }
 
   if (view.screen === 'add') {
-    return <ItemForm onSave={addItem} onCancel={goBack} />
+    return (
+      <ItemForm
+        draft={draft}
+        onSave={addItem}
+        onCancel={goBack}
+        onEstimate={(form) => {
+          open({ screen: 'estimate', from: view })
+          setDraft(form)
+        }}
+      />
+    )
+  }
+
+  if (view.screen === 'estimate') {
+    return (
+      <Estimate
+        draft={draft}
+        onBack={goBack}
+        onBought={(form) => {
+          // Back to the add form, now filled in with the estimate
+          goBack()
+          setDraft(form)
+        }}
+      />
+    )
   }
 
   if (view.screen === 'today') {

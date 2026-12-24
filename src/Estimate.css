@@ -1,0 +1,64 @@
+.estimate h1 {
+  margin-top: 4px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+/* The answer. It looks the same for 10 days and for 10 years. */
+.estimate-answer {
+  padding: 20px 22px;
+  border-radius: 40px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.estimate-answer p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  text-wrap: balance; /* no single word alone on the last line */
+}
+
+.estimate-answer .estimate-uses {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1.2;
+}
+
+.estimate-answer .estimate-time {
+  margin-top: 8px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Coco on the left, the question on the right */
+.estimate-question {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 8px;
+}
+
+.estimate-question .coco {
+  width: 104px;
+  height: 98px;
+  margin: 0;
+}
+
+.estimate-question .coco svg {
+  width: 92px;
+  height: 92px;
+}
+
+.estimate-question p {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1.25;
+}

@@ -1,24 +1,18 @@
 import { useRef, useState } from 'react'
-import {
-  SUGGESTED_COST,
-  getTargetCost,
-  getTargetUses,
-  getToday,
-  parsePrice,
-  parseWholeNumber,
-} from './calculations.js'
+import { SUGGESTED_COST, getToday, parsePrice, parseWholeNumber } from './calculations.js'
+import { changeCategory, changePrice } from './goalRules.js'
 import { formatAmount, formatPrice, t } from './i18n/index.js'
 import { validateItem } from './validateItem.js'
+import CategoryField from './CategoryField.jsx'
 import Field from './Field.jsx'
+import GoalFields from './GoalFields.jsx'
 import Icon from './Icon.jsx'
 import RhythmField from './RhythmField.jsx'
 import './ItemForm.css'
 
-const CATEGORIES = ['clothes', 'beauty', 'tech']
-
 // What the form starts with. Fields hold text, exactly as typed.
 // targetCost is the exact number behind targetCostText: €33.33 is really 33.3333...
-const EMPTY_FORM = {
+export const EMPTY_FORM = {
   name: '',
   category: null,
   price: '',
@@ -49,10 +43,11 @@ function fillForm(item) {
   }
 }
 
-// The form for adding an item, or for editing one when it receives an item
-export default function ItemForm({ item, onSave, onCancel, onDelete }) {
+// The form for adding an item, or for editing one when it receives an item.
+// draft is what a new item already has, after a visit to the estimate screen.
+export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEstimate }) {
   const [form, setForm] = useState(() =>
-    item ? fillForm(item) : { ...EMPTY_FORM, purchaseDate: getToday() },
+    item ? fillForm(item) : { ...EMPTY_FORM, purchaseDate: getToday(), ...draft },
   )
   const [triedToSave, setTriedToSave] = useState(false)
   const formElement = useRef(null)
@@ -63,57 +58,6 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
 
   function update(changes) {
     setForm({ ...form, ...changes })
-  }
-
-  // Target uses for a price and a target cost, as text for the field
-  function usesText(newPrice, newCost) {
-    return newPrice && newCost ? String(getTargetUses(newPrice, newCost)) : ''
-  }
-
-  // Editing the price keeps the target cost and recalculates the target uses
-  function changePrice(text) {
-    update({ price: text, targetUses: usesText(parsePrice(text), form.targetCost) })
-  }
-
-  // Picking a category suggests a goal, unless the goal was already edited by hand
-  function changeCategory(category) {
-    if (form.goalEdited) {
-      update({ category })
-      return
-    }
-    const targetCost = SUGGESTED_COST[category]
-    update({
-      category,
-      targetCost,
-      targetCostText: formatPrice(targetCost),
-      targetUses: usesText(price, targetCost),
-    })
-  }
-
-  function changeTargetCost(text) {
-    const targetCost = parsePrice(text)
-    update({
-      targetCostText: text,
-      targetCost,
-      targetUses: targetCost ? usesText(price, targetCost) : form.targetUses,
-      goalEdited: true,
-    })
-  }
-
-  function changeTargetUses(text) {
-    const uses = parseWholeNumber(text)
-    // While the field is empty or 0, keep the last target cost
-    if (!uses) {
-      update({ targetUses: text, goalEdited: true })
-      return
-    }
-    const targetCost = getTargetCost(price, uses)
-    update({
-      targetUses: text,
-      targetCost,
-      targetCostText: formatPrice(targetCost),
-      goalEdited: true,
-    })
   }
 
   function handleSubmit(event) {
@@ -154,6 +98,13 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
         <h1>{t(item ? 'form.titleEdit' : 'form.title')}</h1>
       </header>
 
+      {!item && (
+        <button type="button" className="estimate-link" onClick={() => onEstimate(form)}>
+          {t('estimate.open')}
+          <Icon name="next" size={18} />
+        </button>
+      )}
+
       <div data-field="name">
         <Field
           id="name"
@@ -165,25 +116,11 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
         />
       </div>
 
-      <fieldset className="categories" data-field="category">
-        <legend className="field-label">{t('form.category')}</legend>
-        <div className="category-choices">
-          {CATEGORIES.map((category) => (
-            <label key={category} className={`category category-${category}`}>
-              <input
-                type="radio"
-                name="category"
-                className="visually-hidden"
-                checked={form.category === category}
-                onChange={() => changeCategory(category)}
-              />
-              <Icon name={category} />
-              {t(`category.${category}`)}
-            </label>
-          ))}
-        </div>
-        {errors.category && <p className="field-error">{t(errors.category)}</p>}
-      </fieldset>
+      <CategoryField
+        value={form.category}
+        error={errors.category}
+        onChange={(category) => update(changeCategory(form, category))}
+      />
 
       <div className="two-columns">
         <div data-field="price">
@@ -193,7 +130,7 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
             error={errors.price}
             value={form.price}
             inputMode="decimal"
-            onChange={(event) => changePrice(event.target.value)}
+            onChange={(event) => update(changePrice(form, event.target.value))}
             // When you leave the field, 12,5 is tidied up to 12.50
             onBlur={() => price && update({ price: formatAmount(price) })}
           />
@@ -224,6 +161,7 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
 
       <div data-field="rhythm">
         <RhythmField
+          label={t('rhythm.label')}
           times={form.rhythmTimes}
           per={form.rhythmPer}
           error={errors.rhythm}
@@ -232,43 +170,7 @@ export default function ItemForm({ item, onSave, onCancel, onDelete }) {
         />
       </div>
 
-      {form.category && (
-        <section className="goal">
-          <h2>{t('goal.title')}</h2>
-          <p className="goal-hint">
-            {t(price ? `goal.hint.${form.goalEdited ? 'own' : form.category}` : 'goal.needsPrice')}
-          </p>
-          <div className="goal-fields">
-            <div data-field="targetCost">
-              <Field
-                id="targetCost"
-                label={t('goal.cost')}
-                error={errors.targetCost}
-                value={form.targetCostText}
-                inputMode="decimal"
-                onChange={(event) => changeTargetCost(event.target.value)}
-                onBlur={() =>
-                  form.targetCost && update({ targetCostText: formatPrice(form.targetCost) })
-                }
-              />
-            </div>
-            <span className="goal-swap">
-              <Icon name="swap" size={20} />
-            </span>
-            <div data-field="targetUses">
-              <Field
-                id="targetUses"
-                label={t('goal.uses')}
-                error={errors.targetUses}
-                value={form.targetUses}
-                inputMode="numeric"
-                disabled={!price}
-                onChange={(event) => changeTargetUses(event.target.value)}
-              />
-            </div>
-          </div>
-        </section>
-      )}
+      {form.category && <GoalFields form={form} errors={errors} onChange={update} />}
 
       <button type="submit" className="main-button">
         {t('form.save')}

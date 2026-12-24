@@ -57,7 +57,7 @@ Every item holds these fields.
 - **Points** = 50 for each Treasured item + the finish points of each Finished item. They are worked out from the items each time, so deleting an item removes its points.
 - **Finish points**: a limit belongs to the higher step. Exactly 3 months earns 60, and exactly one year counts as “over a year”.
 - **Suggested uses** = the usual rhythm × the full days since it was last counted, minus the uses logged by hand in that time, rounded down. Today is not counted yet, a month is 30 days, and what is left over carries on to the next time.
-- **Estimated time to Treasured** = target uses ÷ how often I would use it, rounded up. It shows in days under 2 weeks, in weeks under 2 months, in months under 2 years, then in years. A month is 30 days.
+- **Estimated time to Treasured** = target uses ÷ how often I would use it, in whole days. It shows in days under 2 weeks, then to the nearest week under 2 months, the nearest month under 2 years, and the nearest year after that. A month is 30 days.
 
 ## Suggested treasure goals
 
@@ -240,7 +240,7 @@ Coco is the app’s mascot, a white plush cat. The drawings are in `design/masco
 - Given my list has no active items, then Coco sits above “Your list is ready”.
 - Given the “Treasured!” celebration appears, then Coco peeks over the rosette, and the rosette still shows the item’s category icon.
 - Given I have no Finished items, then Coco naps above “Nothing finished yet”.
-- Given I have items in a list, then Coco does not appear on that screen. Coco never appears in forms or next to +1.
+- Given I have items in a list, then Coco does not appear on that screen. Coco never appears in forms or next to +1, except next to the question on the estimate (US19).
 - Given light or dark mode, then Coco stands out from the background and never sits on a white card.
 - Given Coco’s eyes are open, then they blink every few seconds. If my phone is set to reduce motion, they stay open.
 - Given Coco naps, then Coco breathes slowly and gently. If my phone is set to reduce motion, Coco lies still.
@@ -287,7 +287,7 @@ Built right after US17.
 - Given I also enter how often I would use it, then I see about how long that would take. A 120 € coat worn 2 times per week needs 60 wears, about 7 months.
 - Given I leave out how often, then I see only the number of uses.
 - Given the price is empty, 0 or negative, then no estimate shows, and a message says what is missing.
-- Given an estimate, then the app asks “Is this adding to my life?”. It never tells me to buy or not to buy, however long it takes.
+- Given an estimate, then the app asks “Is this adding to my life?”. It never tells me to buy or not to buy, however long it takes. Coco sits next to the question.
 - Given I tap “I bought it”, then the “Add an item” form opens with the price, category, goal and rhythm filled in.
 - Given I leave without tapping it, then nothing is saved, and my items and points stay the same.
 
