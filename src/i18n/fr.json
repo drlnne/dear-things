@@ -4,6 +4,14 @@
   "list.title": "Mes objets",
   "list.add": "Ajouter un objet",
 
+  "filter.label": "Afficher",
+  "filter.all": "Tout",
+  "sort.label": "Trier par",
+  "sort.newest": "Plus récents d’abord",
+  "sort.recent": "Utilisés récemment",
+  "sort.waiting": "Ils t’attendent",
+  "sort.closest": "Bientôt Trésor",
+
   "empty.title": "Ta liste est prête",
   "empty.text": "Ajoute un objet que tu as et vois combien il te sert.",
   "empty.addFirst": "Ajouter mon premier objet",

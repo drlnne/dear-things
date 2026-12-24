@@ -1,7 +1,6 @@
 import { t } from './i18n/index.js'
+import { CATEGORIES } from './sorting.js'
 import Icon from './Icon.jsx'
-
-const CATEGORIES = ['clothes', 'beauty', 'tech']
 
 // The three category blobs, where you pick one
 export default function CategoryField({ value, error, onChange }) {

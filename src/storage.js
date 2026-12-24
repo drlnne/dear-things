@@ -4,6 +4,7 @@
 const ITEMS_KEY = 'dear-things:items'
 const LANGUAGE_KEY = 'dear-things:language'
 const WELCOMED_KEY = 'dear-things:welcomed'
+const SORT_KEY = 'dear-things:sort'
 
 export function loadItems() {
   const saved = localStorage.getItem(ITEMS_KEY)
@@ -31,4 +32,13 @@ export function loadWelcomed() {
 
 export function saveWelcomed() {
   localStorage.setItem(WELCOMED_KEY, 'yes')
+}
+
+// The order of "My things", or null if none was chosen yet
+export function loadSort() {
+  return localStorage.getItem(SORT_KEY)
+}
+
+export function saveSort(sort) {
+  localStorage.setItem(SORT_KEY, sort)
 }

@@ -1,6 +1,7 @@
 import { getTotalPoints } from './calculations.js'
 import { getSuggestions } from './rhythm.js'
 import { t, tCount } from './i18n/index.js'
+import ActiveItems from './ActiveItems.jsx'
 import BottomBar from './BottomBar.jsx'
 import Coco from './Coco.jsx'
 import Icon from './Icon.jsx'
@@ -14,6 +15,11 @@ import './ItemList.css'
 export default function ItemList({
   items,
   screen,
+  today,
+  category,
+  sort,
+  onChangeCategory,
+  onChangeSort,
   onNavigate,
   onOpen,
   onOpenSettings,
@@ -55,7 +61,21 @@ export default function ItemList({
           <SuggestionCard suggestions={suggestions} onAdd={onAddSuggestions} />
         )}
 
-        {visibleItems.length > 0 && (
+        {visibleItems.length > 0 && !showFinished && (
+          // The key starts a fresh list on a new day, so its order is up to date
+          <ActiveItems
+            key={today}
+            items={visibleItems}
+            category={category}
+            sort={sort}
+            onChangeCategory={onChangeCategory}
+            onChangeSort={onChangeSort}
+            onOpen={onOpen}
+            onLog={onLog}
+          />
+        )}
+
+        {visibleItems.length > 0 && showFinished && (
           <ul>
             {visibleItems.map((item) => (
               <ItemCard key={item.id} item={item} onOpen={onOpen} onLog={onLog} />

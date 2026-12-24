@@ -31,6 +31,7 @@ const shapes = {
   back: <path d="m15 5-7 7 7 7" />,
   next: <path d="m9 5 7 7-7 7" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  sort: <path d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5" />,
   lock: (
     <>
       <rect x="5" y="11" width="14" height="9" rx="3" />

@@ -15,7 +15,8 @@ import {
 } from './calculations.js'
 import { addSuggestedUses, changeRhythm } from './rhythm.js'
 import { changeLanguage, getLanguage, t, tCount } from './i18n/index.js'
-import { loadItems, loadWelcomed, saveItems, saveWelcomed } from './storage.js'
+import { SORTS } from './sorting.js'
+import { loadItems, loadSort, loadWelcomed, saveItems, saveSort, saveWelcomed } from './storage.js'
 import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
 import Estimate from './Estimate.jsx'
@@ -71,7 +72,11 @@ export default function App() {
   // What was typed on the add form when the estimate opened, or null.
   // It fills the form again on the way back.
   const [draft, setDraft] = useState(null)
-  const [, setToday] = useState(getToday)
+  // The order of "My things" is saved. The category filter is not, so a forgotten filter
+  // can never make things look lost.
+  const [sort, setSort] = useState(() => loadSort() ?? SORTS[0])
+  const [category, setCategory] = useState('all')
+  const [today, setToday] = useState(getToday)
 
   // Phones keep the app open in the background for days. Coming back on a new day
   // draws the screen again, so new suggestions and "yesterday" are up to date.
@@ -80,6 +85,9 @@ export default function App() {
     document.addEventListener('visibilitychange', checkDay)
     return () => document.removeEventListener('visibilitychange', checkDay)
   }, [])
+
+  // A new day counts as opening the app again
+  useEffect(() => setCategory('all'), [today])
 
   // Start each screen from the top
   useEffect(() => {
@@ -190,6 +198,8 @@ export default function App() {
     }
     // The new item goes first, so it appears at the top of the list
     changeItems([item, ...items])
+    // Otherwise the filter could hide the new item
+    setCategory('all')
     goBack()
   }
 
@@ -304,6 +314,16 @@ export default function App() {
     return { title: item.name, text: newLevel || t(`log.done.${getUnit(item)}`) }
   }
 
+  function changeSort(newSort) {
+    saveSort(newSort)
+    setSort(newSort)
+  }
+
+  function restoreItems(newItems) {
+    changeItems(newItems)
+    setCategory('all')
+  }
+
   // Changing the state makes React draw every text again, now in the new language
   function switchLanguage(newLanguage) {
     changeLanguage(newLanguage)
@@ -341,7 +361,7 @@ export default function App() {
         backLabel={backLabel}
         onBack={goBack}
         onChangeLanguage={switchLanguage}
-        onRestore={changeItems}
+        onRestore={restoreItems}
         onOpenWhy={() => open({ screen: 'why', from: view })}
       />
     )
@@ -471,6 +491,11 @@ export default function App() {
         <ItemList
           items={items}
           screen={view.screen === 'finished' ? 'finished' : 'items'}
+          today={today}
+          category={category}
+          sort={sort}
+          onChangeCategory={setCategory}
+          onChangeSort={changeSort}
           onNavigate={navigate}
           onOpen={(itemId) => open({ screen: 'details', itemId, from: view })}
           onOpenSettings={() => open({ screen: 'settings', from: view })}

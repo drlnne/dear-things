@@ -71,7 +71,7 @@ Starting values, to adjust after real use.
 
 ## User stories
 
-Twenty stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
+Twenty-one stories, built in this order, except US16, which is built right after US5, and US17 and US18, which are built right after US10. US15 comes before US12, and US11 is postponed. Each acceptance criterion becomes one test.
 
 ### US1. Add an item
 
@@ -304,6 +304,21 @@ Built right after US17.
 - Given Settings in the browser, then a short text explains how to install the app. It does not show in the installed app.
 - Given I already have items in the browser, then that text tells me to save a backup first, because the installed app may start empty.
 
+### US21. Find my things
+
+*As a user, I want to filter and sort my things, so that I quickly find the one I’m looking for.*
+
+- Given I have 5 or more active things, then a category filter and a sort menu show above my list. With fewer, neither shows, and the newest thing comes first.
+- Given I pick a category, then I see only those things. “All” shows everything again. Only categories I have are offered.
+- Given I pick an order, then my list follows it, and the app remembers it next time.
+- Given “Newest first”, then the last thing I added comes first. This is the order until I pick another one.
+- Given “Recently used”, then the thing with the latest logged use comes first, and things without a logged use come last.
+- Given “Waiting for you”, then the thing I haven’t logged for longest comes first. A thing I never logged counts from its purchase date.
+- Given “Closest to Treasured”, then the thing with the most progress comes first, and things already Treasured come last.
+- Given two things are equal in an order, then the newest comes first.
+- Given I tap +1, then the card stays where it is. The new order shows the next time I open the list.
+- Given I open the app again, add a thing or restore a backup, then the filter is back on “All”.
+
 ## Out of scope
 
 The MVP does not include these. They wait for v2 or later.
@@ -324,7 +339,7 @@ The MVP does not include these. They wait for v2 or later.
 Decide these before Phase 2 starts, then update the stories above.
 
 - [ ] Are the suggested treasure goals right for each category?
-- [ ] Which order should the list use: most recently used, newest purchase, or closest to Treasured?
+- [x] Which order should the list use? Newest first, and you can pick another one (US21).
 - [ ] Gifts and free items: leave them out, or allow a price of 0 with a “Gift” label?
 - [ ] Undo: only for a few seconds after a tap, or anytime from the item details?
 - [ ] Celebration style: confetti, a message, a sound, or a mix?

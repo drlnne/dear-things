@@ -1,0 +1,80 @@
+.list-tools {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: var(--color-surface-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-choice:has(input:checked) {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.filter-choice:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* The icon lies on top of the menu, and taps go through it */
+.sort {
+  position: relative;
+  justify-self: start;
+  max-width: 100%;
+  color: var(--color-primary);
+}
+
+.sort svg {
+  position: absolute;
+  top: 13px;
+  left: 6px;
+  pointer-events: none;
+}
+
+.sort select {
+  field-sizing: content; /* as wide as the chosen order, where the browser can do that */
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 14px 0 32px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Some computers draw the open menu in the colors of the page */
+.sort option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* The list sits closer to its tools than to the cards above */
+.item-list .list-tools + ul {
+  margin-top: 6px;
+}
