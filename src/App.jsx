@@ -58,7 +58,8 @@ export default function App() {
   // The browser remembers it too (history.state), so a reload stays on the same screen.
   const [view, setView] = useState(window.history.state?.screen ? window.history.state : HOME)
   // The last logged uses, while they can still be undone, or null:
-  // { itemId, movedUp } after a +1, or { before, uses, movedUp } after adding suggested uses.
+  // { itemId, movedUp } after a +1, { before, uses, movedUp } after adding suggested uses,
+  // or { before, fromToday } after "Log today".
   // before holds those items as they were, movedUp the ids of items that got a new level.
   const [lastLog, setLastLog] = useState(null)
   // The items to celebrate, one after the other, or null: { ids, log }
@@ -98,21 +99,24 @@ export default function App() {
 
   function showView(newView, swiped = false) {
     document.body.classList.toggle('swiped', swiped)
-    setLastLog(null)
+    // Leaving "Log today" after logging something: it can still be undone from the list
+    const leavesToday = !['today', 'summary'].includes(newView.screen)
+    setLastLog(leavesToday && todayLog ? { before: todayLog.before, fromToday: true } : null)
     setCelebration(null)
-    if (!['today', 'summary'].includes(newView.screen)) setTodayLog(null)
+    if (leavesToday) setTodayLog(null)
     if (!['add', 'estimate'].includes(newView.screen)) setDraft(null)
     setView(newView)
   }
 
-  // The phone's back button: the browser hands us the view to go back to
+  // The phone's back button: the browser hands us the view to go back to.
+  // [todayLog] keeps this function up to date with what was just logged.
   useEffect(() => {
     function handleBack(event) {
       showView(event.state ?? HOME, event.hasUAVisualTransition === true)
     }
     window.addEventListener('popstate', handleBack)
     return () => window.removeEventListener('popstate', handleBack)
-  }, [])
+  }, [todayLog])
 
   // Opens a screen on top of this one, and tells the browser, so Back can return here
   function open(newView) {
@@ -129,6 +133,12 @@ export default function App() {
   // Our own back links do the same as the phone's back button
   function goBack() {
     showView(view.from ?? HOME)
+    window.history.back()
+  }
+
+  // Closes "Log today". Only the browser goes back here, and handleBack shows the list.
+  // Showing it twice, like goBack does, would remove the Undo message right away.
+  function closeToday() {
     window.history.back()
   }
 
@@ -275,6 +285,12 @@ export default function App() {
 
   function getUndoMessage() {
     if (!lastLog) return null
+    if (lastLog.fromToday) {
+      const { before } = lastLog
+      return before.length === 1
+        ? { title: before[0].name, text: t(`log.done.${getUnit(before[0])}`) }
+        : { title: tCount('today.logged', before.length) }
+    }
     const { before, uses, movedUp } = lastLog
     const item = items.find((item) => item.id === (movedUp[0] ?? lastLog.itemId))
     const newLevel = movedUp.length > 0 && t('log.newLevel', { level: t(`level.${getLevel(item)}`) })
@@ -375,7 +391,7 @@ export default function App() {
       <LogToday
         items={items}
         startIds={todayLog ? todayLog.before.map((item) => item.id) : []}
-        onClose={goBack}
+        onClose={closeToday}
         onLog={logToday}
       />
     )
@@ -432,7 +448,7 @@ export default function App() {
           before={todayLog.before}
           onCelebrate={(itemId) => celebrate([itemId], null)}
           onEdit={() => replace({ screen: 'today', from: view.from })}
-          onDone={goBack}
+          onDone={closeToday}
         />
         {celebrationWindow}
       </>

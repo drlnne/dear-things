@@ -59,6 +59,8 @@
   "today.log.none": "Log things",
   "today.log.one": "Log {count} thing",
   "today.log.other": "Log {count} things",
+  "today.logged.one": "{count} thing logged",
+  "today.logged.other": "{count} things logged",
   "summary.title": "All logged",
   "summary.text.one": "{count} thing used today",
   "summary.text.other": "{count} things used today",

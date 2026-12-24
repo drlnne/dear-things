@@ -206,6 +206,8 @@ Twenty stories, built in this order, except US16, which is built right after US5
 - Given an item reached its treasure goal, then a Celebrate button opens the celebration.
 - Given I tap Edit on the summary, then I return to my selection, and nothing is logged twice.
 - Given an item gets its first use, a new level or reaches its goal, then Coco jumps for joy on the summary.
+- Given I logged with “Log today”, when I return to my list, then a message with Undo shows for about 6 seconds.
+- Given I tap Undo in that message, then every use from that log is removed, and my levels and points are as before.
 
 ### US14. Item levels
 

@@ -59,6 +59,8 @@
   "today.log.none": "Noter",
   "today.log.one": "Noter {count} objet",
   "today.log.other": "Noter {count} objets",
+  "today.logged.one": "{count} objet noté",
+  "today.logged.other": "{count} objets notés",
   "summary.title": "C’est noté",
   "summary.text.one": "{count} objet utilisé aujourd’hui",
   "summary.text.other": "{count} objets utilisés aujourd’hui",
