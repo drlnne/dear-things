@@ -11,6 +11,7 @@ export default function Settings({
   onBack,
   onChangeLanguage,
   onRestore,
+  onOpenWhy,
 }) {
   return (
     <main className="screen settings">
@@ -36,6 +37,14 @@ export default function Settings({
       </fieldset>
 
       <Backup items={items} onRestore={onRestore} />
+
+      <button type="button" className="settings-why" onClick={onOpenWhy}>
+        <span>
+          <strong>{t('why.title')}</strong>
+          <span>{t('why.subtitle')}</span>
+        </span>
+        <Icon name="next" size={20} />
+      </button>
     </main>
   )
 }

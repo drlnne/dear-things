@@ -24,6 +24,7 @@ import Settings from './Settings.jsx'
 import TrophyShelf from './TrophyShelf.jsx'
 import UndoMessage from './UndoMessage.jsx'
 import Welcome from './Welcome.jsx'
+import Why from './Why.jsx'
 
 const UNDO_TIME = 6000 // 6 seconds, in milliseconds
 
@@ -31,7 +32,12 @@ const UNDO_TIME = 6000 // 6 seconds, in milliseconds
 const HOME = { screen: 'items' }
 
 // What a back link says, when it doesn't return to My things
-const BACK_LABELS = { finished: 'finished.title', shelf: 'shelf.title' }
+const BACK_LABELS = {
+  finished: 'finished.title',
+  shelf: 'shelf.title',
+  settings: 'settings.title',
+  welcome: 'welcome.back',
+}
 
 export default function App() {
   const [items, setItems] = useState(loadItems)
@@ -39,7 +45,8 @@ export default function App() {
   // False the first time the app is opened. People who already have items don't need a welcome.
   const [welcomed, setWelcomed] = useState(() => loadWelcomed() || items.length > 0)
   // What is showing: { screen, itemId, askDelete, step, from }
-  // screen is 'welcome', 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings' or 'shelf'.
+  // screen is 'welcome', 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings',
+  // 'shelf' or 'why'.
   // askDelete is true while the delete question is open on top of 'edit'.
   // step is the number of the welcome screen, from 1 to 3.
   // from is the view underneath, the one Back returns to.
@@ -243,6 +250,13 @@ export default function App() {
     setLanguage(newLanguage)
   }
 
+  const backLabel = t(BACK_LABELS[view.from?.screen] ?? 'list.title')
+
+  // Comes before the welcome, because its second screen links to this page
+  if (view.screen === 'why') {
+    return <Why backLabel={backLabel} onBack={goBack} />
+  }
+
   if (!welcomed) {
     // The first screen has no step yet
     const step = view.step ?? 1
@@ -254,11 +268,10 @@ export default function App() {
         onBack={goBack}
         onChangeLanguage={switchLanguage}
         onFinish={finishWelcome}
+        onOpenWhy={() => open({ screen: 'why', from: view })}
       />
     )
   }
-
-  const backLabel = t(BACK_LABELS[view.from?.screen] ?? 'list.title')
 
   if (view.screen === 'settings') {
     return (
@@ -269,6 +282,7 @@ export default function App() {
         onBack={goBack}
         onChangeLanguage={switchLanguage}
         onRestore={changeItems}
+        onOpenWhy={() => open({ screen: 'why', from: view })}
       />
     )
   }

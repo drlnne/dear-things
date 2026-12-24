@@ -1,0 +1,146 @@
+.why p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.why .why-eyebrow {
+  margin-top: 10px;
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.why h1 {
+  margin: 4px 0 8px;
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.why .why-intro {
+  margin-bottom: 18px;
+}
+
+/* One card for each lens */
+.why-lens {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 20px;
+  border-radius: 38px;
+  background: var(--color-surface);
+}
+
+.why-lens header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.why-lens h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.why-lens header p {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.why-lens-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+}
+
+.why-lens-icon.mind {
+  background: var(--color-tag-beauty);
+}
+
+.why-lens-icon.money {
+  background: var(--color-honey-soft);
+}
+
+.why-lens-icon.people {
+  background: var(--color-tag-clothes);
+}
+
+.why-lens-icon.planet {
+  background: var(--color-tag-tech);
+}
+
+/* The padding makes a small link easier to tap, without moving the text */
+.why-lens a {
+  padding: 8px 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.why .why-question {
+  max-width: 19em;
+  margin: 34px auto;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The small honey smile above the question */
+.why-question::before {
+  display: block;
+  width: 38px;
+  height: 14px;
+  margin: 0 auto 10px;
+  border-top: 3px solid var(--color-honey);
+  border-radius: 50%;
+  content: '';
+}
+
+.why-care {
+  padding: 20px;
+  border-radius: 34px;
+  background: var(--color-surface-2);
+}
+
+.why-care h2 {
+  margin-bottom: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.why-sources {
+  margin-top: 26px;
+  padding: 0 6px;
+}
+
+.why-sources h2 {
+  font-size: 1.15rem;
+}
+
+.why-sources ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-sources a {
+  display: block;
+  padding: 7px 0;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}

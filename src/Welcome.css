@@ -26,7 +26,7 @@
 .welcome-footer {
   display: grid;
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 6px;
 }
 
 .dots {
@@ -158,8 +158,8 @@
 
 .stories {
   display: grid;
-  gap: 8px;
-  margin: 14px 0 0;
+  gap: 6px;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -169,7 +169,7 @@
   grid-template-columns: 52px 1fr;
   align-items: center;
   gap: 10px 14px;
-  padding: 13px 18px;
+  padding: 11px 18px;
   border-radius: 38px;
   background: var(--color-surface);
 }
@@ -267,6 +267,23 @@
 .level-chip.treasured {
   background: var(--color-honey-soft);
   color: var(--color-on-honey-soft);
+}
+
+/* Opens the research page */
+.welcome-why {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* Step 3: make it yours */

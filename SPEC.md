@@ -189,6 +189,7 @@ Eighteen stories, built in this order, except US16, which is built right after U
 *As a user, I want to read why mindful owning matters, so that I understand the app’s purpose beyond money.*
 
 - Given I open “Why Dear Things”, then I see the four lenses, each with research findings and their sources.
+- Given Settings, then a link opens “Why Dear Things”, and Back returns to Settings.
 - Given I tap a source, then it opens in a new tab.
 - Given I read the page, then it says clearly that the app is a supportive tool, not a treatment, and suggests a doctor or psychologist if shopping feels out of control.
 
@@ -221,7 +222,7 @@ Eighteen stories, built in this order, except US16, which is built right after U
 
 - Given I open the app for the first time, then I see three welcome screens: hello, how it works, and make it yours.
 - Given any welcome screen, then I can go back, and from the second screen on I can skip to my list.
-- Given the “how it works” screen, then a link opens the “Why Dear Things” research page. This link is added with US12.
+- Given the “how it works” screen, then a link opens the “Why Dear Things” research page.
 - Given the “make it yours” screen, then I can choose English or Français, and the choice is remembered.
 - Given the “make it yours” screen, then it states that my data stays on my phone, that there is no account, and that I can save a backup.
 - Given I finish the welcome, then I land on “Add an item”, or on my list if I choose “Maybe later”.

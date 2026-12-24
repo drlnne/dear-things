@@ -48,8 +48,8 @@ function Story({ name, picture, children }) {
   )
 }
 
-// Step 2. The link to the research page arrives with US12.
-function HowItWorks() {
+// Step 2
+function HowItWorks({ onOpenWhy }) {
   return (
     <>
       <p className="welcome-eyebrow">{t('welcome.how.eyebrow')}</p>
@@ -67,6 +67,10 @@ function HowItWorks() {
         </Story>
         <Story name="celebrate" picture={<Icon name="star" />} />
       </ul>
+      <button type="button" className="welcome-why" onClick={onOpenWhy}>
+        {t('welcome.why')}
+        <Icon name="next" size={18} />
+      </button>
     </>
   )
 }
@@ -116,7 +120,15 @@ function MakeItYours({ language, onChangeLanguage }) {
 
 // The three screens shown the first time the app is opened.
 // onFinish receives the screen to land on: 'add' or 'items'.
-export default function Welcome({ step, language, onNext, onBack, onChangeLanguage, onFinish }) {
+export default function Welcome({
+  step,
+  language,
+  onNext,
+  onBack,
+  onChangeLanguage,
+  onFinish,
+  onOpenWhy,
+}) {
   return (
     // The key makes each step a new screen, so it fades in
     <main key={step} className="screen welcome">
@@ -139,7 +151,7 @@ export default function Welcome({ step, language, onNext, onBack, onChangeLangua
       )}
 
       {step === 1 && <Hello />}
-      {step === 2 && <HowItWorks />}
+      {step === 2 && <HowItWorks onOpenWhy={onOpenWhy} />}
       {step === 3 && <MakeItYours language={language} onChangeLanguage={onChangeLanguage} />}
 
       <footer className="welcome-footer">
