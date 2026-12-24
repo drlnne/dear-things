@@ -88,12 +88,7 @@ function MakeItYours({ language, onChangeLanguage }) {
           options={LANGUAGES.map((name) => ({
             value: name,
             lang: name,
-            label: (
-              <>
-                <span className="welcome-language-name">{t(`language.${name}`)}</span>
-                <span className="welcome-language-price">{t(`language.${name}.price`)}</span>
-              </>
-            ),
+            label: t(`language.${name}`),
           }))}
           value={language}
           onChange={onChangeLanguage}

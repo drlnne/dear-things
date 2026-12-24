@@ -276,29 +276,19 @@
 }
 
 .welcome-language .choice {
-  align-content: center;
-  min-height: 78px;
+  min-height: 64px;
   border: 2px solid transparent;
   border-radius: 34px;
   background: var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-variation-settings: 'SOFT' 100;
 }
 
 .welcome-language .choice:has(input:checked) {
   border-color: var(--color-primary);
   background: var(--color-surface);
   color: var(--color-text);
-}
-
-.welcome-language-name {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-variation-settings: 'SOFT' 100;
-}
-
-.welcome-language-price {
-  color: var(--color-text-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
 }
 
 .privacy {
