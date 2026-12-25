@@ -20,6 +20,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Phone browsers flash their own blue-green box over anything we tap. This turns it off. */
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
   background: var(--color-background);

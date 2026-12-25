@@ -8,7 +8,7 @@
   padding: 0 12px 0 9px;
   border-radius: 16px;
   border: 0;
-  background: var(--color-honey-soft);
+  background: var(--color-honey);
   color: var(--color-text);
   font-family: inherit;
   font-size: 0.9375rem;
@@ -16,7 +16,12 @@
   white-space: nowrap;
 }
 
-.points-pill svg {
+/* On a dark screen the soft honey stands out enough, with a bright star */
+:root[data-appearance='dark'] .points-pill {
+  background: var(--color-honey-soft);
+}
+
+:root[data-appearance='dark'] .points-pill svg {
   color: var(--color-honey);
 }
 
