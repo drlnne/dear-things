@@ -2,7 +2,7 @@ import { t } from './i18n/index.js'
 import Icon from './Icon.jsx'
 import './TodayCard.css'
 
-// The dark card above the list that opens "Log today"
+// The card above the list that opens "Log today"
 export default function TodayCard({ onOpen }) {
   return (
     <button type="button" className="today-card" onClick={onOpen}>

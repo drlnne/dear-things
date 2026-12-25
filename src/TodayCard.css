@@ -7,8 +7,8 @@
   padding: 10px 18px 10px 10px;
   border: 0;
   border-radius: 32px;
-  background: var(--color-night);
-  color: var(--color-on-night);
+  background: var(--color-bar);
+  color: var(--color-on-bar);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -25,8 +25,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--color-pink-accent);
-  color: #3A2433; /* night in both modes, because the pink stays light */
+  background: var(--color-bar-button);
+  color: var(--color-on-bar-button);
 }
 
 .today-card-text {
@@ -43,6 +43,6 @@
 }
 
 .today-card strong + span {
-  color: var(--color-pink-accent);
+  color: var(--color-on-bar-soft);
   font-size: 0.8125rem;
 }

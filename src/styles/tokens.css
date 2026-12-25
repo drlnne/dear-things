@@ -14,9 +14,17 @@
   --color-text-muted: #6E5A68;
   --color-primary: #8E2C5A;
   --color-on-primary: #FFF5F9;
-  --color-night: #3A2433; /* nav, toasts */
+  --color-night: #3A2433; /* toasts */
   --color-on-night: #FFF5F9; /* text on night, same in both modes */
   --color-pink-accent: #F2B8CB;
+  /* The menu bar and the "Log today" card: lavender in light mode, night in dark mode */
+  --color-bar: #D9CCF2;
+  --color-on-bar: #2B1E27;
+  --color-on-bar-soft: #2B1E27; /* the quieter text */
+  --color-bar-tab: #FFFAFC; /* the tab you are on */
+  --color-on-bar-tab: #8E2C5A;
+  --color-bar-button: #8E2C5A; /* the round + and star */
+  --color-on-bar-button: #FFF5F9;
   --color-moss: #4F8A5B; /* treasured progress */
   --color-honey: #E0A63A; /* points */
   --color-honey-soft: #FBE6BC;
@@ -44,6 +52,13 @@
   --color-primary: #F29BBF;
   --color-on-primary: #2A1020;
   --color-night: #3A2A38;
+  --color-bar: #3A2A38;
+  --color-on-bar: #FFF5F9;
+  --color-on-bar-soft: #F2B8CB;
+  --color-bar-tab: color-mix(in srgb, #F2B8CB 16%, transparent);
+  --color-on-bar-tab: #FFF5F9;
+  --color-bar-button: #F2B8CB;
+  --color-on-bar-button: #3A2433;
   --color-moss: #8FD19E;
   --color-honey: #F2B84B;
   --color-honey-soft: #3E301A;

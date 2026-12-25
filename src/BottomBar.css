@@ -11,7 +11,7 @@
   max-width: 440px;
   padding: 8px 10px;
   border-radius: 34px;
-  background: var(--color-night);
+  background: var(--color-bar);
   transform: translateX(-50%);
 }
 
@@ -26,21 +26,21 @@
   border: 0;
   border-radius: 24px;
   background: none;
-  color: var(--color-pink-accent);
+  color: var(--color-on-bar-soft);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-/* The tab you are on: lighter text on a soft pink tint */
+/* The tab you are on */
 .bar-tab[aria-current='page'] {
-  background: color-mix(in srgb, var(--color-pink-accent) 16%, transparent);
-  color: var(--color-on-night);
+  background: var(--color-bar-tab);
+  color: var(--color-on-bar-tab);
 }
 
 .bottom-bar :focus-visible {
-  outline-color: var(--color-on-night);
+  outline-color: var(--color-on-bar);
 }
 
 .add-button {
@@ -50,7 +50,7 @@
   height: 52px;
   border: 0;
   border-radius: 50%;
-  background: var(--color-pink-accent);
-  color: var(--color-night);
+  background: var(--color-bar-button);
+  color: var(--color-on-bar-button);
   cursor: pointer;
 }
