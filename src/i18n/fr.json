@@ -143,6 +143,7 @@
   "reward.title.beauty": "{name} : jusqu’à la dernière goutte",
   "reward.title.clothes": "{name} : que de bons moments",
   "reward.title.tech": "{name} : mission accomplie",
+  "reward.title.stationery": "{name} : jusqu’au bout",
   "reward.title.unused": "Merci, {name}",
   "reward.days.one": "{count} jour",
   "reward.days.other": "{count} jours",
@@ -246,6 +247,7 @@
   "category.clothes": "Vêtements",
   "category.beauty": "Beauté",
   "category.tech": "Tech",
+  "category.stationery": "Papeterie",
 
   "form.title": "Nouvel objet",
   "form.titleEdit": "Modifier l’objet",
@@ -322,6 +324,7 @@
   "goal.hint.clothes": "Suggéré pour les vêtements. Modifie l’un ou l’autre.",
   "goal.hint.beauty": "Suggéré pour la beauté. Modifie l’un ou l’autre.",
   "goal.hint.tech": "Suggéré pour la tech. Modifie l’un ou l’autre.",
+  "goal.hint.stationery": "Suggéré pour la papeterie. Modifie l’un ou l’autre.",
   "goal.hint.own": "Ton propre objectif. Modifie l’un ou l’autre.",
   "goal.needsPrice": "Ajoute un prix pour voir le nombre d’utilisations.",
   "goal.cost": "Coût par usage",

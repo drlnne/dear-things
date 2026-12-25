@@ -3,7 +3,7 @@ import { getProgress, isTreasured } from './calculations.js'
 // The rules for filtering and sorting "My things" (US21). No screens and no saving in here.
 
 export const SORTS = ['newest', 'recent', 'waiting', 'closest']
-export const CATEGORIES = ['clothes', 'beauty', 'tech']
+export const CATEGORIES = ['clothes', 'beauty', 'tech', 'stationery']
 
 // A short list is easy to read without a filter and a menu
 export const ENOUGH_TO_SORT = 5

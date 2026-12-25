@@ -102,10 +102,11 @@
   border: 0;
 }
 
+/* Two rows of two, because four words don't fit next to each other on a small phone */
 .category-choices {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
 }
 
 .category {
@@ -115,7 +116,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 86px;
+  height: 80px;
   border: 2px solid transparent;
   font-size: 0.8125rem;
   font-weight: 600;

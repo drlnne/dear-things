@@ -9,7 +9,7 @@ import './Welcome.css'
 const LAST_STEP = 3
 const LEVELS = ['new', 'familiar', 'dear', 'treasured']
 
-// Three made-up things around Coco, one for each category
+// Three made-up things around Coco. A fourth one would crowd the drawing.
 const EXAMPLES = [
   { category: 'clothes', startingUses: 6, loggedUses: [], targetUses: 10 },
   { category: 'tech', startingUses: 10, loggedUses: [], targetUses: 10 },

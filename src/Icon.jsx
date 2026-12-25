@@ -20,6 +20,12 @@ const shapes = {
       <rect x="17" y="14" width="4" height="6.5" rx="2" />
     </>
   ),
+  stationery: (
+    <>
+      <path d="m4 20 1.2-4.8L16.4 4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8 4 20Z" />
+      <path d="m14 6.4 3.6 3.6" />
+    </>
+  ),
   swap: (
     <>
       <path d="M5 9h14l-3.5-3" />

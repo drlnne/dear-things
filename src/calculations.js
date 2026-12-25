@@ -5,6 +5,7 @@ export const SUGGESTED_COST = {
   clothes: 2,
   beauty: 0.5,
   tech: 1,
+  stationery: 0.5,
 }
 
 // Turns typed text into a price: "12,50", "12.50" and "€12.50" all give 12.5.

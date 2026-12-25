@@ -143,6 +143,7 @@
   "reward.title.beauty": "{name}, used to the last drop",
   "reward.title.clothes": "{name}, worn and loved",
   "reward.title.tech": "{name}, put to good use",
+  "reward.title.stationery": "{name}, every bit put to use",
   "reward.title.unused": "Thank you, {name}",
   "reward.days.one": "{count} day",
   "reward.days.other": "{count} days",
@@ -246,6 +247,7 @@
   "category.clothes": "Clothes",
   "category.beauty": "Beauty",
   "category.tech": "Tech",
+  "category.stationery": "Stationery",
 
   "form.title": "New thing",
   "form.titleEdit": "Edit thing",
@@ -322,6 +324,7 @@
   "goal.hint.clothes": "Suggested for clothes. Edit either one.",
   "goal.hint.beauty": "Suggested for beauty. Edit either one.",
   "goal.hint.tech": "Suggested for tech. Edit either one.",
+  "goal.hint.stationery": "Suggested for stationery. Edit either one.",
   "goal.hint.own": "Your own goal. Edit either one.",
   "goal.needsPrice": "Add a price to see your target uses.",
   "goal.cost": "Cost per use",

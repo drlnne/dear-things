@@ -22,6 +22,7 @@
   --color-tag-clothes: #F5C9D7;
   --color-tag-beauty: #D9CCF2;
   --color-tag-tech: #CDE6CF;
+  --color-tag-stationery: #C8DDF0;
   --color-familiar: #8B78BC; /* ring of the Familiar level */
   --color-velvet: #6B2050; /* celebration */
 }
@@ -46,6 +47,7 @@
     --color-tag-clothes: #55293D;
     --color-tag-beauty: #3B3060;
     --color-tag-tech: #27412F;
+    --color-tag-stationery: #243C52;
     --color-familiar: #AB98E0;
   }
 }
