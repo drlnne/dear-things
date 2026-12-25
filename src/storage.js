@@ -3,6 +3,7 @@
 
 const ITEMS_KEY = 'dear-things:items'
 const LANGUAGE_KEY = 'dear-things:language'
+// index.html reads this one too, before the app starts
 const WELCOMED_KEY = 'dear-things:welcomed'
 const SORT_KEY = 'dear-things:sort'
 // index.html reads this one too, before the app starts

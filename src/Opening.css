@@ -1,0 +1,82 @@
+/* Covers the app, and lets it show through while fading out */
+.opening {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 100%;
+  max-width: var(--column-width);
+  margin: 0 auto;
+  background: var(--color-background);
+}
+
+.opening .coco {
+  width: 200px;
+  height: 190px;
+}
+
+.opening .coco svg {
+  width: 176px;
+  height: 176px;
+}
+
+.opening p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}
+
+/* The phone's own opening screen is always light pink. In the installed app we start with
+   the same pink, also in the short moment before the app draws anything. */
+html[data-hello='pink'] body:has(#root:empty) {
+  background: var(--color-splash);
+}
+
+/* With reduced motion, Coco keeps still and the app simply replaces this screen */
+@media (prefers-reduced-motion: no-preference) {
+  .opening {
+    animation: opening-out 300ms 900ms ease-in forwards;
+  }
+
+  .opening > * {
+    animation: opening-in 250ms ease-out backwards;
+  }
+
+  /* From the phone's pink to the app's own color. In light mode they are the same. */
+  html[data-hello='pink'] .opening {
+    animation:
+      opening-melt 350ms ease-out,
+      opening-out 300ms 900ms ease-in forwards;
+  }
+
+  /* In dark mode, Coco waits until most of the pink is gone */
+  html[data-hello='pink'][data-appearance='dark'] .opening > * {
+    animation-delay: 150ms;
+  }
+
+  /* A bit quicker than on the welcome screen, so both waves fit */
+  .opening .coco-wave {
+    animation-duration: 2.2s;
+  }
+}
+
+@keyframes opening-melt {
+  from {
+    background: var(--color-splash);
+  }
+}
+
+@keyframes opening-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes opening-out {
+  to {
+    opacity: 0;
+  }
+}

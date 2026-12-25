@@ -6,6 +6,7 @@
 
   --color-background: #F3E8EE;
   --color-frame: #EADCE4; /* around the app on wide screens */
+  --color-splash: #F3E8EE; /* the phone's own opening screen, same in both modes. Also in the manifest. */
   --color-surface: #FFFAFC;
   --color-surface-2: #EADCE4;
   --color-line: #E6D6DF;
@@ -29,7 +30,7 @@
 }
 
 /* Dark mode. appearance.js puts data-appearance on the page: "light" or "dark".
-   Pink accent, velvet and on-night are the same in both modes, so they are not repeated. */
+   Pink accent, velvet, splash and on-night are the same in both modes, so they are not repeated. */
 :root[data-appearance='dark'] {
   color-scheme: dark;
 

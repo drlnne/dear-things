@@ -26,6 +26,7 @@ import ItemDetails from './ItemDetails.jsx'
 import ItemForm from './ItemForm.jsx'
 import ItemList from './ItemList.jsx'
 import LogToday from './LogToday.jsx'
+import Opening from './Opening.jsx'
 import Settings from './Settings.jsx'
 import TodaySummary from './TodaySummary.jsx'
 import TrophyShelf from './TrophyShelf.jsx'
@@ -49,6 +50,8 @@ const BACK_LABELS = {
 // The app in its column, with the frame around it
 export default function App() {
   const [language, setLanguage] = useState(getLanguage)
+  // index.html already decided if Coco says hello, before anything was drawn
+  const [saysHello, setSaysHello] = useState('hello' in document.documentElement.dataset)
 
   // Changing the state makes React draw every text again, now in the new language
   function switchLanguage(newLanguage) {
@@ -62,6 +65,7 @@ export default function App() {
       <div className="column">
         <Screens language={language} onChangeLanguage={switchLanguage} />
       </div>
+      {saysHello && <Opening onDone={() => setSaysHello(false)} />}
     </>
   )
 }
