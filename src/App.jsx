@@ -16,6 +16,7 @@ import {
 import { addSuggestedUses, changeRhythm } from './rhythm.js'
 import { changeLanguage, getLanguage, t, tCount } from './i18n/index.js'
 import { SORTS } from './sorting.js'
+import { allowRefresh } from './offline/startOffline.js'
 import { loadItems, loadSort, loadWelcomed, saveItems, saveSort, saveWelcomed } from './storage.js'
 import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
@@ -38,6 +39,9 @@ const UNDO_TIME = 6000 // 6 seconds, in milliseconds
 
 // The first screen. Every other screen opens on top of it.
 const HOME = { screen: 'items' }
+
+// On these screens nothing is being typed or chosen, so the app may refresh itself there
+const CALM_SCREENS = ['items', 'finished', 'details', 'shelf', 'why']
 
 // What a back link says, when it doesn't return to My things
 const BACK_LABELS = {
@@ -122,6 +126,11 @@ function Screens({ language, onChangeLanguage }) {
   useEffect(() => {
     if (welcomed) saveWelcomed()
   }, [welcomed])
+
+  // A new version waits while something is still open: an Undo message or a celebration
+  useEffect(() => {
+    allowRefresh(welcomed && CALM_SCREENS.includes(view.screen) && !lastLog && !celebration)
+  }, [welcomed, view.screen, lastLog, celebration])
 
   // Each new +1 starts a 6 second timer. The returned function cancels the old one.
   useEffect(() => {

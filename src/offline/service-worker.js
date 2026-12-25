@@ -23,8 +23,8 @@ async function saveCopy() {
       await copy.put(file, response)
     }),
   )
-  // Don't wait for the app to be closed. The open screen stays as it is:
-  // the new version shows the next time the app opens.
+  // Don't wait for the app to be closed. The open screen stays as it is: the new version
+  // shows when you come back to the app (startOffline.js), or the next time it opens.
   await self.skipWaiting()
 }
 
