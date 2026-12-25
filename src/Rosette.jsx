@@ -15,7 +15,7 @@ const wavyEdge = Array.from({ length: 192 }, (_, i) => {
 // Every shape is drawn around the point 0,0 and then moved into place
 const shapes = {
   dot: <circle r="6" />,
-  star: <path d="M0-10Q2-2 10 0 2 2 0 10-2 2-10 0-2-2 0-10Z" />,
+  star: <path d="M-1-9 2-3 9-2.5 4 2.5 5.5 9 0 6-6 9.5-5 2.5-9.5-2-3-3Z" />,
   card: <rect x="-6" y="-9" width="12" height="18" rx="4" />,
   heart: <path d="M0 9S-10 3-10-3.5A5 5 0 0 1 0-5.5 5 5 0 0 1 10-3.5C10 3 0 9 0 9Z" />,
   squiggle: <path className="line" d="M-30 0q7.5-7 15 0t15 0 15 0 15 0" />,

@@ -7,7 +7,7 @@ export default function TodayCard({ onOpen }) {
   return (
     <button type="button" className="today-card" onClick={onOpen}>
       <span className="today-card-icon">
-        <Icon name="star" />
+        <Icon name="paw" />
       </span>
       <span className="today-card-text">
         <strong>{t('today.title')}</strong>
