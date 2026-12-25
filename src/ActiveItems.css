@@ -37,6 +37,12 @@
   outline-offset: 2px;
 }
 
+/* No frame after a tap or a click, only when someone uses the keyboard (see keyboard.js) */
+html:not([data-keyboard]) .filter-choice:has(input:focus-visible),
+html:not([data-keyboard]) .sort select:focus-visible {
+  outline: none;
+}
+
 /* The icon lies on top of the menu, and taps go through it */
 .sort {
   position: relative;

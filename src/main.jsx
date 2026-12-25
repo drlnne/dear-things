@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/global.css'
+import './keyboard.js'
 import App from './App.jsx'
 import { startOffline } from './offline/startOffline.js'
 
