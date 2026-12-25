@@ -5,6 +5,7 @@
   color-scheme: light; /* for what the browser draws itself, like menus */
 
   --color-background: #F3E8EE;
+  --color-frame: #EADCE4; /* around the app on wide screens */
   --color-surface: #FFFAFC;
   --color-surface-2: #EADCE4;
   --color-line: #E6D6DF;
@@ -33,6 +34,7 @@
   color-scheme: dark;
 
   --color-background: #1F1420;
+  --color-frame: #2C1F2B;
   --color-surface: #2C1F2B;
   --color-surface-2: #3A2A38;
   --color-line: #44323F;

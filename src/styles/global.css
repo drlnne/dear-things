@@ -4,6 +4,9 @@
   --font-body: 'Figtree', sans-serif;
   --font-heading: 'Fraunces', serif;
 
+  /* The app is never wider than this */
+  --column-width: 480px;
+
   /* The space the phone's own bars take, such as the line at the bottom of an iPhone.
      It is 0 when there is none. */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -19,10 +22,21 @@
 
 body {
   margin: 0;
-  padding: var(--safe-top) 0 var(--safe-bottom);
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
+}
+
+/* Wider than the app itself: the page behind it becomes the frame */
+@media (min-width: 481px) {
+  html {
+    /* Always keeps room for the scrollbar, so the app doesn't jump sideways between screens */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--color-frame);
+  }
 }
 
 h1,

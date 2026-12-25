@@ -28,26 +28,24 @@ export default function FinishedReward({ item, items, onUndo, onClose }) {
   if (uses > 0) summary.push(tCount(`details.count.${getUnit(item)}`, uses), getCostText(item))
 
   return (
-    <div className="reward-page">
-      <main className="screen reward">
-        <Coco pose="hug" icon={item.category} />
-        <p className="reward-eyebrow">{t('details.finished')}</p>
-        <h1>{t(`reward.title.${uses > 0 ? item.category : 'unused'}`, { name: item.name })}</h1>
-        <p className="reward-summary">{summary.join(' · ')}</p>
+    <main className="screen reward">
+      <Coco pose="hug" icon={item.category} />
+      <p className="reward-eyebrow">{t('details.finished')}</p>
+      <h1>{t(`reward.title.${uses > 0 ? item.category : 'unused'}`, { name: item.name })}</h1>
+      <p className="reward-summary">{summary.join(' · ')}</p>
 
-        <LongLastingBonus item={item} />
-        {unlocksLongHaul(item, items) && <LongHaulBadge state="new" />}
+      <LongLastingBonus item={item} />
+      {unlocksLongHaul(item, items) && <LongHaulBadge state="new" />}
 
-        <p className="reward-total">{tCount('points.total', getTotalPoints(items))}</p>
-        <div className="reward-buttons">
-          <button type="button" className="quiet-button" onClick={onUndo}>
-            {t('reward.undo')}
-          </button>
-          <button type="button" className="main-button" onClick={onClose}>
-            {t('reward.close')}
-          </button>
-        </div>
-      </main>
-    </div>
+      <p className="reward-total">{tCount('points.total', getTotalPoints(items))}</p>
+      <div className="reward-buttons">
+        <button type="button" className="quiet-button" onClick={onUndo}>
+          {t('reward.undo')}
+        </button>
+        <button type="button" className="main-button" onClick={onClose}>
+          {t('reward.close')}
+        </button>
+      </div>
+    </main>
   )
 }

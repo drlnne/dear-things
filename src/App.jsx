@@ -21,6 +21,7 @@ import Celebration from './Celebration.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
 import Estimate from './Estimate.jsx'
 import FinishedReward from './FinishedReward.jsx'
+import Frame from './Frame.jsx'
 import ItemDetails from './ItemDetails.jsx'
 import ItemForm from './ItemForm.jsx'
 import ItemList from './ItemList.jsx'
@@ -45,9 +46,29 @@ const BACK_LABELS = {
   welcome: 'welcome.back',
 }
 
+// The app in its column, with the frame around it
 export default function App() {
-  const [items, setItems] = useState(loadItems)
   const [language, setLanguage] = useState(getLanguage)
+
+  // Changing the state makes React draw every text again, now in the new language
+  function switchLanguage(newLanguage) {
+    changeLanguage(newLanguage)
+    setLanguage(newLanguage)
+  }
+
+  return (
+    <>
+      <Frame />
+      <div className="column">
+        <Screens language={language} onChangeLanguage={switchLanguage} />
+      </div>
+    </>
+  )
+}
+
+// Everything the app remembers while it is open, and the screen that shows
+function Screens({ language, onChangeLanguage }) {
+  const [items, setItems] = useState(loadItems)
   // False the first time the app is opened. People who already have items don't need a welcome.
   const [welcomed, setWelcomed] = useState(() => loadWelcomed() || items.length > 0)
   // What is showing: { screen, itemId, askDelete, step, from }
@@ -324,12 +345,6 @@ export default function App() {
     setCategory('all')
   }
 
-  // Changing the state makes React draw every text again, now in the new language
-  function switchLanguage(newLanguage) {
-    changeLanguage(newLanguage)
-    setLanguage(newLanguage)
-  }
-
   const backLabel = t(BACK_LABELS[view.from?.screen] ?? 'list.title')
 
   // Comes before the welcome, because its second screen links to this page
@@ -346,7 +361,7 @@ export default function App() {
         language={language}
         onNext={() => open({ screen: 'welcome', step: step + 1, from: view })}
         onBack={goBack}
-        onChangeLanguage={switchLanguage}
+        onChangeLanguage={onChangeLanguage}
         onFinish={finishWelcome}
         onOpenWhy={() => open({ screen: 'why', from: view })}
       />
@@ -360,7 +375,7 @@ export default function App() {
         language={language}
         backLabel={backLabel}
         onBack={goBack}
-        onChangeLanguage={switchLanguage}
+        onChangeLanguage={onChangeLanguage}
         onRestore={restoreItems}
         onOpenWhy={() => open({ screen: 'why', from: view })}
       />

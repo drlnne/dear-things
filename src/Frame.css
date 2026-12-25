@@ -1,0 +1,72 @@
+/* The plain frame around the app is the page background, in global.css.
+   These words and blobs only join it when both sides are wide enough. */
+.frame {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .frame {
+    position: fixed; /* stays still while the app scrolls */
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr var(--column-width) 1fr;
+    align-items: center;
+    justify-items: center;
+  }
+}
+
+.frame-words {
+  text-align: center;
+}
+
+.frame p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.frame-name {
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+
+.frame-tagline {
+  padding-top: 6px;
+  color: var(--color-primary);
+  font-size: 1.15rem;
+}
+
+/* On the right: the column in the middle belongs to the app */
+.frame-blobs {
+  position: relative;
+  grid-column: 3;
+  width: 230px;
+  height: 300px;
+}
+
+.frame-blob {
+  position: absolute;
+  border: 2px dashed var(--color-primary);
+}
+
+.frame-blob.category-clothes {
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+}
+
+.frame-blob.category-tech {
+  top: 92px;
+  right: 0;
+  width: 96px;
+  height: 96px;
+}
+
+.frame-blob.category-beauty {
+  bottom: 0;
+  left: 22px;
+  width: 108px;
+  height: 108px;
+}

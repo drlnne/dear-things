@@ -1,13 +1,10 @@
-/* The usual background with some lavender mixed in, across the whole width */
-.reward-page {
-  background: color-mix(in srgb, var(--color-tag-beauty) 30%, var(--color-background));
-}
-
+/* The usual background with some lavender mixed in */
 .reward {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding-top: 48px;
+  background: color-mix(in srgb, var(--color-tag-beauty) 30%, var(--color-background));
   text-align: center;
 }
 

@@ -1,8 +1,15 @@
-/* Shared by every screen: phone width, centered on bigger screens */
+/* The whole app sits in this column: phone width, centered on bigger screens */
+.column {
+  min-height: 100dvh;
+  max-width: var(--column-width);
+  margin: 0 auto;
+  padding: var(--safe-top) 0 var(--safe-bottom);
+  background: var(--color-background);
+}
+
+/* Shared by every screen */
 .screen {
   min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
-  max-width: 480px;
-  margin: 0 auto;
   padding: 28px 20px;
 }
 

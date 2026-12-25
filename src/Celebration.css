@@ -9,10 +9,10 @@
   --color-ink: #2B1E27;
 
   width: 100%;
-  max-width: none;
+  max-width: var(--column-width);
   height: 100dvh;
   max-height: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   overflow: hidden auto;
   border: 0;
@@ -20,13 +20,23 @@
   color: var(--color-on-night);
 }
 
+/* The frame beside it keeps its own color. Browsers normally darken it a little. */
+.celebration::backdrop {
+  background: none;
+}
+
+/* On a computer its scrollbar sits inside the column, so it gets a quiet plum */
+@media (min-width: 481px) {
+  .celebration {
+    scrollbar-color: color-mix(in srgb, var(--color-on-night) 30%, var(--color-velvet)) transparent;
+  }
+}
+
 .celebration-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 480px;
   min-height: 100%;
-  margin: 0 auto;
   padding: calc(36px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
   text-align: center;
 }
