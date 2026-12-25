@@ -22,8 +22,8 @@
       const isDark = chosen === 'dark' || (chosen !== 'light' && phoneIsDark)
       document.documentElement.dataset.appearance = isDark ? 'dark' : 'light'
 
-      // Coco says hello (Opening.jsx) when the app starts fresh: not after a reload,
-      // and not before the welcome, where Coco already waves.
+      // Coco shows for a moment (Opening.jsx) when the app starts fresh: not after a reload,
+      // and not before the welcome, where Coco says hello.
       // 'pink' is for the installed app, where the phone shows its own pink screen first.
       const startsFresh = performance.getEntriesByType('navigation')[0]?.type === 'navigate'
       if (startsFresh && localStorage.getItem('dear-things:welcomed')) {

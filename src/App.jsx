@@ -50,7 +50,7 @@ const BACK_LABELS = {
 // The app in its column, with the frame around it
 export default function App() {
   const [language, setLanguage] = useState(getLanguage)
-  // index.html already decided if Coco says hello, before anything was drawn
+  // index.html already decided if Coco shows first, before anything was drawn
   const [saysHello, setSaysHello] = useState('hello' in document.documentElement.dataset)
 
   // Changing the state makes React draw every text again, now in the new language

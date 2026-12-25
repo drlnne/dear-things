@@ -6,7 +6,7 @@ import './Opening.css'
 // How long it stays, in milliseconds. The last 300 are the fade-out in Opening.css.
 const HELLO_TIME = 1200
 
-// Coco waves hello on top of the first screen, each time the app starts fresh.
+// Coco sits on top of the first screen for a moment, each time the app starts fresh.
 // index.html decides when. Screen readers skip it: the app underneath is already there for them.
 export default function Opening({ onDone }) {
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function Opening({ onDone }) {
 
   return (
     <div className="opening" aria-hidden="true" onClick={onDone}>
-      <Coco pose="hello" />
+      <Coco pose="sit" />
       <p>{t('app.name')}</p>
     </div>
   )

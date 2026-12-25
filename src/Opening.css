@@ -35,7 +35,7 @@ html[data-hello='pink'] body:has(#root:empty) {
   background: var(--color-splash);
 }
 
-/* With reduced motion, Coco keeps still and the app simply replaces this screen */
+/* With reduced motion, the app simply replaces this screen */
 @media (prefers-reduced-motion: no-preference) {
   .opening {
     animation: opening-out 300ms 900ms ease-in forwards;
@@ -55,11 +55,6 @@ html[data-hello='pink'] body:has(#root:empty) {
   /* In dark mode, Coco waits until most of the pink is gone */
   html[data-hello='pink'][data-appearance='dark'] .opening > * {
     animation-delay: 150ms;
-  }
-
-  /* A bit quicker than on the welcome screen, so both waves fit */
-  .opening .coco-wave {
-    animation-duration: 2.2s;
   }
 }
 
