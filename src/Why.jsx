@@ -1,5 +1,6 @@
 import { t } from './i18n/index.js'
 import Icon from './Icon.jsx'
+import Leaf from './Leaf.jsx'
 import './Why.css'
 
 // Where each source can be read. doi.org links are permanent addresses for studies.
@@ -12,6 +13,12 @@ const SOURCES = {
   carter: 'https://doi.org/10.1037/a0017145',
   vanboven: 'https://doi.org/10.1037/0022-3514.85.6.1193',
   macarthur: 'https://www.ellenmacarthurfoundation.org/a-new-textiles-economy',
+  wiedemann: 'https://doi.org/10.1007/s11367-021-01909-x',
+  klepp: 'https://doi.org/10.3390/su12156219',
+  eea: 'https://www.eea.europa.eu/en/analysis/publications/europes-consumption-in-a-circular-economy-the-benefits-of-longer-lasting-electronics',
+  eeb: 'https://eeb.org/wp-content/uploads/2019/09/Coolproducts-report.pdf',
+  klein: 'https://doi.org/10.3390/su17031056',
+  gatt: 'https://doi.org/10.1016/j.rcradv.2022.200098',
 }
 
 // Each finding is the name of its text, and the source it comes from.
@@ -49,6 +56,26 @@ const LENSES = [
   },
 ]
 
+// The long life goals behind the small leaf, each with what backs it up
+const GOALS = [
+  {
+    name: 'clothes',
+    findings: [
+      { text: 'wears', source: 'wiedemann' },
+      { text: 'average', source: 'klepp' },
+    ],
+  },
+  {
+    name: 'tech',
+    findings: [
+      { text: 'replaced', source: 'eea' },
+      { text: 'keep', source: 'eeb' },
+    ],
+  },
+  { name: 'beauty', findings: [{ text: 'left', source: 'klein' }] },
+  { name: 'stationery', findings: [{ text: 'refill', source: 'gatt' }] },
+]
+
 // Opens in a new tab, so the app stays open behind it
 function SourceLink({ source, children }) {
   return (
@@ -56,6 +83,16 @@ function SourceLink({ source, children }) {
       {children}
       <span className="visually-hidden"> {t('why.newTab')}</span>
     </a>
+  )
+}
+
+// A text, followed by a link to its source when it has one
+function Finding({ text, source, label = source }) {
+  return (
+    <p>
+      {t(text)}{' '}
+      {source && <SourceLink source={source}>{t(`why.source.${label}`)}</SourceLink>}
+    </p>
   )
 }
 
@@ -82,14 +119,33 @@ export default function Why({ backLabel, onBack }) {
               <p>{t(`why.${name}.tagline`)}</p>
             </div>
           </header>
-          {findings.map(({ text, source, label = source }) => (
-            <p key={text}>
-              {t(`why.${name}.${text}`)}{' '}
-              {source && <SourceLink source={source}>{t(`why.source.${label}`)}</SourceLink>}
-            </p>
+          {findings.map(({ text, ...finding }) => (
+            <Finding key={text} text={`why.${name}.${text}`} {...finding} />
           ))}
         </section>
       ))}
+
+      <section className="why-lens">
+        <header>
+          <span className="why-lens-icon planet">
+            <Leaf growth={1} />
+          </span>
+          <div>
+            <h2>{t('why.goals.title')}</h2>
+            <p>{t('why.goals.tagline')}</p>
+          </div>
+        </header>
+        <p>{t('why.goals.intro')}</p>
+        {GOALS.map(({ name, findings }) => (
+          <div key={name} className="why-goal">
+            <h3>{t(`why.goals.${name}`)}</h3>
+            <p className="why-solid">{t(`why.goals.${name}.solid`)}</p>
+            {findings.map(({ text, ...finding }) => (
+              <Finding key={text} text={`why.goals.${name}.${text}`} {...finding} />
+            ))}
+          </div>
+        ))}
+      </section>
 
       <p className="why-question">{t('why.question')}</p>
 

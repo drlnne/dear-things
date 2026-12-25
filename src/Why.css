@@ -75,6 +75,27 @@
   background: var(--color-tag-tech);
 }
 
+/* One long life goal, with how solid it is */
+.why-goal {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.why-goal h3 {
+  font-size: 1.1rem;
+}
+
+.why-goal .why-solid {
+  justify-self: start;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--color-tag-tech);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
 /* The padding makes a small link easier to tap, without moving the text */
 .why-lens a {
   padding: 8px 0;

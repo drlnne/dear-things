@@ -11,6 +11,7 @@ import { formatDate, formatDay, formatPrice, t, tCount } from './i18n/index.js'
 import Icon from './Icon.jsx'
 import LevelTag from './LevelTag.jsx'
 import LogButton from './LogButton.jsx'
+import LongLife from './LongLife.jsx'
 import ProgressBar from './ProgressBar.jsx'
 import './ItemDetails.css'
 
@@ -113,6 +114,8 @@ export default function ItemDetails({
         />
         <Fact label={t(`details.last.${unit}`)} value={getLastUsedText(item)} />
       </dl>
+
+      <LongLife item={item} />
 
       <CheckIn item={item} />
 

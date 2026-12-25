@@ -1,0 +1,26 @@
+.leaf {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+/* The full leaf, still to grow into */
+.leaf-room {
+  fill: var(--color-tag-tech);
+  stroke: var(--color-moss);
+  stroke-dasharray: 1.6 1.4;
+  stroke-width: 0.6;
+}
+
+/* Grows from the stem, at the bottom left of the drawing */
+.leaf-grown {
+  fill: var(--color-moss);
+  transform-origin: 5.5px 18.5px;
+}
+
+.leaf-vein {
+  fill: none;
+  stroke: var(--color-tag-tech);
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}

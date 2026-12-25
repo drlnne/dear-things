@@ -103,10 +103,12 @@ export function getDaysOwned(item) {
   return Math.max(1, getDaysBetween(item.purchaseDate, item.finishedDate))
 }
 
-// Whole months from the purchase to the finish date: Oct 3 to Dec 2 is 1, to Dec 3 is 2
+// Whole months from the purchase to the finish date, or to today for an active item:
+// Oct 3 to Dec 2 is 1, to Dec 3 is 2
 export function getMonthsOwned(item) {
   const [startYear, startMonth, startDay] = item.purchaseDate.split('-').map(Number)
-  const [endYear, endMonth, endDay] = item.finishedDate.split('-').map(Number)
+  const end = item.finishedDate ?? getToday()
+  const [endYear, endMonth, endDay] = end.split('-').map(Number)
   const months = (endYear - startYear) * 12 + (endMonth - startMonth)
   // The last month only counts once its day is reached
   return endDay < startDay ? months - 1 : months
