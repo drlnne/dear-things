@@ -2,7 +2,7 @@
 
 /* Light mode (the default) */
 :root {
-  color-scheme: light dark;
+  color-scheme: light; /* for what the browser draws itself, like menus */
 
   --color-background: #F3E8EE;
   --color-surface: #FFFAFC;
@@ -27,27 +27,27 @@
   --color-velvet: #6B2050; /* celebration */
 }
 
-/* Dark mode: used when the phone is set to dark.
+/* Dark mode. appearance.js puts data-appearance on the page: "light" or "dark".
    Pink accent, velvet and on-night are the same in both modes, so they are not repeated. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #1F1420;
-    --color-surface: #2C1F2B;
-    --color-surface-2: #3A2A38;
-    --color-line: #44323F;
-    --color-text: #F6ECF2;
-    --color-text-muted: #C2AEBC;
-    --color-primary: #F29BBF;
-    --color-on-primary: #2A1020;
-    --color-night: #3A2A38;
-    --color-moss: #8FD19E;
-    --color-honey: #F2B84B;
-    --color-honey-soft: #3E301A;
-    --color-on-honey-soft: #F2B84B;
-    --color-tag-clothes: #55293D;
-    --color-tag-beauty: #3B3060;
-    --color-tag-tech: #27412F;
-    --color-tag-stationery: #243C52;
-    --color-familiar: #AB98E0;
-  }
+:root[data-appearance='dark'] {
+  color-scheme: dark;
+
+  --color-background: #1F1420;
+  --color-surface: #2C1F2B;
+  --color-surface-2: #3A2A38;
+  --color-line: #44323F;
+  --color-text: #F6ECF2;
+  --color-text-muted: #C2AEBC;
+  --color-primary: #F29BBF;
+  --color-on-primary: #2A1020;
+  --color-night: #3A2A38;
+  --color-moss: #8FD19E;
+  --color-honey: #F2B84B;
+  --color-honey-soft: #3E301A;
+  --color-on-honey-soft: #F2B84B;
+  --color-tag-clothes: #55293D;
+  --color-tag-beauty: #3B3060;
+  --color-tag-tech: #27412F;
+  --color-tag-stationery: #243C52;
+  --color-familiar: #AB98E0;
 }

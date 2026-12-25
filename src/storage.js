@@ -5,6 +5,8 @@ const ITEMS_KEY = 'dear-things:items'
 const LANGUAGE_KEY = 'dear-things:language'
 const WELCOMED_KEY = 'dear-things:welcomed'
 const SORT_KEY = 'dear-things:sort'
+// index.html reads this one too, before the app starts
+const APPEARANCE_KEY = 'dear-things:appearance'
 
 export function loadItems() {
   const saved = localStorage.getItem(ITEMS_KEY)
@@ -41,4 +43,13 @@ export function loadSort() {
 
 export function saveSort(sort) {
   localStorage.setItem(SORT_KEY, sort)
+}
+
+// "auto", "light" or "dark", or null if none was chosen yet
+export function loadAppearance() {
+  return localStorage.getItem(APPEARANCE_KEY)
+}
+
+export function saveAppearance(appearance) {
+  localStorage.setItem(APPEARANCE_KEY, appearance)
 }

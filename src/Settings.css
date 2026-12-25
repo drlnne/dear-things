@@ -3,14 +3,14 @@
   font-size: 2.1rem;
 }
 
-.languages {
+.setting {
   min-width: 0;
   margin: 24px 0 0;
   padding: 0;
   border: 0;
 }
 
-.languages legend {
+.setting legend {
   padding: 0 0 10px 4px;
   font-family: var(--font-heading);
   font-size: 1.15rem;

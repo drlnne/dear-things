@@ -13,6 +13,15 @@
     <meta name="apple-mobile-web-app-title" content="Dear Things" />
     <meta name="theme-color" content="#F3E8EE" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1F1420" media="(prefers-color-scheme: dark)" />
+
+    <!-- Picks light or dark before anything is drawn, so the wrong one never flashes.
+         It can't wait for the app to load. After that, src/appearance.js takes over. -->
+    <script>
+      const chosen = localStorage.getItem('dear-things:appearance')
+      const phoneIsDark = matchMedia('(prefers-color-scheme: dark)').matches
+      const isDark = chosen === 'dark' || (chosen !== 'light' && phoneIsDark)
+      document.documentElement.dataset.appearance = isDark ? 'dark' : 'light'
+    </script>
   </head>
   <body>
     <!-- React puts the whole app inside this div -->

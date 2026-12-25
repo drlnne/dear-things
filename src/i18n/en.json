@@ -25,6 +25,10 @@
 
   "settings.title": "Settings",
   "settings.language": "Language",
+  "settings.appearance": "Appearance",
+  "appearance.auto": "Auto",
+  "appearance.light": "Light",
+  "appearance.dark": "Dark",
   "language.en": "English",
   "language.fr": "Français",
 
