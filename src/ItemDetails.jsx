@@ -7,7 +7,8 @@ import {
   isTreasured,
 } from './calculations.js'
 import { getCostText, getProgressText } from './itemText.js'
-import { formatDate, formatDay, formatPrice, t, tCount } from './i18n/index.js'
+import { getReturnMonth, isResting } from './seasons.js'
+import { formatDate, formatDay, formatMonth, formatPrice, t, tCount } from './i18n/index.js'
 import Icon from './Icon.jsx'
 import LevelTag from './LevelTag.jsx'
 import LogButton from './LogButton.jsx'
@@ -95,7 +96,12 @@ export default function ItemDetails({
           date: formatDate(item.purchaseDate),
         })}
       </p>
-      {!isActive && <p className="details-finished">{t('details.finished')}</p>}
+      {!isActive && <p className="details-status">{t('details.finished')}</p>}
+      {isResting(item) && (
+        <p className="details-status">
+          {t('details.resting', { month: formatMonth(getReturnMonth(item)) })}
+        </p>
+      )}
 
       <section className="arch">
         <LevelTag item={item} />

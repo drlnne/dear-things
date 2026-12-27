@@ -65,6 +65,23 @@
   outline-offset: 3px;
 }
 
+/* No frame after a tap or a click, only when someone uses the keyboard (see keyboard.js) */
+html:not([data-keyboard]) .today-item:has(input:focus-visible) {
+  outline: none;
+}
+
+/* Out of season: only an outline, like in the list */
+.today-resting .today-item:not(:has(input:checked)) {
+  border: 1px dashed var(--color-tag-beauty);
+  padding: 15px;
+  background: none;
+}
+
+.today-more {
+  display: block;
+  margin: 12px auto 0;
+}
+
 .today-check {
   position: absolute;
   top: 12px;

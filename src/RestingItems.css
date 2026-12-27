@@ -1,0 +1,59 @@
+.resting {
+  margin-top: 14px;
+}
+
+.resting h2 button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 40px 10px 12px;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+  font-variation-settings: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resting h2 button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.resting-until {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+/* The arrow points down when closed, and up when open, like "More details" */
+.resting h2 svg {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  color: var(--color-primary);
+  transform: rotate(90deg);
+}
+
+.resting h2 [aria-expanded='true'] svg {
+  transform: rotate(-90deg);
+}
+
+.item-list .resting ul {
+  margin-top: 6px;
+}
+
+/* Only an outline instead of a filled card: still there, but quieter.
+   The border takes 1px from the padding, so the card keeps its size. */
+.resting .card {
+  padding: 11px;
+  border: 1px dashed var(--color-tag-beauty);
+  background: none;
+}

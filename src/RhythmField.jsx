@@ -25,6 +25,7 @@ export default function RhythmField({ label, times, per, error, onChangeTimes, o
       </div>
       <Choices
         name="rhythm-per"
+        soft
         options={Object.keys(PERIOD_DAYS).map((period) => ({
           value: period,
           label: t(`rhythm.per.${period}`),

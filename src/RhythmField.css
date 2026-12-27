@@ -19,14 +19,3 @@
   padding: 0 10px;
   text-align: center;
 }
-
-/* Softer than in Settings, so the pills don't compete with the save button */
-.rhythm .choice {
-  min-height: 48px;
-  border-radius: 24px;
-}
-
-.rhythm .choice:has(input:checked) {
-  background: var(--color-tag-beauty);
-  color: var(--color-text);
-}

@@ -1,4 +1,5 @@
-import { getDaysBetween, getToday } from './calculations.js'
+import { getToday } from './calculations.js'
+import { isRestDay } from './seasons.js'
 
 // The rules for the usual rhythm (US18). No screens and no saving in here.
 //
@@ -9,12 +10,32 @@ import { getDaysBetween, getToday } from './calculations.js'
 export const PERIOD_DAYS = { day: 1, week: 7, month: 30 }
 export const MOST_TIMES = 99
 
+// "2026-12-30" plus 3 days gives "2027-01-02"
+function addDays(date, days) {
+  const result = new Date(date)
+  result.setUTCDate(result.getUTCDate() + days)
+  return result.toISOString().slice(0, 10)
+}
+
+// The full days that aren't counted yet, as a list of dates. Today is not over, so it waits.
+function getOpenDays(item) {
+  const days = []
+  for (let day = item.rhythm.since; day < getToday(); day = addDays(day, 1)) days.push(day)
+  return days
+}
+
+// The same days, without the ones the item was resting (US31)
+function getSeasonDays(item) {
+  return getOpenDays(item).filter((day) => !isRestDay(item.season, day))
+}
+
 // 3 times per week is 3/7 of a use per day. Computers are not exact with such numbers,
 // so we count in sevenths: each day adds 3, and every full 7 is one use.
 // What is left over is carried to the next count, so no use gets lost.
-function countRhythm({ times, per, since, carry }) {
-  const days = Math.max(0, getDaysBetween(since, getToday()))
-  const parts = times * days + carry
+function countRhythm(item) {
+  const { times, per, carry } = item.rhythm
+  const days = getSeasonDays(item)
+  const parts = times * days.length + carry
   const uses = Math.floor(parts / PERIOD_DAYS[per])
   return { days, uses, carry: parts - uses * PERIOD_DAYS[per] }
 }
@@ -22,9 +43,9 @@ function countRhythm({ times, per, since, carry }) {
 // How many uses to suggest. The uses logged with +1 on those same days already count.
 export function getSuggestedUses(item) {
   if (!item.rhythm || item.status !== 'active') return 0
-  const today = getToday()
-  const logged = item.loggedUses.filter((date) => date >= item.rhythm.since && date < today)
-  return Math.max(0, countRhythm(item.rhythm).uses - logged.length)
+  const { days, uses } = countRhythm(item)
+  const logged = item.loggedUses.filter((date) => days.includes(date))
+  return Math.max(0, uses - logged.length)
 }
 
 // The items with uses to suggest: [{ item, uses }]
@@ -34,20 +55,14 @@ export function getSuggestions(items) {
     .filter((suggestion) => suggestion.uses > 0)
 }
 
-// "2026-12-30" plus 3 days gives "2027-01-02"
-function addDays(date, days) {
-  const result = new Date(date)
-  result.setUTCDate(result.getUTCDate() + days)
-  return result.toISOString().slice(0, 10)
-}
-
 // Gives a copy of the item with these uses added, spread evenly over the days since
-// the last count. Counting starts again from today, also when uses is 0.
+// the last count, without the days it was resting. Counting starts again from today,
+// also when uses is 0.
 export function addSuggestedUses(item, uses) {
-  const { since } = item.rhythm
-  const { days, carry } = countRhythm(item.rhythm)
-  const dates = Array.from({ length: uses }, (_, index) =>
-    addDays(since, Math.floor(((index + 0.5) * days) / uses)),
+  const { days, carry } = countRhythm(item)
+  const dates = Array.from(
+    { length: uses },
+    (_, index) => days[Math.floor(((index + 0.5) * days.length) / uses)],
   )
   return {
     ...item,
@@ -64,6 +79,14 @@ export function changeRhythm(rhythm, choice) {
   if (rhythm.times === choice.times && rhythm.per === choice.per) return rhythm
   // The days that aren't counted yet will follow the new rhythm
   return { ...choice, since: rhythm.since, carry: 0 }
+}
+
+// The rhythm to keep when an item gets another season. Without this, the months it rested
+// would suddenly count. So counting starts after its last day of rest.
+export function skipRestDays(item) {
+  const lastRestDay = item.rhythm && getOpenDays(item).findLast((day) => isRestDay(item.season, day))
+  if (!lastRestDay) return item.rhythm
+  return { ...item.rhythm, since: addDays(lastRestDay, 1), carry: 0 }
 }
 
 // About how long it takes to reach a number of uses: { count, unit }, such as 7 months.

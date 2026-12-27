@@ -8,6 +8,7 @@ import Field from './Field.jsx'
 import GoalFields from './GoalFields.jsx'
 import Icon from './Icon.jsx'
 import RhythmField from './RhythmField.jsx'
+import SeasonField from './SeasonField.jsx'
 import './ItemForm.css'
 
 // What the form starts with. Fields hold text, exactly as typed.
@@ -17,6 +18,7 @@ export const EMPTY_FORM = {
   category: null,
   price: '',
   startingUses: '',
+  season: 'all',
   rhythmTimes: '',
   rhythmPer: 'week',
   targetCost: null,
@@ -33,6 +35,7 @@ function fillForm(item) {
     price: formatAmount(item.price),
     purchaseDate: item.purchaseDate,
     startingUses: String(item.startingUses),
+    season: item.season ?? 'all',
     rhythmTimes: item.rhythm ? String(item.rhythm.times) : '',
     rhythmPer: item.rhythm?.per ?? 'week',
     targetCost: item.targetCost,
@@ -51,7 +54,7 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
   )
   const [triedToSave, setTriedToSave] = useState(false)
   // More details starts open when something is filled in there. After that, you open and close it.
-  const [startsOpen] = useState(form.rhythmTimes !== '')
+  const [startsOpen] = useState(form.season !== 'all' || form.rhythmTimes !== '')
   const formElement = useRef(null)
 
   // Errors show only after a first try, then disappear as soon as they are fixed
@@ -87,6 +90,8 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
       price,
       purchaseDate: form.purchaseDate,
       startingUses: parseWholeNumber(form.startingUses) ?? 0,
+      // All year is saved as no season, like the items from before seasons existed
+      season: form.season === 'all' ? undefined : form.season,
       // An empty field means no rhythm
       rhythm: times ? { times, per: form.rhythmPer } : null,
       targetCost: form.targetCost,
@@ -173,6 +178,7 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
           <span className="more-hint">{t('form.more.hint')}</span>
           <Icon name="next" size={20} />
         </summary>
+        <SeasonField value={form.season} onChange={(season) => update({ season })} />
         <div data-field="rhythm">
           <RhythmField
             label={t('rhythm.label')}

@@ -75,6 +75,14 @@ export function formatDay(date) {
   return showDate(date, { weekday: 'short' })
 }
 
+// 4 gives "April" in English and "avril" in French. The year doesn't matter here.
+export function formatMonth(month) {
+  return new Date(Date.UTC(2026, month - 1)).toLocaleDateString(regions[language], {
+    month: 'long',
+    timeZone: 'UTC',
+  })
+}
+
 // Our dates have no time, so UTC stops the time zone from moving them by a day
 function showDate(date, options) {
   return new Date(date).toLocaleDateString(regions[language], {

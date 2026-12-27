@@ -13,7 +13,8 @@ import {
   reactivateItem,
   removeLastUse,
 } from './calculations.js'
-import { addSuggestedUses, changeRhythm } from './rhythm.js'
+import { addSuggestedUses, changeRhythm, skipRestDays } from './rhythm.js'
+import { isResting } from './seasons.js'
 import { changeLanguage, getLanguage, t, tCount } from './i18n/index.js'
 import { SORTS } from './sorting.js'
 import { allowRefresh } from './offline/startOffline.js'
@@ -107,6 +108,9 @@ function Screens({ language, onChangeLanguage }) {
   // can never make things look lost.
   const [sort, setSort] = useState(() => loadSort() ?? SORTS[0])
   const [category, setCategory] = useState('all')
+  // The "Resting" group: true or false after you open or close it, null before that.
+  // It is remembered here, so it stays open while you look at one of its things.
+  const [restingOpen, setRestingOpen] = useState(null)
   const [today, setToday] = useState(getToday)
 
   // Phones keep the app open in the background for days. Coming back on a new day
@@ -118,7 +122,10 @@ function Screens({ language, onChangeLanguage }) {
   }, [])
 
   // A new day counts as opening the app again
-  useEffect(() => setCategory('all'), [today])
+  useEffect(() => {
+    setCategory('all')
+    setRestingOpen(null)
+  }, [today])
 
   // Start each screen from the top
   useEffect(() => {
@@ -236,15 +243,19 @@ function Screens({ language, onChangeLanguage }) {
     }
     // The new item goes first, so it appears at the top of the list
     changeItems([item, ...items])
-    // Otherwise the filter could hide the new item
+    // Otherwise the filter or the closed group could hide the new item
     setCategory('all')
+    if (isResting(item)) setRestingOpen(true)
     goBack()
   }
 
   // The new values replace the old ones. Everything else, like the logged uses, stays.
   function editItem(values) {
     const item = items.find((item) => item.id === view.itemId)
-    changeItem({ ...item, ...values, rhythm: changeRhythm(item.rhythm, values.rhythm) })
+    const rhythm = item.season === values.season ? item.rhythm : skipRestDays(item)
+    const newItem = { ...item, ...values, rhythm: changeRhythm(rhythm, values.rhythm) }
+    changeItem(newItem)
+    if (isResting(newItem)) setRestingOpen(true)
     goBack()
   }
 
@@ -352,6 +363,12 @@ function Screens({ language, onChangeLanguage }) {
     return { title: item.name, text: newLevel || t(`log.done.${getUnit(item)}`) }
   }
 
+  // A closed group may open by itself again, when the new category only has resting things
+  function changeCategory(newCategory) {
+    setCategory(newCategory)
+    setRestingOpen(restingOpen || null)
+  }
+
   function changeSort(newSort) {
     saveSort(newSort)
     setSort(newSort)
@@ -360,6 +377,7 @@ function Screens({ language, onChangeLanguage }) {
   function restoreItems(newItems) {
     changeItems(newItems)
     setCategory('all')
+    setRestingOpen(null)
   }
 
   const backLabel = t(BACK_LABELS[view.from?.screen] ?? 'list.title')
@@ -527,8 +545,10 @@ function Screens({ language, onChangeLanguage }) {
           today={today}
           category={category}
           sort={sort}
-          onChangeCategory={setCategory}
+          restingOpen={restingOpen}
+          onChangeCategory={changeCategory}
           onChangeSort={changeSort}
+          onToggleResting={setRestingOpen}
           onNavigate={navigate}
           onOpen={(itemId) => open({ screen: 'details', itemId, from: view })}
           onOpenSettings={() => open({ screen: 'settings', from: view })}

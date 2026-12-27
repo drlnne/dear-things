@@ -6,6 +6,8 @@
 
   "filter.label": "Afficher",
   "filter.all": "Tout",
+  "resting.title": "En repos",
+  "resting.until": "jusqu’en {month}",
   "sort.label": "Trier par",
   "sort.newest": "Plus récents d’abord",
   "sort.recent": "Utilisés récemment",
@@ -68,6 +70,8 @@
   "today.close": "Fermer",
   "today.question": "Qu’est-ce que tu utilises aujourd’hui ?",
   "today.hint": "Choisis tout, puis note en une fois.",
+  "today.resting.one": "Afficher {count} objet en repos",
+  "today.resting.other": "Afficher {count} objets en repos",
   "today.log.none": "Noter",
   "today.log.one": "Noter {count} objet",
   "today.log.other": "Noter {count} objets",
@@ -112,6 +116,7 @@
 
   "details.bought": "{category} · acheté le {date}",
   "details.finished": "Terminé",
+  "details.resting": "En repos jusqu’en {month}",
   "details.edit": "Modifier",
   "details.toGoal.use.one": "encore {count} pour devenir Trésor",
   "details.toGoal.use.other": "encore {count} pour devenir Trésor",
@@ -317,7 +322,15 @@
   "form.dateEmpty": "jj/mm/aaaa",
   "form.startingUses": "Déjà utilisé environ… (facultatif)",
   "form.more": "Plus de détails",
-  "form.more.hint": "Rythme habituel, facultatif",
+  "form.more.hint": "Saison et rythme habituel, facultatif",
+
+  "season.label": "Quand l’utilises-tu ?",
+  "season.all": "Toute l’année",
+  "season.warm": "Beaux jours",
+  "season.cold": "Mois froids",
+  "season.hint.all": "Il reste dans ta liste de janvier à décembre.",
+  "season.hint.warm": "D’avril à octobre. Il se repose les autres mois.",
+  "season.hint.cold": "D’octobre à avril. Il se repose les autres mois.",
 
   "rhythm.label": "Rythme habituel (facultatif)",
   "rhythm.about": "Environ",

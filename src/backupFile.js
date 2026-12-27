@@ -1,6 +1,7 @@
 import { SUGGESTED_COST, getToday } from './calculations.js'
 import { FEELINGS, SOURCES, isAnswer } from './checkIn.js'
 import { MOST_TIMES, PERIOD_DAYS } from './rhythm.js'
+import { SEASONS } from './seasons.js'
 
 // The backup file: making it, locking it with a password, and checking it.
 // Nothing in here changes the saved items.
@@ -102,6 +103,8 @@ function isItem(item) {
     isAmount(item.targetCost) &&
     isCount(item.targetUses, 1) &&
     isRhythm(item.rhythm) &&
+    // Also optional: things for all year have no season
+    (item.season === undefined || SEASONS.includes(item.season)) &&
     isAnswer(item.feeling, FEELINGS) &&
     isAnswer(item.source, SOURCES) &&
     (item.status === 'active' || (item.status === 'finished' && isDate(item.finishedDate)))

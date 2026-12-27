@@ -18,8 +18,10 @@ export default function ItemList({
   today,
   category,
   sort,
+  restingOpen,
   onChangeCategory,
   onChangeSort,
+  onToggleResting,
   onNavigate,
   onOpen,
   onOpenSettings,
@@ -68,8 +70,10 @@ export default function ItemList({
             items={visibleItems}
             category={category}
             sort={sort}
+            restingOpen={restingOpen}
             onChangeCategory={onChangeCategory}
             onChangeSort={onChangeSort}
+            onToggleResting={onToggleResting}
             onOpen={onOpen}
             onLog={onLog}
           />

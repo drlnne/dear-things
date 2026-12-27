@@ -1,17 +1,22 @@
 import { useState } from 'react'
 import { t } from './i18n/index.js'
+import { isResting } from './seasons.js'
 import { ENOUGH_TO_SORT, SORTS, getCategories, sortItems } from './sorting.js'
 import Icon from './Icon.jsx'
 import ItemCard from './ItemCard.jsx'
+import RestingItems from './RestingItems.jsx'
 import './ActiveItems.css'
 
-// The cards on "My things", with a filter and a sort menu once there are enough of them
+// The cards on "My things", with a filter and a sort menu once there are enough of them.
+// Things that are out of season come last, in a group of their own.
 export default function ActiveItems({
   items,
   category,
   sort,
+  restingOpen,
   onChangeCategory,
   onChangeSort,
+  onToggleResting,
   onOpen,
   onLog,
 }) {
@@ -29,6 +34,8 @@ export default function ActiveItems({
   const visible = sorted.filter(
     (item) => shownCategory === 'all' || item.category === shownCategory,
   )
+  const inSeason = visible.filter((item) => !isResting(item))
+  const resting = visible.filter(isResting)
 
   return (
     <>
@@ -71,11 +78,24 @@ export default function ActiveItems({
         </div>
       )}
 
-      <ul>
-        {visible.map((item) => (
-          <ItemCard key={item.id} item={item} onOpen={onOpen} onLog={onLog} />
-        ))}
-      </ul>
+      {inSeason.length > 0 && (
+        <ul>
+          {inSeason.map((item) => (
+            <ItemCard key={item.id} item={item} onOpen={onOpen} onLog={onLog} />
+          ))}
+        </ul>
+      )}
+
+      {resting.length > 0 && (
+        <RestingItems
+          items={resting}
+          // Until you open or close it yourself, it is only open when nothing else is in the list
+          isOpen={restingOpen ?? inSeason.length === 0}
+          onToggle={onToggleResting}
+          onOpen={onOpen}
+          onLog={onLog}
+        />
+      )}
     </>
   )
 }

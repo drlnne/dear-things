@@ -6,6 +6,8 @@
 
   "filter.label": "Show",
   "filter.all": "All",
+  "resting.title": "Resting",
+  "resting.until": "until {month}",
   "sort.label": "Sort by",
   "sort.newest": "Newest first",
   "sort.recent": "Recently used",
@@ -68,6 +70,8 @@
   "today.close": "Close",
   "today.question": "What are you using today?",
   "today.hint": "Tap everything, then log it all at once.",
+  "today.resting.one": "Show {count} resting thing",
+  "today.resting.other": "Show {count} resting things",
   "today.log.none": "Log things",
   "today.log.one": "Log {count} thing",
   "today.log.other": "Log {count} things",
@@ -112,6 +116,7 @@
 
   "details.bought": "{category} · bought {date}",
   "details.finished": "Finished",
+  "details.resting": "Resting until {month}",
   "details.edit": "Edit",
   "details.toGoal.use.one": "{count} use to Treasured",
   "details.toGoal.use.other": "{count} uses to Treasured",
@@ -317,7 +322,15 @@
   "form.dateEmpty": "dd/mm/yyyy",
   "form.startingUses": "Already used about… (optional)",
   "form.more": "More details",
-  "form.more.hint": "Usual rhythm, optional",
+  "form.more.hint": "Season and usual rhythm, optional",
+
+  "season.label": "When do you use it?",
+  "season.all": "All year",
+  "season.warm": "Warm months",
+  "season.cold": "Cold months",
+  "season.hint.all": "It stays in your list from January to December.",
+  "season.hint.warm": "April to October. It rests the other months.",
+  "season.hint.cold": "October to April. It rests the other months.",
 
   "rhythm.label": "Usual rhythm (optional)",
   "rhythm.about": "About",
