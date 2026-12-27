@@ -3,6 +3,7 @@
   margin: 0;
   padding: 0;
   border: 0;
+  text-align: left;
 }
 
 .check-in-question + .check-in-question {
@@ -38,7 +39,20 @@
   color: var(--color-on-primary);
 }
 
-.check-in-answer:focus-visible {
+/* Only with a keyboard. Otherwise the first answer would look chosen when the window opens. */
+.check-in-answer:focus {
+  outline: none;
+}
+
+[data-keyboard] .check-in-answer:focus {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+.check-in-done {
+  margin-top: 24px;
+}
+
+.check-in-done .main-button {
+  width: 100%;
 }

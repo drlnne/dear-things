@@ -33,21 +33,31 @@ function Fact({ label, value }) {
   )
 }
 
-// The answers of the little check-in. Nothing shows when both were skipped.
-function CheckIn({ item }) {
+// The little check-in: a question at first, and your answers once there are any.
+// It is the same button in both cases, so the keyboard stays on it when the window closes.
+function CheckIn({ item, onOpen }) {
   const answered = ['feeling', 'source'].filter((name) => item[name])
-  if (answered.length === 0) return null
+  const isEmpty = answered.length === 0
   return (
     <section>
-      <h2>{t('details.checkIn')}</h2>
-      <dl className="check-in">
-        {answered.map((name) => (
-          <div key={name}>
-            <dt>{t(`details.checkIn.${name}`)}</dt>
-            <dd>{t(`checkIn.${name}.${item[name]}`)}</dd>
-          </div>
-        ))}
-      </dl>
+      {!isEmpty && <h2>{t('details.checkIn')}</h2>}
+      <button
+        type="button"
+        className={isEmpty ? 'check-in check-in-empty' : 'check-in'}
+        onClick={onOpen}
+      >
+        {isEmpty && <Icon name="mind" />}
+        <span className="check-in-lines">
+          {isEmpty && t('details.checkIn.ask')}
+          {answered.map((name) => (
+            <span key={name} className="check-in-line">
+              <span className="check-in-label">{t(`details.checkIn.${name}`)}</span>
+              <span>{t(`checkIn.${name}.${item[name]}`)}</span>
+            </span>
+          ))}
+        </span>
+        <Icon name="next" size={20} />
+      </button>
     </section>
   )
 }
@@ -57,6 +67,7 @@ export default function ItemDetails({
   backLabel,
   onBack,
   onEdit,
+  onOpenCheckIn,
   onLog,
   onFinish,
   onReactivate,
@@ -117,7 +128,7 @@ export default function ItemDetails({
 
       <LongLife item={item} />
 
-      <CheckIn item={item} />
+      <CheckIn item={item} onOpen={onOpenCheckIn} />
 
       <h2>{t(`details.history.${unit}`)}</h2>
       {history.length === 0 ? (

@@ -19,6 +19,7 @@ import { SORTS } from './sorting.js'
 import { allowRefresh } from './offline/startOffline.js'
 import { loadItems, loadSort, loadWelcomed, saveItems, saveSort, saveWelcomed } from './storage.js'
 import Celebration from './Celebration.jsx'
+import CheckInWindow from './CheckInWindow.jsx'
 import DeleteQuestion from './DeleteQuestion.jsx'
 import Estimate from './Estimate.jsx'
 import FinishedReward from './FinishedReward.jsx'
@@ -79,10 +80,11 @@ function Screens({ language, onChangeLanguage }) {
   const [items, setItems] = useState(loadItems)
   // False the first time the app is opened. People who already have items don't need a welcome.
   const [welcomed, setWelcomed] = useState(() => loadWelcomed() || items.length > 0)
-  // What is showing: { screen, itemId, askDelete, step, from }
+  // What is showing: { screen, itemId, askDelete, askCheckIn, step, from }
   // screen is 'welcome', 'items', 'finished', 'add', 'details', 'edit', 'reward', 'settings',
   // 'shelf', 'why', 'today', 'summary' or 'estimate'.
   // askDelete is true while the delete question is open on top of 'edit'.
+  // askCheckIn is true while the check-in is open on top of 'details'.
   // step is the number of the welcome screen, from 1 to 3.
   // from is the view underneath, the one Back returns to.
   // The browser remembers it too (history.state), so a reload stays on the same screen.
@@ -127,10 +129,12 @@ function Screens({ language, onChangeLanguage }) {
     if (welcomed) saveWelcomed()
   }, [welcomed])
 
-  // A new version waits while something is still open: an Undo message or a celebration
+  // A new version waits while something is still open: an Undo message, a celebration
+  // or the check-in
   useEffect(() => {
-    allowRefresh(welcomed && CALM_SCREENS.includes(view.screen) && !lastLog && !celebration)
-  }, [welcomed, view.screen, lastLog, celebration])
+    const isCalm = CALM_SCREENS.includes(view.screen) && !view.askCheckIn
+    allowRefresh(welcomed && isCalm && !lastLog && !celebration)
+  }, [welcomed, view.screen, view.askCheckIn, lastLog, celebration])
 
   // Each new +1 starts a 6 second timer. The returned function cancels the old one.
   useEffect(() => {
@@ -511,6 +515,7 @@ function Screens({ language, onChangeLanguage }) {
           backLabel={backLabel}
           onBack={goBack}
           onEdit={() => open({ screen: 'edit', itemId: openItem.id, from: view })}
+          onOpenCheckIn={() => open({ ...view, askCheckIn: true, from: view })}
           onLog={logUse}
           onFinish={() => finish(openItem)}
           onReactivate={() => changeItem(reactivateItem(openItem))}
@@ -531,6 +536,13 @@ function Screens({ language, onChangeLanguage }) {
           onOpenToday={() => open({ screen: 'today', from: view })}
           onLog={logUse}
           onAddSuggestions={addSuggestions}
+        />
+      )}
+      {openItem && view.askCheckIn && (
+        <CheckInWindow
+          item={openItem}
+          onChange={(answer) => changeItem({ ...openItem, ...answer })}
+          onClose={goBack}
         />
       )}
       <UndoMessage message={getUndoMessage()} onUndo={undoLastLog} />

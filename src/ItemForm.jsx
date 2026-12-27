@@ -4,7 +4,6 @@ import { changeCategory, changePrice } from './goalRules.js'
 import { formatAmount, formatPrice, t } from './i18n/index.js'
 import { validateItem } from './validateItem.js'
 import CategoryField from './CategoryField.jsx'
-import CheckInFields from './CheckInFields.jsx'
 import Field from './Field.jsx'
 import GoalFields from './GoalFields.jsx'
 import Icon from './Icon.jsx'
@@ -20,8 +19,6 @@ export const EMPTY_FORM = {
   startingUses: '',
   rhythmTimes: '',
   rhythmPer: 'week',
-  feeling: null,
-  source: null,
   targetCost: null,
   targetCostText: '',
   targetUses: '',
@@ -38,8 +35,6 @@ function fillForm(item) {
     startingUses: String(item.startingUses),
     rhythmTimes: item.rhythm ? String(item.rhythm.times) : '',
     rhythmPer: item.rhythm?.per ?? 'week',
-    feeling: item.feeling ?? null,
-    source: item.source ?? null,
     targetCost: item.targetCost,
     targetCostText: formatPrice(item.targetCost),
     targetUses: String(item.targetUses),
@@ -55,6 +50,8 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
     item ? fillForm(item) : { ...EMPTY_FORM, purchaseDate: getToday(), ...draft },
   )
   const [triedToSave, setTriedToSave] = useState(false)
+  // More details starts open when something is filled in there. After that, you open and close it.
+  const [startsOpen] = useState(form.rhythmTimes !== '')
   const formElement = useRef(null)
 
   // Errors show only after a first try, then disappear as soon as they are fixed
@@ -73,14 +70,17 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
     const problems = validateItem(form)
     const firstProblem = Object.keys(problems)[0]
     if (firstProblem) {
-      // Bring the first field to fix into view
-      formElement.current.querySelector(`[data-field="${firstProblem}"] input`).focus()
+      // Bring the first field to fix into view. A field in a closed "More details" can't be
+      // reached, so that opens first.
+      const field = formElement.current.querySelector(`[data-field="${firstProblem}"] input`)
+      field.closest('details')?.setAttribute('open', '')
+      field.focus()
       return
     }
 
     const times = parseWholeNumber(form.rhythmTimes)
 
-    // Only what is in the form. The logged uses and the status are not touched here.
+    // Only what is in the form. The logged uses, the check-in and the status are not touched here.
     onSave({
       name: form.name.trim(),
       category: form.category,
@@ -89,8 +89,6 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
       startingUses: parseWholeNumber(form.startingUses) ?? 0,
       // An empty field means no rhythm
       rhythm: times ? { times, per: form.rhythmPer } : null,
-      feeling: form.feeling,
-      source: form.source,
       targetCost: form.targetCost,
       targetUses: parseWholeNumber(form.targetUses),
     })
@@ -166,20 +164,26 @@ export default function ItemForm({ item, draft, onSave, onCancel, onDelete, onEs
         />
       </div>
 
-      <div data-field="rhythm">
-        <RhythmField
-          label={t('rhythm.label')}
-          times={form.rhythmTimes}
-          per={form.rhythmPer}
-          error={errors.rhythm}
-          onChangeTimes={(rhythmTimes) => update({ rhythmTimes })}
-          onChangePer={(rhythmPer) => update({ rhythmPer })}
-        />
-      </div>
-
-      <CheckInFields form={form} onChange={update} />
-
       {form.category && <GoalFields form={form} errors={errors} onChange={update} />}
+
+      {/* The browser opens and closes this by itself. What was typed stays when it closes. */}
+      <details className="more" open={startsOpen}>
+        <summary>
+          <span className="more-title">{t('form.more')}</span>
+          <span className="more-hint">{t('form.more.hint')}</span>
+          <Icon name="next" size={20} />
+        </summary>
+        <div data-field="rhythm">
+          <RhythmField
+            label={t('rhythm.label')}
+            times={form.rhythmTimes}
+            per={form.rhythmPer}
+            error={errors.rhythm}
+            onChangeTimes={(rhythmTimes) => update({ rhythmTimes })}
+            onChangePer={(rhythmPer) => update({ rhythmPer })}
+          />
+        </div>
+      </details>
 
       <button type="submit" className="main-button">
         {t('form.save')}

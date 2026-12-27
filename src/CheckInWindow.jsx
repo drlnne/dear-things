@@ -1,6 +1,7 @@
 import { FEELINGS, SOURCES } from './checkIn.js'
 import { t } from './i18n/index.js'
-import './CheckInFields.css'
+import Question from './Question.jsx'
+import './CheckInWindow.css'
 
 // One question with its pills. Tapping the chosen pill again removes the answer,
 // so these are buttons that are on or off, not radio buttons.
@@ -26,23 +27,26 @@ function CheckInQuestion({ name, answers, value, onChange }) {
 }
 
 // How you felt when you bought it, and where you first saw it. Both can be skipped.
-export default function CheckInFields({ form, onChange }) {
+// Each answer is saved as soon as it is tapped, so Done only closes the window.
+export default function CheckInWindow({ item, onChange, onClose }) {
   return (
-    <section className="form-card">
-      <h2>{t('checkIn.title')}</h2>
-      <p className="form-card-hint">{t('checkIn.hint')}</p>
+    <Question title={t('checkIn.title')} text={t('checkIn.hint')} onClose={onClose}>
       <CheckInQuestion
         name="feeling"
         answers={FEELINGS}
-        value={form.feeling}
+        value={item.feeling}
         onChange={(feeling) => onChange({ feeling })}
       />
       <CheckInQuestion
         name="source"
         answers={SOURCES}
-        value={form.source}
+        value={item.source}
         onChange={(source) => onChange({ source })}
       />
-    </section>
+      {/* In a form like this, the button closes the window without any extra code */}
+      <form method="dialog" className="check-in-done">
+        <button className="main-button">{t('checkIn.done')}</button>
+      </form>
+    </Question>
   )
 }

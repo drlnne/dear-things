@@ -9,6 +9,7 @@ export function isRhythmValid(text) {
 }
 
 // Checks the form and returns the text key of each error, by field.
+// The checks follow the order on the screen, because the first problem is shown first.
 // An empty object means everything is fine.
 export function validateItem(form) {
   const errors = {}
@@ -27,13 +28,13 @@ export function validateItem(form) {
     errors.startingUses = 'error.startingUses'
   }
 
-  if (!isRhythmValid(form.rhythmTimes)) errors.rhythm = 'error.rhythm'
-
   // The goal only exists once there is a category, and its uses need a price
   if (form.category && form.targetCost === null) errors.targetCost = 'error.targetCost'
   if (form.category && price !== null && !parseWholeNumber(form.targetUses)) {
     errors.targetUses = 'error.targetUses'
   }
+
+  if (!isRhythmValid(form.rhythmTimes)) errors.rhythm = 'error.rhythm'
 
   return errors
 }

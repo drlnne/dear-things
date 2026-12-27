@@ -132,6 +132,7 @@
   "details.last.days.one": "{count} day ago",
   "details.last.days.other": "{count} days ago",
   "details.checkIn": "Check-in",
+  "details.checkIn.ask": "How did it come into your life?",
   "details.checkIn.feeling": "Feeling",
   "details.checkIn.source": "First seen",
   "details.history.use": "Logged uses",
@@ -315,6 +316,8 @@
   "form.purchaseDate": "Bought on",
   "form.dateEmpty": "dd/mm/yyyy",
   "form.startingUses": "Already used about… (optional)",
+  "form.more": "More details",
+  "form.more.hint": "Usual rhythm, optional",
 
   "rhythm.label": "Usual rhythm (optional)",
   "rhythm.about": "About",
@@ -362,6 +365,7 @@
 
   "checkIn.title": "A little check-in",
   "checkIn.hint": "No judgment, and you can skip it.",
+  "checkIn.done": "Done",
   "checkIn.feeling.question": "How were you feeling when you bought it?",
   "checkIn.feeling.calm": "Calm",
   "checkIn.feeling.happy": "Happy",

@@ -132,6 +132,7 @@
   "details.last.days.one": "il y a {count} jour",
   "details.last.days.other": "il y a {count} jours",
   "details.checkIn": "Au moment de l’achat",
+  "details.checkIn.ask": "Comment cet objet est-il entré dans ta vie ?",
   "details.checkIn.feeling": "Humeur",
   "details.checkIn.source": "Découverte",
   "details.history.use": "Utilisations ajoutées",
@@ -315,6 +316,8 @@
   "form.purchaseDate": "Acheté le",
   "form.dateEmpty": "jj/mm/aaaa",
   "form.startingUses": "Déjà utilisé environ… (facultatif)",
+  "form.more": "Plus de détails",
+  "form.more.hint": "Rythme habituel, facultatif",
 
   "rhythm.label": "Rythme habituel (facultatif)",
   "rhythm.about": "Environ",
@@ -362,6 +365,7 @@
 
   "checkIn.title": "Au moment de l’achat",
   "checkIn.hint": "Sans jugement, et c’est facultatif.",
+  "checkIn.done": "C’est bon",
   "checkIn.feeling.question": "Quelle était ton humeur ?",
   "checkIn.feeling.calm": "Calme",
   "checkIn.feeling.happy": "Joie",

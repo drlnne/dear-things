@@ -132,7 +132,7 @@
   outline-offset: 3px;
 }
 
-/* The white cards: the check-in and the treasure goal */
+/* The white card of the treasure goal */
 .form-card {
   padding: 20px 18px;
   border-radius: 40px;
@@ -173,6 +173,57 @@
   height: 52px;
   margin-top: 22px;
   color: var(--color-primary);
+}
+
+/* More details: a row that opens and closes */
+.more summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px 20px 10px 22px;
+  border-radius: 32px;
+  background: var(--color-surface-2);
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Safari's own little triangle */
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.more-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.more-hint {
+  grid-row: 2;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+/* The arrow points down when closed, and up when open */
+.more summary svg {
+  grid-area: 1 / 2 / 3 / 3;
+  color: var(--color-primary);
+  transform: rotate(90deg);
+}
+
+.more[open] summary svg {
+  transform: rotate(-90deg);
+}
+
+.more[open] summary {
+  margin-bottom: 16px;
 }
 
 /* Pushes the save button to the bottom of the screen */
