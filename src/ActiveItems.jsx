@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { t } from './i18n/index.js'
 import { isResting } from './seasons.js'
 import { ENOUGH_TO_SORT, SORTS, getCategories, sortItems } from './sorting.js'
+import CategoryFilter from './CategoryFilter.jsx'
 import Icon from './Icon.jsx'
 import ItemCard from './ItemCard.jsx'
 import RestingItems from './RestingItems.jsx'
@@ -41,21 +42,11 @@ export default function ActiveItems({
     <>
       {hasTools && (
         <div className="list-tools">
-          <fieldset className="filter">
-            <legend className="visually-hidden">{t('filter.label')}</legend>
-            {['all', ...categories].map((option) => (
-              <label key={option} className="filter-choice">
-                <input
-                  type="radio"
-                  name="filter"
-                  className="visually-hidden"
-                  checked={shownCategory === option}
-                  onChange={() => onChangeCategory(option)}
-                />
-                {t(option === 'all' ? 'filter.all' : `category.${option}`)}
-              </label>
-            ))}
-          </fieldset>
+          <CategoryFilter
+            categories={categories}
+            chosen={shownCategory}
+            onChange={onChangeCategory}
+          />
 
           {/* A real select, so the phone shows its own menu */}
           <label className="sort">

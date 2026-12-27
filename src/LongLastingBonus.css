@@ -43,10 +43,6 @@
   white-space: nowrap;
 }
 
-.bonus-time {
-  font-size: 0.6875rem;
-}
-
 .bonus-bar {
   width: 100%;
   max-width: 44px;

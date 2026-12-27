@@ -1,6 +1,8 @@
-import { getProgress, isTreasured } from './calculations.js'
+import { getProgress, getToday, isTreasured } from './calculations.js'
+import { addDays } from './rhythm.js'
 
-// The rules for filtering and sorting "My things" (US21). No screens and no saving in here.
+// The rules for filtering and sorting "My things" (US21) and "Log today" (US33).
+// No screens and no saving in here.
 
 export const SORTS = ['newest', 'recent', 'waiting', 'closest']
 export const CATEGORIES = ['clothes', 'beauty', 'tech', 'stationery']
@@ -26,6 +28,17 @@ const RULES = {
 // in that order, so "newest" needs no rule and every tie shows the newest first.
 export function sortItems(items, sort) {
   return RULES[sort] ? [...items].sort(RULES[sort]) : [...items]
+}
+
+// For "Log today": the things you used most in the 30 days before today come first.
+// Today doesn't count, so nothing moves when you come back to change what you just logged.
+export function sortByHabit(items) {
+  const today = getToday()
+  const start = addDays(today, -30)
+  const countUses = (item) =>
+    item.loggedUses.filter((date) => date >= start && date < today).length
+  const counts = new Map(items.map((item) => [item.id, countUses(item)]))
+  return [...items].sort((a, b) => counts.get(b.id) - counts.get(a.id))
 }
 
 // The categories these items have, always in the same order

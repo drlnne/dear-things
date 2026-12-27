@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import {
   getDaysSinceLastUse,
   getLevel,
@@ -64,6 +65,55 @@ function CheckIn({ item, onOpen }) {
   )
 }
 
+const SHORT_HISTORY = 5
+
+// The logged uses, latest first. A long list starts short, and a button brings in the rest.
+function History({ item }) {
+  const [showsAll, setShowsAll] = useState(false)
+  const firstOlderUse = useRef(null)
+  const unit = getUnit(item)
+  const history = getUseHistory(item)
+  const isShort = history.length > SHORT_HISTORY && !showsAll
+
+  // The button is gone after the tap, so the keyboard moves on to the first use it brought in
+  useEffect(() => {
+    if (showsAll) firstOlderUse.current?.focus({ preventScroll: true })
+  }, [showsAll])
+
+  return (
+    <section>
+      <h2>{t(`details.history.${unit}`)}</h2>
+      {history.length === 0 ? (
+        <p className="history-empty">{t('details.history.empty')}</p>
+      ) : (
+        <ul className="history">
+          {(isShort ? history.slice(0, SHORT_HISTORY) : history).map((use, index) => (
+            <li
+              key={use.number}
+              ref={index === SHORT_HISTORY ? firstOlderUse : undefined}
+              tabIndex={index === SHORT_HISTORY ? -1 : undefined}
+            >
+              <span>{formatDay(use.date)}</span>
+              <span className="history-number">
+                {t(`details.history.number.${unit}`, { number: use.number })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {isShort && (
+        <button
+          type="button"
+          className="text-button history-more"
+          onClick={() => setShowsAll(true)}
+        >
+          {t('details.history.all', { count: history.length })}
+        </button>
+      )}
+    </section>
+  )
+}
+
 export default function ItemDetails({
   item,
   backLabel,
@@ -75,7 +125,6 @@ export default function ItemDetails({
   onReactivate,
 }) {
   const unit = getUnit(item)
-  const history = getUseHistory(item)
   const isActive = item.status === 'active'
 
   return (
@@ -137,21 +186,7 @@ export default function ItemDetails({
 
       <CheckIn item={item} onOpen={onOpenCheckIn} />
 
-      <h2>{t(`details.history.${unit}`)}</h2>
-      {history.length === 0 ? (
-        <p className="history-empty">{t('details.history.empty')}</p>
-      ) : (
-        <ul className="history">
-          {history.map((use) => (
-            <li key={use.number}>
-              <span>{formatDay(use.date)}</span>
-              <span className="history-number">
-                {t(`details.history.number.${unit}`, { number: use.number })}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <History item={item} />
 
       {/* Finished items can't be logged, only brought back */}
       <div className="bottom-buttons details-buttons">

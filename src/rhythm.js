@@ -11,7 +11,7 @@ export const PERIOD_DAYS = { day: 1, week: 7, month: 30 }
 export const MOST_TIMES = 99
 
 // "2026-12-30" plus 3 days gives "2027-01-02"
-function addDays(date, days) {
+export function addDays(date, days) {
   const result = new Date(date)
   result.setUTCDate(result.getUTCDate() + days)
   return result.toISOString().slice(0, 10)

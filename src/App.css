@@ -9,6 +9,7 @@
 
 /* Shared by every screen */
 .screen {
+  isolation: isolate; /* the z-index numbers below only count inside the screen */
   min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
   padding: 28px 20px;
 }
@@ -88,11 +89,38 @@
   display: flex;
   gap: 10px;
   position: fixed;
+  z-index: 2; /* above the fade */
   bottom: var(--bottom-gap);
   left: 50%;
   width: calc(100% - 40px);
   max-width: 440px;
   transform: translateX(-50%);
+}
+
+/* What scrolls behind the buttons or the menu bar fades into the background.
+   It lies above the content, and taps go through it. */
+.screen:has(.bottom-buttons)::after,
+.item-list::after {
+  content: '';
+  position: fixed;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: var(--column-width);
+  height: calc(var(--bottom-gap) + 90px);
+  background: linear-gradient(
+    to top,
+    var(--color-background) calc(var(--bottom-gap) + 40px),
+    transparent
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* The menu bar is a little taller than the buttons */
+.item-list::after {
+  height: calc(var(--bottom-gap) + 110px);
 }
 
 /* Links at the top of a screen, such as Back and Edit */

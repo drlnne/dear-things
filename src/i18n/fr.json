@@ -144,6 +144,7 @@
   "details.history.wear": "Utilisations ajoutées",
   "details.history.number.use": "N° {number}",
   "details.history.number.wear": "N° {number}",
+  "details.history.all": "Tout afficher ({count})",
   "details.history.empty": "Aucune utilisation ajoutée",
   "details.log.use": "+1 utilisation",
   "details.log.wear": "+1 utilisation",

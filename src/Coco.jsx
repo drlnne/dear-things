@@ -6,7 +6,7 @@ import './Coco.css'
 
 const LOAF = 'M24 150C24 118 58 104 100 104S176 118 176 150C176 176 154 183 100 183S24 176 24 150Z'
 const NAP = 'M26 154C26 120 62 92 114 92C158 92 184 120 184 152C184 176 158 183 104 183S26 176 26 154Z'
-const SPARK = 'M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z'
+const HEART = 'M0 20C-24 6-21-14-9-14C-3-14 0-9 0-6C0-9 3-14 9-14C21-14 24 6 0 20Z'
 
 // Ears, face shape, stitches, cheeks and nose: the same in every pose
 function Head() {
@@ -90,7 +90,7 @@ function HeartPatch({ transform }) {
   return (
     <path
       transform={transform}
-      d="M0 20C-24 6-21-14-9-14C-3-14 0-9 0-6C0-9 3-14 9-14C21-14 24 6 0 20Z"
+      d={HEART}
       fill="#F2B8CB"
       stroke="#8E2C5A"
       strokeWidth="2.5"
@@ -321,8 +321,8 @@ function Jumping() {
         strokeLinecap="round"
         strokeDasharray="18 10"
       />
-      <path transform="translate(22 52)" d={SPARK} fill="#E0A63A" />
-      <path transform="translate(179 46)" d={SPARK} fill="#5E9E6B" />
+      <path transform="translate(22 52) rotate(-14) scale(.55)" d={HEART} fill="#E0A63A" />
+      <path transform="translate(179 46) rotate(14) scale(.55)" d={HEART} fill="#5E9E6B" />
     </>
   )
 }

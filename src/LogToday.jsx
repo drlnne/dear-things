@@ -2,16 +2,17 @@ import { useState } from 'react'
 import { getLevel, getToday } from './calculations.js'
 import { formatDay, t, tCount } from './i18n/index.js'
 import { isResting } from './seasons.js'
+import { sortByHabit } from './sorting.js'
 import Icon from './Icon.jsx'
 import LevelTag from './LevelTag.jsx'
 import './LogToday.css'
 
-// Choose everything you use today, then log it at once.
+// Choose everything you use today, then log it at once. What you use most comes first.
 // startIds are the items already selected, after tapping Edit on the summary.
 // Things that are out of season wait behind a button.
 export default function LogToday({ items, startIds, onClose, onLog }) {
   const [selectedIds, setSelectedIds] = useState(startIds)
-  const activeItems = items.filter((item) => item.status === 'active')
+  const activeItems = sortByHabit(items.filter((item) => item.status === 'active'))
   const inSeason = activeItems.filter((item) => !isResting(item))
   const resting = activeItems.filter(isResting)
   // They show right away when there is nothing else, or when one is already selected
