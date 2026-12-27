@@ -17,12 +17,26 @@
   --ring: var(--color-honey);
 }
 
-/* New has no --ring, so its border stays see-through */
+/* The angle that is already sewn. Browsers can only move it when they know it's an angle. */
+@property --sewn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+
 .level-tag-blob {
+  position: relative;
   display: grid;
   place-items: center;
   height: 100%;
-  border: 3px dashed var(--ring, transparent);
+}
+
+/* Lies on the edge of the blob and has the same shape */
+.level-tag-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px dashed var(--ring);
+  border-radius: inherit;
 }
 
 /* Same color as the panel behind it, so it looks cut out of the blob */
@@ -46,7 +60,7 @@
   height: 56px;
 }
 
-.small .level-tag-blob {
+.small .level-tag-ring {
   border-width: 2px;
 }
 
@@ -55,4 +69,38 @@
   right: -4px;
   width: 24px;
   height: 24px;
+}
+
+/* The moments of a new level (US32) */
+@media (prefers-reduced-motion: no-preference) {
+  .level-tag-ring.sews {
+    /* Hides the part of the ring that isn't sewn yet, going round like a clock */
+    mask-image: conic-gradient(#000 var(--sewn), transparent 0);
+    animation: ring-sews 1100ms ease-in-out backwards;
+  }
+
+  .level-tag-mark.pops {
+    animation: mark-pops 500ms ease-out backwards;
+  }
+
+  /* On a screen that just opened, so its fade comes first */
+  .waits .sews,
+  .waits .pops {
+    animation-delay: 400ms;
+  }
+}
+
+@keyframes ring-sews {
+  from {
+    --sewn: 0deg;
+  }
+}
+
+@keyframes mark-pops {
+  from {
+    scale: 0;
+  }
+  60% {
+    scale: 1.3;
+  }
 }

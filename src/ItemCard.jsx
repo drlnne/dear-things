@@ -1,10 +1,11 @@
 import { getLevel, getTotalUses, getUnit } from './calculations.js'
-import { getCostText, getProgressText } from './itemText.js'
+import { getCostText } from './itemText.js'
 import { t } from './i18n/index.js'
 import LevelChip from './LevelChip.jsx'
 import LevelTag from './LevelTag.jsx'
 import LogButton from './LogButton.jsx'
 import ProgressBar from './ProgressBar.jsx'
+import ProgressText from './ProgressText.jsx'
 import './ItemCard.css'
 
 // One item in the list. Tapping the card opens its details, tapping +1 logs a use.
@@ -25,7 +26,9 @@ export default function ItemCard({ item, onOpen, onLog }) {
         </div>
         <p className={used ? 'card-cost' : 'card-cost not-used'}>{getCostText(item)}</p>
         <ProgressBar item={item} />
-        <p className="card-progress">{getProgressText(item)}</p>
+        <p className="card-progress">
+          <ProgressText item={item} />
+        </p>
       </div>
 
       {/* Finished items can't be logged */}

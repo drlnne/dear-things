@@ -45,7 +45,7 @@ export default function TodaySummary({ items, before, onCelebrate, onEdit, onDon
           const { item, newLevel, firstUse } = change
           return (
             <li key={item.id}>
-              <LevelTag item={item} small />
+              <LevelTag item={item} small justRose={newLevel !== null} />
               <span className="summary-item">
                 <span className="summary-name">{item.name}</span>
                 <span className={newLevel || firstUse ? 'summary-news' : 'summary-count'}>

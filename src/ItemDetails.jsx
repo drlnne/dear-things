@@ -6,7 +6,7 @@ import {
   getUseHistory,
   isTreasured,
 } from './calculations.js'
-import { getCostText, getProgressText } from './itemText.js'
+import { getCostText } from './itemText.js'
 import { getReturnMonth, isResting } from './seasons.js'
 import { formatDate, formatDay, formatMonth, formatPrice, t, tCount } from './i18n/index.js'
 import Icon from './Icon.jsx'
@@ -14,6 +14,7 @@ import LevelTag from './LevelTag.jsx'
 import LogButton from './LogButton.jsx'
 import LongLife from './LongLife.jsx'
 import ProgressBar from './ProgressBar.jsx'
+import ProgressText from './ProgressText.jsx'
 import './ItemDetails.css'
 
 // "today", "yesterday", "5 days ago", or "not yet"
@@ -108,7 +109,7 @@ export default function ItemDetails({
         <p className="arch-level">{t(`level.${getLevel(item)}`)}</p>
         <ProgressBar item={item} />
         <p className="arch-progress">
-          <span>{getProgressText(item)}</span>
+          <ProgressText item={item} />
           {!isTreasured(item) && (
             <span className="arch-to-goal">
               {tCount(`details.toGoal.${unit}`, item.targetUses - getTotalUses(item))}

@@ -1,0 +1,20 @@
+/* Only a block can change its size */
+.progress-text {
+  display: inline-block;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress-text.bounces {
+    animation: text-bounce 450ms ease-out;
+  }
+}
+
+@keyframes text-bounce {
+  40% {
+    scale: 1.12;
+  }
+  70% {
+    scale: 0.98;
+  }
+}

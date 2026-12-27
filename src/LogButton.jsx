@@ -8,6 +8,8 @@ export default function LogButton({ label, wide = false, onLog, children }) {
 
   function handleClick() {
     setTaps(taps + 1)
+    // One very short buzz, on phones that let web apps do that. iPhones don't.
+    navigator.vibrate?.(15)
     onLog()
   }
 

@@ -62,6 +62,9 @@ export function isTreasured(item) {
   return getTotalUses(item) >= item.targetUses
 }
 
+// From the first to the last
+export const LEVELS = ['new', 'familiar', 'dear', 'treasured']
+
 // The level grows with progress: New under 10%, Familiar under 50%, Dear under 100%.
 // Multiplying instead of dividing keeps the limits exact.
 export function getLevel(item) {

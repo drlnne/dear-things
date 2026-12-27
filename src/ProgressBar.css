@@ -14,3 +14,10 @@
 .progress-fill.treasured {
   background: var(--color-moss);
 }
+
+/* Glides to its new length after a use, and back after Undo */
+@media (prefers-reduced-motion: no-preference) {
+  .progress-fill {
+    transition: width 500ms ease-out;
+  }
+}
